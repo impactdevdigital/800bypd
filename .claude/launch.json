@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "design-mockups",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "localhost:8123", "-t", "."],
+      "port": 8123
+    },
+    {
+      "name": "site-preview",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["artisan", "serve", "--host=127.0.0.1", "--port=8124"],
+      "env": { "DB_DATABASE": "800bypd_preview" },
+      "port": 8124
+    }
+  ]
+}

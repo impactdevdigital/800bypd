@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>800BYPD Homepage Redesign (Concept)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      ink: '#312E81', inkdeep: '#1E1B4B', grape: '#7C3AED', sun: '#FACC15',
+      cream: '#FFFDF9', lilac: '#F4F1FF', peach: '#FFF5E6', blush: '#FFF0F5', mint: '#ECFDF5'
+    },
+    fontFamily: { fun: ['Fredoka', 'sans-serif'], body: ['Plus Jakarta Sans', 'sans-serif'] },
+    boxShadow: { soft: '0 1px 2px rgba(49,46,129,.04), 0 8px 24px -12px rgba(49,46,129,.18)', lift: '0 24px 48px -24px rgba(49,46,129,.35)' }
+  } }
+}
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .font-fun { font-family: 'Fredoka', sans-serif; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  /* soft confetti dots used sparingly as a playful brand texture */
+  .dots { background-image: radial-gradient(#FACC15 1.6px, transparent 1.6px), radial-gradient(#C4B5FD 1.6px, transparent 1.6px); background-size: 42px 42px, 42px 42px; background-position: 0 0, 21px 21px; }
+  .card-img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .group:hover .card-img { transform: scale(1.04); }
+</style>
+</head>
+<body class="bg-cream text-slate-800 antialiased overflow-x-clip">
+
+<!-- ============ ANNOUNCEMENT STRIP ============ -->
+<div class="bg-inkdeep text-white/90 text-[12px] font-semibold">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-center md:justify-between gap-6">
+    <span class="hidden md:flex items-center gap-2"><i class="bi bi-shield-check text-sun"></i> Paystack SSL Secured</span>
+    <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> Lagos (1–2 Days) &amp; Nationwide Delivery</span>
+    <span class="hidden md:flex items-center gap-2"><i class="bi bi-flower1 text-sun"></i> Non-Toxic Child-Safe Materials</span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="bg-cream/90 backdrop-blur-md sticky top-0 z-40 border-b border-ink/5">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-[72px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-3 flex-shrink-0">
+      <div class="w-11 h-11 bg-sun text-ink rounded-2xl flex items-center justify-center font-fun font-bold text-2xl rotate-3 shadow-soft">8</div>
+      <div class="leading-none">
+        <div class="font-fun text-2xl font-bold text-ink">800BY<span class="text-amber-500">PD</span></div>
+        <div class="text-[9px] text-slate-400 font-bold uppercase tracking-[.2em] mt-1">Shaping Culture For Kids</div>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 text-[13px] font-bold text-ink/80">
+      <a href="#" class="text-ink">Home</a>
+      <a href="#" class="flex items-center gap-1 hover:text-grape">Shop Categories <i class="bi bi-chevron-down text-[10px]"></i></a>
+      <a href="#" class="hover:text-grape">Buy Bundles</a>
+      <a href="#" class="hover:text-grape">Audios</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <label class="hidden xl:flex items-center gap-2 bg-white border border-ink/10 rounded-full pl-4 pr-1.5 h-11 w-72 shadow-soft">
+        <i class="bi bi-search text-ink/50 text-sm"></i>
+        <input class="flex-1 bg-transparent text-[13px] outline-none placeholder:text-slate-400" placeholder="Search books, audios...">
+      </label>
+      <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center text-ink hover:bg-lilac" aria-label="Account"><i class="bi bi-person text-xl"></i></a>
+      <button class="h-11 bg-ink text-white pl-4 pr-1.5 rounded-full font-bold text-[13px] flex items-center gap-2 shadow-soft">
+        <i class="bi bi-box-seam-fill text-sun"></i><span class="hidden sm:inline">My Box</span>
+        <span class="bg-sun text-ink font-black w-8 h-8 rounded-full text-[12px] flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10">
+  <div class="relative rounded-[28px] sm:rounded-[40px] overflow-hidden bg-lilac">
+    <div class="grid lg:grid-cols-12 items-stretch">
+      <!-- copy -->
+      <div class="lg:col-span-6 relative z-10 p-7 sm:p-12 lg:p-14 lg:pr-6 flex flex-col justify-center order-2 lg:order-1">
+        <span class="inline-flex w-fit items-center gap-2 bg-white text-ink font-bold text-[11px] uppercase tracking-[.14em] px-3.5 py-1.5 rounded-full shadow-soft mb-6">
+          <i class="bi bi-heart-fill text-grape"></i> Faith &amp; Learning for Kids
+        </span>
+        <h1 class="font-fun text-[36px] sm:text-[52px] lg:text-[56px] font-semibold text-ink leading-[1.04] tracking-tight mb-5">
+          Faith-filled books and activities for growing young minds.
+        </h1>
+        <p class="text-slate-600 text-[15px] sm:text-[17px] leading-relaxed mb-8 max-w-md">
+          Scripture-inspired jigsaw puzzles, biblical affirmations, illustrated storybooks, and creative colouring books crafted for young disciples.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+          <a href="#bestsellers" class="h-14 px-7 whitespace-nowrap bg-ink hover:bg-inkdeep text-white font-bold rounded-full flex items-center justify-center gap-2 text-[14px] shadow-lift transition">
+            Shop Bestsellers <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="#bundles" class="h-14 px-7 whitespace-nowrap bg-sun hover:bg-yellow-300 text-ink font-bold rounded-full flex items-center justify-center gap-2 text-[14px] transition">
+            <i class="bi bi-box2-heart-fill"></i> Buy Ready-Made Bundles
+          </a>
+        </div>
+        <a href="#" class="text-[13px] font-bold text-ink/70 hover:text-grape underline underline-offset-4 decoration-ink/20 w-fit mb-8">Full Catalogue</a>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-[12px] font-semibold text-slate-500">
+          <span class="flex items-center gap-2"><i class="bi bi-shield-check text-emerald-600"></i> 100% Child-Safe &amp; Thick Board</span>
+          <span class="flex items-center gap-2"><i class="bi bi-truck text-amber-500"></i> Lagos (1–2 Days) &amp; Nationwide Delivery</span>
+        </div>
+      </div>
+      <!-- artwork -->
+      <div class="lg:col-span-6 relative order-1 lg:order-2 flex items-center justify-center px-5 pt-8 pb-10 sm:px-12 sm:pt-12 lg:p-12 lg:pl-4">
+        <div class="absolute right-[-60px] top-[-40px] w-[420px] h-[420px] rounded-full bg-sun/50 blur-[2px]"></div>
+        <div class="absolute left-[10%] bottom-[-80px] w-[260px] h-[260px] rounded-full bg-grape/15"></div>
+        <div class="relative w-full rotate-[1.5deg]">
+          <img src="../public/images/products/easy_puzzle_1_cover.jpg" alt="Give Thanks Psalm 107:1 artwork" class="w-full aspect-[3168/2145] rounded-[24px] shadow-lift ring-[6px] ring-white">
+        </div>
+        <!-- floating product chip -->
+        <a href="#" class="hidden sm:flex absolute left-4 lg:left-0 bottom-4 lg:bottom-16 bg-white/95 backdrop-blur rounded-2xl p-2.5 pr-5 items-center gap-3 shadow-lift -rotate-2">
+          <img src="../public/images/products/easy_puzzle_1_cut.jpg" class="w-16 h-12 object-cover rounded-xl" alt="">
+          <div>
+            <div class="text-[11px] font-bold text-grape">Psalm 107:1</div>
+            <div class="font-fun font-semibold text-ink text-[15px] leading-tight">Give Thanks Jigsaw Puzzle</div>
+            <div class="text-[12px] text-slate-500 font-semibold">6 &amp; 12 Pieces</div>
+          </div>
+        </a>
+        <span class="absolute right-8 top-4 sm:right-14 sm:top-6 lg:top-10 bg-ink text-sun text-[12px] font-bold px-3.5 py-1.5 rounded-full rotate-3 shadow-soft">Ages 2 to 9</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. CATEGORY RAIL (image-led) ============ -->
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+    <div>
+      <p class="text-grape font-bold text-[12px] uppercase tracking-[.16em] mb-2">Shop by Category &amp; Age</p>
+      <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight">Explore by Category</h2>
+      <p class="text-[15px] text-slate-500 mt-2">Thoughtfully crafted resources to help children know God and grow in wisdom</p>
+    </div>
+    <div class="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+      <a class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-ink text-white">All Ages</a>
+      <a class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape">Toddlers (Ages 2–4)</a>
+      <a class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape">Early Learners (Ages 4–7)</a>
+      <a class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape">Growing Readers (Ages 7+)</a>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+    <!-- tile -->
+    <a href="#" class="group block">
+      <div class="aspect-[4/5] rounded-[24px] overflow-hidden bg-peach relative">
+        <img src="../public/images/products/easy_puzzle_2_cut.jpg" class="card-img absolute inset-0 w-full h-full object-cover object-[center_80%]" alt="Jigsaw Puzzles">
+        <span class="absolute left-3 top-3 bg-white/95 text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Ages 2–7 yrs</span>
+      </div>
+      <div class="pt-4 px-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-fun font-semibold text-ink text-[20px]">Jigsaw Puzzles</h3>
+          <span class="w-9 h-9 rounded-full bg-lilac text-ink flex items-center justify-center group-hover:bg-ink group-hover:text-sun transition"><i class="bi bi-arrow-up-right"></i></span>
+        </div>
+        <p class="hidden sm:block text-[13px] text-slate-500 leading-relaxed mt-1">Vibrant scripture-inspired puzzles that teach God's Word while developing fine motor and problem-solving skills.</p>
+      </div>
+    </a>
+    <a href="#" class="group block">
+      <div class="aspect-[4/5] rounded-[24px] overflow-hidden bg-blush relative flex items-center justify-center p-6">
+        <img src="../public/images/products/psalm_23_colouring_book_cover.jpg" class="card-img w-full h-full object-contain drop-shadow-xl" alt="Colouring Books">
+        <span class="absolute left-3 top-3 bg-white/95 text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Ages 3–8 yrs</span>
+      </div>
+      <div class="pt-4 px-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-fun font-semibold text-ink text-[20px]">Colouring Books</h3>
+          <span class="w-9 h-9 rounded-full bg-lilac text-ink flex items-center justify-center group-hover:bg-ink group-hover:text-sun transition"><i class="bi bi-arrow-up-right"></i></span>
+        </div>
+        <p class="hidden sm:block text-[13px] text-slate-500 leading-relaxed mt-1">Inspiring, premium heavyweight doodle and colouring sheets celebrating God's love, friendship, and joyful worship.</p>
+      </div>
+    </a>
+    <a href="#" class="group block">
+      <div class="aspect-[4/5] rounded-[24px] overflow-hidden bg-lilac relative flex items-center justify-center p-6">
+        <img src="../public/images/products/affirmations_flashcards_cover.jpg" class="card-img w-full h-full object-contain drop-shadow-xl" alt="Flashcards">
+        <span class="absolute left-3 top-3 bg-white/95 text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Ages 2–6 yrs</span>
+      </div>
+      <div class="pt-4 px-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-fun font-semibold text-ink text-[20px]">Flashcards</h3>
+          <span class="w-9 h-9 rounded-full bg-lilac text-ink flex items-center justify-center group-hover:bg-ink group-hover:text-sun transition"><i class="bi bi-arrow-up-right"></i></span>
+        </div>
+        <p class="hidden sm:block text-[13px] text-slate-500 leading-relaxed mt-1">Daily biblical affirmations and vocabulary cards in Pocket and Big sizes to build identity in Christ.</p>
+      </div>
+    </a>
+    <a href="#" class="group block">
+      <div class="aspect-[4/5] rounded-[24px] overflow-hidden bg-ink relative flex items-center justify-center p-6">
+        <img src="../public/images/products/story_little_explorer.svg" class="card-img w-full h-full object-contain drop-shadow-xl" alt="Storybooks">
+        <span class="absolute left-3 top-3 bg-white/95 text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Ages 3–9 yrs</span>
+      </div>
+      <div class="pt-4 px-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-fun font-semibold text-ink text-[20px]">Storybooks</h3>
+          <span class="w-9 h-9 rounded-full bg-lilac text-ink flex items-center justify-center group-hover:bg-ink group-hover:text-sun transition"><i class="bi bi-arrow-up-right"></i></span>
+        </div>
+        <p class="hidden sm:block text-[13px] text-slate-500 leading-relaxed mt-1">Illustrated bedtime stories by PD designed to cultivate godly character, empathy, and courage.</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 3. HOW SHOPPING WORKS (visual two-up) ============ -->
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24">
+  <div class="text-center mb-8">
+    <p class="text-grape font-bold text-[12px] uppercase tracking-[.16em] mb-2">How Shopping Works</p>
+    <h2 class="font-fun font-semibold text-[28px] sm:text-[36px] text-ink">Two Simple Ways to Order at 800BYPD</h2>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4 sm:gap-5">
+    <div class="rounded-[28px] bg-lilac overflow-hidden grid grid-cols-1 sm:grid-cols-5 min-h-[260px]">
+      <div class="sm:col-span-3 p-6 sm:p-8 flex flex-col order-2 sm:order-1">
+        <span class="font-fun text-[48px] leading-none font-semibold text-grape/30 mb-3">01</span>
+        <h3 class="font-fun font-semibold text-ink text-[22px] leading-tight mb-2">Option 1: Build Your Own Custom Box</h3>
+        <p class="text-[14px] text-slate-600 leading-relaxed mb-5">Select any <strong>3 or more items</strong> across puzzles, flashcards, storybooks, and colouring books to fulfill the minimum checkout requirement. Mix and match freely!</p>
+        <a href="#" class="mt-auto h-11 px-5 bg-ink text-white rounded-full font-bold text-[13px] w-fit flex items-center gap-2">Start Custom Box <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="sm:col-span-2 relative h-48 sm:h-auto order-1 sm:order-2">
+        <img src="../public/images/products/intermediate_puzzle_1_cut.jpg" class="absolute inset-0 w-full h-full object-cover object-[center_85%]" alt="">
+      </div>
+    </div>
+    <div class="rounded-[28px] bg-peach overflow-hidden grid grid-cols-1 sm:grid-cols-5 min-h-[260px]">
+      <div class="sm:col-span-3 p-6 sm:p-8 flex flex-col order-2 sm:order-1">
+        <span class="font-fun text-[48px] leading-none font-semibold text-amber-500/40 mb-3">02</span>
+        <h3 class="font-fun font-semibold text-ink text-[22px] leading-tight mb-2">Option 2: Pick a Ready-Made Bundle</h3>
+        <p class="text-[14px] text-slate-600 leading-relaxed mb-5">Want an all-in-one package without counting items? Grab our <strong>Starter (5 items)</strong> or <strong>Explorer (10 items)</strong> bundle for instant 1-click checkout.</p>
+        <a href="#bundles" class="mt-auto h-11 px-5 bg-sun text-ink rounded-full font-bold text-[13px] w-fit flex items-center gap-2">See Ready-Made Bundles <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="sm:col-span-2 relative h-56 sm:h-auto bg-amber-100 flex items-center justify-center order-1 sm:order-2">
+        <div class="relative w-[88%] h-[80%]">
+          <img src="../public/images/products/light_series_colouring_book_cover.jpg" class="absolute left-0 top-2 w-[62%] rounded-xl shadow-lift -rotate-6" alt="">
+          <img src="../public/images/products/affirmations_flashcards_cover.jpg" class="absolute right-0 top-10 w-[58%] rounded-xl shadow-lift rotate-6" alt="">
+          <img src="../public/images/products/easy_puzzle_3_cover.jpg" class="absolute left-[14%] bottom-0 w-[72%] rounded-xl shadow-lift -rotate-2" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. CURATED BESTSELLERS ============ -->
+<section id="bestsellers" class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24">
+  <div class="flex items-end justify-between gap-4 mb-8">
+    <div>
+      <p class="text-grape font-bold text-[12px] uppercase tracking-[.16em] mb-2 flex items-center gap-2"><i class="bi bi-trophy-fill text-amber-500"></i> Parent Favourites</p>
+      <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight">Curated Bestsellers</h2>
+      <p class="text-[15px] text-slate-500 mt-2">Our most loved physical products for family devotions and active learning</p>
+    </div>
+    <a href="#" class="hidden sm:flex h-11 px-5 rounded-full border border-ink/15 text-ink font-bold text-[13px] items-center gap-2 hover:bg-ink hover:text-white transition whitespace-nowrap">Explore All 14+ Items <i class="bi bi-arrow-right"></i></a>
+  </div>
+
+  <div class="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 lg:mx-0 lg:px-0 pb-2">
+    <!-- product card -->
+    <article class="group snap-start min-w-[72%] sm:min-w-[44%] lg:min-w-0 bg-white rounded-[24px] p-2.5 shadow-soft hover:shadow-lift transition">
+      <a href="#" class="block aspect-square rounded-[18px] overflow-hidden bg-peach relative flex items-center justify-center p-4">
+        <img src="../public/images/products/easy_puzzle_1_cover.jpg" class="card-img max-w-full max-h-full object-contain rounded-lg drop-shadow-xl" alt="">
+        <span class="absolute left-2.5 top-2.5 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Jigsaw Puzzles</span>
+        <button class="absolute right-2.5 top-2.5 w-9 h-9 bg-white/95 rounded-full text-ink flex items-center justify-center" aria-label="Save"><i class="bi bi-heart"></i></button>
+      </a>
+      <div class="px-2.5 pt-4 pb-2">
+        <p class="text-[12px] font-bold text-grape mb-1">Psalm 107:1 · <span class="text-slate-400 font-semibold">Ages 3–8 yrs</span></p>
+        <h3 class="font-fun font-semibold text-ink text-[19px] leading-snug mb-4">Give Thanks Jigsaw Puzzle</h3>
+        <div class="flex items-center justify-between">
+          <div><span class="text-[11px] text-slate-400 font-semibold block">From</span><span class="text-[20px] font-extrabold text-ink">₦4,000</span></div>
+          <a href="#" class="h-11 px-4 rounded-full bg-ink text-white text-[13px] font-bold flex items-center gap-2"><i class="bi bi-sliders text-sun"></i> Choose Options</a>
+        </div>
+      </div>
+    </article>
+    <article class="group snap-start min-w-[72%] sm:min-w-[44%] lg:min-w-0 bg-white rounded-[24px] p-2.5 shadow-soft hover:shadow-lift transition">
+      <a href="#" class="block aspect-square rounded-[18px] overflow-hidden bg-blush relative flex items-center justify-center p-5">
+        <img src="../public/images/products/psalm_23_colouring_book_cover.jpg" class="card-img max-w-full max-h-full object-contain rounded-lg drop-shadow-xl" alt="">
+        <span class="absolute left-2.5 top-2.5 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Colouring Books</span>
+        <button class="absolute right-2.5 top-2.5 w-9 h-9 bg-white/95 rounded-full text-ink flex items-center justify-center" aria-label="Save"><i class="bi bi-heart"></i></button>
+      </a>
+      <div class="px-2.5 pt-4 pb-2">
+        <p class="text-[12px] font-bold text-grape mb-1">Written by PD • 800byPD Original · <span class="text-slate-400 font-semibold">Ages 3–8 yrs</span></p>
+        <h3 class="font-fun font-semibold text-ink text-[19px] leading-snug mb-4">Psalm 23 Colouring Book</h3>
+        <div class="flex items-center justify-between">
+          <div><span class="text-[11px] text-slate-400 font-semibold block">&nbsp;</span><span class="text-[20px] font-extrabold text-ink">₦4,000</span></div>
+          <button class="h-11 px-4 rounded-full bg-ink text-white text-[13px] font-bold flex items-center gap-2"><i class="bi bi-box-seam text-sun"></i> Add to Box</button>
+        </div>
+      </div>
+    </article>
+    <article class="group snap-start min-w-[72%] sm:min-w-[44%] lg:min-w-0 bg-white rounded-[24px] p-2.5 shadow-soft hover:shadow-lift transition">
+      <a href="#" class="block aspect-square rounded-[18px] overflow-hidden bg-lilac relative flex items-center justify-center p-5">
+        <img src="../public/images/products/affirmations_flashcards_cover.jpg" class="card-img max-w-full max-h-full object-contain rounded-lg drop-shadow-xl" alt="">
+        <span class="absolute left-2.5 top-2.5 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Flashcards</span>
+        <button class="absolute right-2.5 top-2.5 w-9 h-9 bg-white/95 rounded-full text-ink flex items-center justify-center" aria-label="Save"><i class="bi bi-heart"></i></button>
+      </a>
+      <div class="px-2.5 pt-4 pb-2">
+        <p class="text-[12px] font-bold text-grape mb-1">Pocket &amp; Big · <span class="text-slate-400 font-semibold">Ages 2–6 yrs</span></p>
+        <h3 class="font-fun font-semibold text-ink text-[19px] leading-snug mb-4">Affirmations! Flashcards</h3>
+        <div class="flex items-center justify-between">
+          <div><span class="text-[11px] text-slate-400 font-semibold block">From</span><span class="text-[20px] font-extrabold text-ink">₦3,500</span></div>
+          <a href="#" class="h-11 px-4 rounded-full bg-ink text-white text-[13px] font-bold flex items-center gap-2"><i class="bi bi-sliders text-sun"></i> Choose Options</a>
+        </div>
+      </div>
+    </article>
+    <article class="group snap-start min-w-[72%] sm:min-w-[44%] lg:min-w-0 bg-white rounded-[24px] p-2.5 shadow-soft hover:shadow-lift transition">
+      <a href="#" class="block aspect-square rounded-[18px] overflow-hidden bg-ink relative flex items-center justify-center p-5">
+        <img src="../public/images/products/story_little_explorer.svg" class="card-img max-w-full max-h-full object-contain drop-shadow-xl" alt="">
+        <span class="absolute left-2.5 top-2.5 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Storybooks</span>
+        <button class="absolute right-2.5 top-2.5 w-9 h-9 bg-white/95 rounded-full text-ink flex items-center justify-center" aria-label="Save"><i class="bi bi-heart"></i></button>
+      </a>
+      <div class="px-2.5 pt-4 pb-2">
+        <p class="text-[12px] font-bold text-grape mb-1">Hardcover · <span class="text-slate-400 font-semibold">Ages 3–9 yrs</span></p>
+        <h3 class="font-fun font-semibold text-ink text-[19px] leading-snug mb-4">Adventures of the Little Explorer</h3>
+        <div class="flex items-center justify-between">
+          <div><span class="text-[11px] text-slate-400 font-semibold block">&nbsp;</span><span class="text-[20px] font-extrabold text-ink">₦6,500</span></div>
+          <button class="h-11 px-4 rounded-full bg-ink text-white text-[13px] font-bold flex items-center gap-2"><i class="bi bi-box-seam text-sun"></i> Add to Box</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 5. SCRIPTURE PUZZLE SHOWCASE (picture band) ============ -->
+<section class="pt-16 sm:pt-24">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-8">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="font-fun font-semibold text-[26px] sm:text-[32px] text-ink">Looking for more puzzles, flashcards, or colouring books?</h2>
+    </div>
+  </div>
+  <div class="flex gap-4 overflow-x-auto no-scrollbar px-4 sm:px-8 xl:px-[max(2rem,calc((100vw_-_1280px)/2_+_2rem))] snap-x">
+    <a href="#" class="snap-start shrink-0 w-[78vw] sm:w-[420px] group">
+      <div class="aspect-[3/2] rounded-[24px] overflow-hidden"><img src="../public/images/products/easy_puzzle_2_cover.jpg" class="card-img w-full h-full object-cover" alt=""></div>
+      <p class="mt-3 font-fun font-semibold text-ink text-[17px]">Rejoice Always Ballerina Jigsaw Puzzle <span class="text-grape text-[13px] font-body font-bold ml-1">Philippians 4:4</span></p>
+    </a>
+    <a href="#" class="snap-start shrink-0 w-[78vw] sm:w-[420px] group">
+      <div class="aspect-[3/2] rounded-[24px] overflow-hidden"><img src="../public/images/products/easy_puzzle_3_cover.jpg" class="card-img w-full h-full object-cover" alt=""></div>
+      <p class="mt-3 font-fun font-semibold text-ink text-[17px]">Enduring Love Jigsaw Puzzle <span class="text-grape text-[13px] font-body font-bold ml-1">1 Chronicles 16:34</span></p>
+    </a>
+    <a href="#" class="snap-start shrink-0 w-[78vw] sm:w-[420px] group">
+      <div class="aspect-[3/2] rounded-[24px] overflow-hidden"><img src="../public/images/products/intermediate_puzzle_1_cover.jpg" class="card-img w-full h-full object-cover" alt=""></div>
+      <p class="mt-3 font-fun font-semibold text-ink text-[17px]">Pray Continually Jigsaw Puzzle <span class="text-grape text-[13px] font-body font-bold ml-1">1 Thessalonians 5:16-18</span></p>
+    </a>
+    <a href="#" class="snap-start shrink-0 w-[78vw] sm:w-[420px] group">
+      <div class="aspect-[3/2] rounded-[24px] overflow-hidden"><img src="../public/images/products/intermediate_puzzle_2_cover.jpg" class="card-img w-full h-full object-cover" alt=""></div>
+      <p class="mt-3 font-fun font-semibold text-ink text-[17px]">Strength &amp; Shield Jigsaw Puzzle <span class="text-grape text-[13px] font-body font-bold ml-1">Psalms 28:7</span></p>
+    </a>
+  </div>
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-8 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <p class="text-[14px] text-slate-500">We have 14+ faith-anchored educational titles ready to ship nationwide.</p>
+    <a href="#" class="h-12 px-6 bg-grape hover:bg-purple-800 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2">Browse Full Catalogue <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ============ 6. READY-MADE BUNDLES ============ -->
+<section id="bundles" class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24">
+  <div class="relative rounded-[28px] sm:rounded-[40px] bg-ink text-white overflow-hidden p-6 sm:p-12">
+    <div class="absolute inset-0 dots opacity-[.12]"></div>
+    <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
+      <div class="max-w-xl">
+        <p class="text-sun font-bold text-[12px] uppercase tracking-[.16em] mb-2">Curated Value Packages</p>
+        <h2 class="font-fun font-semibold text-[32px] sm:text-[44px] leading-tight">Ready-Made Bundles</h2>
+        <p class="text-indigo-200 text-[15px] mt-2 leading-relaxed">Thoughtfully combined collections for families and classrooms. Instantly fulfills your box order for seamless 1-click checkout.</p>
+      </div>
+      <a href="#" class="h-12 px-6 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2 whitespace-nowrap">View Dedicated Bundles Page <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="relative grid lg:grid-cols-2 gap-5">
+      <!-- bundle -->
+      <div class="bg-cream text-slate-800 rounded-[24px] overflow-hidden flex flex-col sm:flex-row">
+        <div class="sm:w-[46%] bg-peach relative min-h-[220px]">
+          <img src="../public/images/products/easy_puzzle_1_cover.jpg" class="absolute left-[8%] top-[12%] w-[64%] rounded-xl shadow-lift -rotate-6" alt="">
+          <img src="../public/images/products/psalm_23_colouring_book_cover.jpg" class="absolute right-[8%] top-[18%] w-[40%] rounded-lg shadow-lift rotate-6" alt="">
+          <img src="../public/images/products/affirmations_flashcards_cover.jpg" class="absolute left-[24%] bottom-[8%] w-[44%] rounded-lg shadow-lift rotate-2" alt="">
+          <span class="absolute left-3 top-3 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><i class="bi bi-star-fill text-grape"></i> 5-Item Package</span>
+        </div>
+        <div class="flex-1 p-6 flex flex-col">
+          <span class="text-[12px] font-bold text-grape mb-1">Best for Ages 2–7</span>
+          <h3 class="font-fun font-semibold text-ink text-[24px] leading-tight mb-2">Starter Learning Box</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4">The ultimate starter package combining hands-on play and reading! Includes 2 Jigsaw Puzzles, 1 Colouring Book, 1 Flashcard set, and 1 Storybook.</p>
+          <button class="text-[13px] font-bold text-ink/70 flex items-center gap-1.5 mb-5 w-fit"><i class="bi bi-box-seam-fill text-amber-500"></i> See what's included (5 items) <i class="bi bi-chevron-down text-[10px]"></i></button>
+          <div class="mt-auto flex items-center justify-between gap-3 pt-4 border-t border-ink/10">
+            <div><span class="text-[11px] text-slate-400 font-semibold block">Bundle Price:</span><span class="font-fun text-[28px] font-semibold text-ink">₦20,500</span></div>
+            <button class="h-12 px-5 bg-ink text-white font-bold rounded-full text-[13px] flex items-center gap-2"><i class="bi bi-bag-plus-fill text-sun"></i> Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-cream text-slate-800 rounded-[24px] overflow-hidden flex flex-col sm:flex-row">
+        <div class="sm:w-[46%] bg-lilac relative min-h-[220px]">
+          <img src="../public/images/products/easy_puzzle_3_cover.jpg" class="absolute left-[6%] top-[8%] w-[60%] rounded-xl shadow-lift -rotate-3" alt="">
+          <img src="../public/images/products/intermediate_puzzle_2_cover.jpg" class="absolute right-[6%] top-[30%] w-[56%] rounded-xl shadow-lift rotate-6" alt="">
+          <img src="../public/images/products/light_series_colouring_book_cover.jpg" class="absolute left-[14%] bottom-[6%] w-[36%] rounded-lg shadow-lift -rotate-6" alt="">
+          <img src="../public/images/products/story_boy_stars.svg" class="absolute right-[14%] bottom-[4%] w-[30%] rounded-lg shadow-lift rotate-3" alt="">
+          <span class="absolute left-3 top-3 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><i class="bi bi-star-fill text-grape"></i> 10-Item Package</span>
+        </div>
+        <div class="flex-1 p-6 flex flex-col">
+          <span class="text-[12px] font-bold text-grape mb-1">Best for Ages 2–7</span>
+          <h3 class="font-fun font-semibold text-ink text-[24px] leading-tight mb-2">Ultimate Explorer Box</h3>
+          <p class="text-[13px] text-slate-500 leading-relaxed mb-4">The comprehensive home learning box! Packed with 3 Jigsaw Puzzles, 2 Flashcard sets, 2 Colouring Books, and 3 inspiring Storybooks.</p>
+          <button class="text-[13px] font-bold text-ink/70 flex items-center gap-1.5 mb-5 w-fit"><i class="bi bi-box-seam-fill text-amber-500"></i> See what's included (10 items) <i class="bi bi-chevron-down text-[10px]"></i></button>
+          <div class="mt-auto flex items-center justify-between gap-3 pt-4 border-t border-ink/10">
+            <div><span class="text-[11px] text-slate-400 font-semibold block">Bundle Price:</span><span class="font-fun text-[28px] font-semibold text-ink">₦41,500</span></div>
+            <button class="h-12 px-5 bg-ink text-white font-bold rounded-full text-[13px] flex items-center gap-2"><i class="bi bi-bag-plus-fill text-sun"></i> Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TESTIMONIALS ============ -->
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24">
+  <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <div class="lg:col-span-4 lg:sticky lg:top-28">
+      <p class="text-grape font-bold text-[12px] uppercase tracking-[.16em] mb-2">Parent Testimonials</p>
+      <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight mb-4">Loved by Families Across Nigeria</h2>
+      <div class="flex items-center gap-3">
+        <div class="font-fun text-[48px] font-semibold text-ink leading-none">4.9</div>
+        <div>
+          <div class="flex text-amber-400 text-sm gap-0.5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <div class="text-[12px] font-bold text-slate-500 mt-1">4.9 / 5.0 (Verified Purchases)</div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-8 flex lg:grid lg:grid-cols-2 gap-4 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 lg:mx-0 lg:px-0">
+      <figure class="snap-start shrink-0 w-[85%] lg:w-auto bg-white rounded-[24px] p-6 sm:p-7 shadow-soft">
+        <i class="bi bi-quote text-[40px] leading-none text-sun"></i>
+        <blockquote class="text-[15px] text-slate-700 leading-relaxed mt-2 mb-6">"The Give Thanks puzzle has become our morning devotion routine. The pieces are thick, durable, and don't bend when my 3-year-old handles them. Seeing her memorize Psalm 107:1 while playing is pure joy!"</blockquote>
+        <figcaption class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-lilac text-grape font-black text-[12px] flex items-center justify-center">CO</span><span><span class="block text-[14px] font-bold text-ink">Chidinma O.</span><span class="text-[12px] text-emerald-600 font-semibold"><i class="bi bi-patch-check-fill"></i> Verified Buyer • Lekki, Lagos</span></span></figcaption>
+      </figure>
+      <figure class="snap-start shrink-0 w-[85%] lg:w-auto bg-white rounded-[24px] p-6 sm:p-7 shadow-soft lg:translate-y-10">
+        <i class="bi bi-quote text-[40px] leading-none text-sun"></i>
+        <blockquote class="text-[15px] text-slate-700 leading-relaxed mt-2 mb-6">"We speak the Affirmations Flashcards together in the car on the school run every morning. It has built so much godly confidence in my son. Delivered to Abuja within 3 days without a scratch."</blockquote>
+        <figcaption class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-black text-[12px] flex items-center justify-center">EK</span><span><span class="block text-[14px] font-bold text-ink">Pastor Emmanuel K.</span><span class="text-[12px] text-emerald-600 font-semibold"><i class="bi bi-patch-check-fill"></i> Verified Buyer • Abuja FCT</span></span></figcaption>
+      </figure>
+      <figure class="snap-start shrink-0 w-[85%] lg:w-auto bg-white rounded-[24px] p-6 sm:p-7 shadow-soft">
+        <i class="bi bi-quote text-[40px] leading-none text-sun"></i>
+        <blockquote class="text-[15px] text-slate-700 leading-relaxed mt-2 mb-6">"The Psalm 23 Colouring Book paper quality is exceptional! My twins used both crayons and washable markers, and the heavyweight pages held up with zero seep-through. The Starter Bundle made checkout effortless."</blockquote>
+        <figcaption class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-pink-100 text-pink-700 font-black text-[12px] flex items-center justify-center">GA</span><span><span class="block text-[14px] font-bold text-ink">Grace A.</span><span class="text-[12px] text-emerald-600 font-semibold"><i class="bi bi-patch-check-fill"></i> Verified Buyer • Ikeja, Lagos</span></span></figcaption>
+      </figure>
+      <div class="hidden lg:block rounded-[24px] overflow-hidden lg:translate-y-10">
+        <img src="../public/images/products/easy_puzzle_3_cut.jpg" class="w-full h-full object-cover min-h-[240px]" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. MEET THE CREATOR ============ -->
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-24 sm:pt-32">
+  <div class="grid lg:grid-cols-2 gap-6 lg:gap-0 rounded-[28px] sm:rounded-[40px] overflow-hidden bg-peach">
+    <div class="relative min-h-[320px] lg:min-h-[480px] bg-ink">
+      <!-- PHOTO SLOT: replace with a warm portrait of PD reading with children -->
+      <img src="../public/images/products/easy_puzzle_3_cut.jpg" class="absolute inset-0 w-full h-full object-cover object-[center_90%] opacity-90" alt="">
+      <div class="absolute left-5 bottom-5 bg-white/95 rounded-2xl px-4 py-3 shadow-lift">
+        <div class="font-fun text-ink text-[18px] font-semibold leading-tight">Pelumi Dada (PD)</div>
+        <div class="text-[12px] text-slate-500 font-semibold">Founder &amp; Author</div>
+      </div>
+      <span class="absolute right-5 top-5 bg-sun/95 text-ink text-[11px] font-bold px-3 py-1.5 rounded-full"><i class="bi bi-camera-fill"></i> Photo of PD goes here</span>
+    </div>
+    <div class="p-7 sm:p-12 lg:p-14 flex flex-col justify-center">
+      <p class="text-grape font-bold text-[12px] uppercase tracking-[.16em] mb-2">Behind the Brand</p>
+      <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight mb-5">A Mission to Anchor Young Hearts in Faith</h2>
+      <p class="text-[16px] text-slate-700 leading-relaxed mb-6">"As an author and educator, I created <strong>800BYPD</strong> out of a desire to make God’s Word accessible, engaging, and memorable for children. From bedtime storybooks to hands-on scripture puzzles and affirmation flashcards, every item is prayerfully designed to help parents raise confident, joyful, and faith-filled children."</p>
+      <p class="font-bold text-ink mb-7">Pelumi Dada (PD), Founder &amp; Author</p>
+      <a href="#" class="h-12 px-6 bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2"><i class="bi bi-whatsapp"></i> Chat with PD on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. AUDIO + DELIVERY (bento) ============ -->
+<section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-16 sm:pt-24">
+  <div class="grid lg:grid-cols-12 gap-4 sm:gap-5">
+    <!-- audio -->
+    <div class="lg:col-span-5 rounded-[28px] bg-inkdeep text-white p-7 sm:p-9 relative overflow-hidden flex flex-col">
+      <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-grape/40 blur-2xl"></div>
+      <div class="w-14 h-14 rounded-2xl bg-[#1DB954] flex items-center justify-center text-3xl mb-6"><i class="bi bi-spotify"></i></div>
+      <p class="text-sun font-bold text-[11px] uppercase tracking-[.16em] mb-2">Audio Companion Stream</p>
+      <h3 class="font-fun font-semibold text-[26px] leading-tight mb-3">Affirmations, Bedtime Faith Stories &amp; Scripture Audio</h3>
+      <p class="text-[14px] text-indigo-200 mb-6">Listen to "The Steadfast Love of God" &amp; "Starry Night Journey" narrated by PD.</p>
+      <!-- mini player visual -->
+      <div class="relative bg-white/10 rounded-2xl p-3 flex items-center gap-3 mb-6">
+        <img src="../public/images/products/audio_starry_night.svg" class="w-12 h-12 rounded-xl bg-ink" alt="">
+        <div class="flex-1 min-w-0">
+          <div class="text-[13px] font-bold truncate">Starry Night Journey</div>
+          <div class="h-1 bg-white/20 rounded-full mt-2"><div class="h-1 w-2/5 bg-sun rounded-full"></div></div>
+        </div>
+        <span class="w-10 h-10 rounded-full bg-white text-inkdeep flex items-center justify-center"><i class="bi bi-play-fill text-xl"></i></span>
+      </div>
+      <button class="relative mt-auto h-12 px-6 bg-[#1DB954] hover:bg-emerald-600 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2"><i class="bi bi-play-circle-fill"></i> Listen on Spotify</button>
+    </div>
+    <!-- delivery -->
+    <div class="lg:col-span-7 rounded-[28px] bg-white shadow-soft p-7 sm:p-9">
+      <p class="text-grape font-bold text-[12px] uppercase tracking-[.16em] mb-2">Shipping &amp; Support</p>
+      <h3 class="font-fun font-semibold text-[26px] sm:text-[30px] text-ink leading-tight mb-7">Fast, Safe &amp; Dependable Delivery</h3>
+      <div class="grid sm:grid-cols-2 gap-x-8 gap-y-6">
+        <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-lilac text-grape flex items-center justify-center text-xl"><i class="bi bi-truck"></i></span><div><h4 class="font-bold text-ink text-[15px]">Lagos Express</h4><p class="text-[13px] text-slate-500 leading-relaxed">1–2 business days flat delivery across all Lagos locations.</p></div></div>
+        <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-peach text-amber-700 flex items-center justify-center text-xl"><i class="bi bi-geo-alt-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">All 36 States</h4><p class="text-[13px] text-slate-500 leading-relaxed">3–5 business days nationwide delivery via dependable tracked courier.</p></div></div>
+        <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-mint text-emerald-700 flex items-center justify-center text-xl"><i class="bi bi-patch-check-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">Quality Assured</h4><p class="text-[13px] text-slate-500 leading-relaxed">Carefully inspected and securely packaged to arrive at your door in pristine condition.</p></div></div>
+        <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl"><i class="bi bi-lock-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">Secure Payments</h4><p class="text-[13px] text-slate-500 leading-relaxed">Encrypted checkout via Paystack with Cards, Bank Transfer, &amp; USSD.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="mt-20 sm:mt-28 bg-ink text-indigo-200">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-12 gap-10 text-[13px]">
+    <div class="lg:col-span-4">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-sun text-ink rounded-xl flex items-center justify-center font-fun font-bold text-xl rotate-3">8</div>
+        <span class="font-fun text-2xl font-bold text-white">800BY<span class="text-sun">PD</span></span>
+      </div>
+      <p class="leading-relaxed mb-4 max-w-sm">Faith-filled children's bookstore and audio workshop created by <strong class="text-white">PD</strong>. Nurturing young hearts in God's love, character, and wisdom through scripture puzzles, biblical affirmations, illustrated storybooks, and audio episodes.</p>
+      <p class="text-sun font-bold"><i class="bi bi-geo-alt-fill mr-1"></i> Based in Lagos, Nigeria</p>
+    </div>
+    <div class="lg:col-span-2">
+      <h4 class="text-white font-bold mb-4">Quick Links</h4>
+      <ul class="space-y-3"><li>Explore All Products</li><li>Curated Value Bundles</li><li>Spotify Audiobooks</li><li>Customer Account</li></ul>
+    </div>
+    <div class="lg:col-span-3">
+      <h4 class="text-white font-bold mb-4">Customer Care &amp; Delivery</h4>
+      <ul class="space-y-3"><li><i class="bi bi-whatsapp mr-1.5"></i> +234 816 425 4442</li><li><i class="bi bi-envelope mr-1.5"></i> 800bypd@gmail.com</li><li>Lagos: 1–2 Days Flat (₦2,500)</li><li>Nationwide: 3–5 Days Tracked (₦4,000)</li></ul>
+    </div>
+    <div class="lg:col-span-3">
+      <h4 class="text-white font-bold mb-4">Secure Shopping</h4>
+      <ul class="space-y-3"><li>Paystack 256-Bit SSL Encryption</li><li>Cards, Direct Transfer &amp; USSD</li><li>100% Non-Toxic Child-Safe Board</li></ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-5 text-[12px] flex flex-col sm:flex-row justify-between gap-2">
+      <span>&copy; 2026 <strong class="text-white">800BYPD</strong>. All rights reserved.</span>
+      <span>Paystack SSL Secured · Non-Toxic Child-Safe Materials · Fast Nationwide Delivery</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
