@@ -10,7 +10,7 @@
                 <span class="text-xs text-slate-500 font-mono">/admin</span>
             </div>
             <h1 class="font-whimsical font-bold text-2xl sm:text-3xl text-slate-900">Dashboard</h1>
-            <p class="text-xs text-slate-500">Overview of store sales, monthly orders revenue, product performance, and latest customer orders.</p>
+            <p class="text-xs text-slate-500">Sales, visitors, abandoned carts, best sellers and the latest orders.</p>
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
@@ -59,74 +59,297 @@
         @endif
     </div>
 
-    <!-- Overview Stat Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-        <!-- Total Orders Card -->
-        <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm transition hover:shadow-md">
-            <div class="text-xs font-bold text-slate-500 mb-2">Total Orders</div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 font-whimsical tracking-tight">{{ number_format($totalOrders) }}</div>
-            <div class="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                <span>All orders currently listed</span>
-            </div>
-        </div>
+    @php
+        $naira = fn ($v) => '₦' . number_format((float) $v, 0);
+        $card = 'bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm';
+        $tile = 'bg-white p-5 rounded-3xl border border-slate-200 shadow-sm';
+        $change = function ($pct) {
+            if ($pct === null) return '<span class="text-slate-400">no earlier data</span>';
+            $up = $pct >= 0;
+            return '<span class="' . ($up ? 'text-emerald-700' : 'text-rose-700') . '"><i class="bi bi-arrow-' . ($up ? 'up' : 'down') . '-right"></i> ' . abs($pct) . '% vs previous period</span>';
+        };
+        $funnelTop = max(1, $funnel[0]['count']);
+    @endphp
 
-        <!-- Total Goods Sold Card -->
-        <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm transition hover:shadow-md">
-            <div class="text-xs font-bold text-slate-500 mb-2">Total Goods Sold</div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 font-whimsical tracking-tight">₦{{ number_format($totalGoodsSold, 2) }}</div>
-            <div class="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                <span>Total value of goods sold</span>
-            </div>
+    <!-- Period filter -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+            <h2 class="font-bold text-slate-900 text-lg">Store performance</h2>
+            <p class="text-xs text-slate-500">
+                Money figures count <strong>paid orders only</strong>.
+                @if($testOrderCount > 0) {{ $testOrderCount }} Paystack test-mode {{ \Illuminate\Support\Str::plural('order', $testOrderCount) }} {{ $testOrderCount === 1 ? 'is' : 'are' }} left out. @endif
+                Times are Lagos time.
+            </p>
         </div>
-
-        <!-- Total Products Card -->
-        <div class="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm transition hover:shadow-md">
-            <div class="text-xs font-bold text-slate-500 mb-2">Total Products</div>
-            <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 font-whimsical tracking-tight">{{ number_format($totalProducts) }}</div>
-            <div class="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                <span>All products currently listed</span>
-            </div>
+        <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-2xl text-xs font-bold" role="group" aria-label="Date range">
+            @foreach($ranges as $key => $label)
+                <a href="{{ route('admin.dashboard', ['range' => $key]) }}"
+                   class="px-3 py-1.5 rounded-xl transition {{ $range === (string) $key ? 'bg-white text-ink shadow-sm' : 'text-slate-500 hover:text-slate-800' }}"
+                   @if($range === (string) $key) aria-current="true" @endif>{{ $label }}</a>
+            @endforeach
         </div>
     </div>
 
-    <!-- Monthly Charts Section: Revenue & Orders Per Month -->
+    <!-- Sales tiles -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1">Revenue (paid)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ $naira($sales['revenue']) }}</div>
+            <div class="text-[11px] font-semibold mt-1">{!! $change($sales['revenue_change']) !!}</div>
+        </div>
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1">Paid orders</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ number_format($sales['paid_orders']) }}</div>
+            <div class="text-[11px] font-semibold mt-1">{!! $change($sales['orders_change']) !!}</div>
+        </div>
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1">Average order value</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ $naira($sales['avg_order']) }}</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-1">{{ number_format($sales['customers']) }} paying {{ \Illuminate\Support\Str::plural('customer', $sales['customers']) }}</div>
+        </div>
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1">All-time revenue</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ $naira($sales['all_time_revenue']) }}</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-1">{{ number_format($sales['all_time_orders']) }} paid orders · {{ $activeProducts }} products live</div>
+        </div>
+        <a href="{{ route('admin.verifications') }}" class="{{ $tile }} hover:ring-2 hover:ring-amber-300 transition">
+            <div class="text-xs font-bold text-slate-500 mb-1"><i class="bi bi-hourglass-split text-amber-600"></i> Awaiting your approval</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ number_format($pendingVerifications) }}</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-1">bank transfers worth {{ $naira($pendingVerificationValue) }}</div>
+        </a>
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1"><i class="bi bi-cart-x text-rose-600"></i> Abandoned carts</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ number_format($abandonedCarts['count']) }}</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-1">{{ $naira($abandonedCarts['value']) }} left in carts @if($cartAbandonmentRate !== null)· {{ $cartAbandonmentRate }}% of carts started @endif</div>
+        </div>
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1"><i class="bi bi-credit-card-2-back text-rose-600"></i> Unpaid checkouts</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ number_format($abandonedCheckouts['count']) }}</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-1">{{ $naira($abandonedCheckouts['value']) }} in card orders not completed</div>
+        </div>
+        <div class="{{ $tile }}">
+            <div class="text-xs font-bold text-slate-500 mb-1"><i class="bi bi-lightning-charge text-emerald-600"></i> Shopping right now</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-whimsical">{{ number_format($abandonedCarts['active_now']) }}</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-1">carts active in the last hour</div>
+        </div>
+    </div>
+
+    <!-- Sales charts -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Monthly Sales Revenue Chart -->
-        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Monthly Sales Revenue</h3>
-            </div>
-            <div class="relative w-full h-64 sm:h-72">
-                <canvas id="monthlyRevenueChart"></canvas>
-            </div>
-            <div class="flex items-center justify-center gap-2 mt-4 text-xs font-semibold text-slate-600">
-                <span class="inline-block w-3.5 h-3.5 border-2 border-amber-500 bg-amber-100 rounded-sm"></span>
-                <span>Sales Revenue</span>
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base">Revenue {{ $series['monthly'] ? 'per month' : 'per day' }}</h3>
+            <p class="text-xs text-slate-500 mb-3">Paid orders, {{ strtolower($rangeLabel) }}</p>
+            <div class="relative w-full h-60"><canvas id="revenueChart" aria-label="Revenue chart"></canvas></div>
+        </div>
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base">Paid orders {{ $series['monthly'] ? 'per month' : 'per day' }}</h3>
+            <p class="text-xs text-slate-500 mb-3">Number of paid orders, {{ strtolower($rangeLabel) }}</p>
+            <div class="relative w-full h-60"><canvas id="ordersChart" aria-label="Orders chart"></canvas></div>
+        </div>
+    </div>
+
+    <!-- Traffic -->
+    <div class="{{ $card }} space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+                <h3 class="font-bold text-slate-900 text-lg">Visitors</h3>
+                <p class="text-xs text-slate-500">
+                    Counted on the site itself, with no cookies and no IP addresses stored. Bots and logged-in staff are left out.
+                    @if($traffic['tracking_since']) Tracking since {{ $traffic['tracking_since']->format('j M Y') }}. @else Tracking starts with the next visit. @endif
+                </p>
             </div>
         </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-lilac/60 p-4">
+                <div class="text-xs font-bold text-slate-500">Visitors</div>
+                <div class="text-2xl font-extrabold text-slate-900 font-whimsical">{{ number_format($traffic['visitors']) }}</div>
+                <div class="text-[11px] font-semibold">{!! $change($traffic['visitors_change']) !!}</div>
+            </div>
+            <div class="rounded-2xl bg-lilac/60 p-4">
+                <div class="text-xs font-bold text-slate-500">Page views</div>
+                <div class="text-2xl font-extrabold text-slate-900 font-whimsical">{{ number_format($traffic['page_views']) }}</div>
+                <div class="text-[11px] font-semibold text-slate-500">{{ $traffic['pages_per_session'] }} pages per visit</div>
+            </div>
+            <div class="rounded-2xl bg-lilac/60 p-4">
+                <div class="text-xs font-bold text-slate-500">Visits</div>
+                <div class="text-2xl font-extrabold text-slate-900 font-whimsical">{{ number_format($traffic['sessions']) }}</div>
+                <div class="text-[11px] font-semibold text-slate-500">browsing sessions</div>
+            </div>
+            <div class="rounded-2xl bg-lilac/60 p-4">
+                <div class="text-xs font-bold text-slate-500">Conversion rate</div>
+                <div class="text-2xl font-extrabold text-slate-900 font-whimsical">{{ $traffic['conversion_rate'] !== null ? $traffic['conversion_rate'] . '%' : '-' }}</div>
+                <div class="text-[11px] font-semibold text-slate-500">visits that ended in a paid order</div>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-bold text-slate-800 text-sm mb-2">Visitors {{ $series['monthly'] ? 'per month' : 'per day' }}</h4>
+            <div class="relative w-full h-56"><canvas id="visitorsChart" aria-label="Visitors chart"></canvas></div>
+        </div>
+    </div>
 
-        <!-- Orders Per Month Chart -->
-        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col justify-between">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-slate-900 text-base sm:text-lg">Orders Per Month</h3>
+    <!-- Funnel + sources/devices -->
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="{{ $card }} lg:col-span-3">
+            <h3 class="font-bold text-slate-900 text-base">Shopping funnel</h3>
+            <p class="text-xs text-slate-500 mb-4">How far visits get, {{ strtolower($rangeLabel) }}. Each step shows the share of all visits.</p>
+            <div class="space-y-3">
+                @foreach($funnel as $i => $step)
+                    @php
+                        $pct = round($step['count'] / $funnelTop * 100);
+                        $prev = $i > 0 ? $funnel[$i - 1]['count'] : null;
+                        $stepRate = $prev ? round($step['count'] / max(1, $prev) * 100) : null;
+                    @endphp
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-slate-800">{{ $step['label'] }}</span>
+                            <span class="text-slate-600 tabular-nums">{{ number_format($step['count']) }} <span class="text-slate-400">({{ $pct }}%)</span>@if($stepRate !== null)<span class="text-slate-400"> · {{ min(100, $stepRate) }}% of previous step</span>@endif</span>
+                        </div>
+                        <div class="h-3 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-grape" style="width: {{ max($step['count'] > 0 ? 2 : 0, min(100, $pct)) }}%"></div></div>
+                    </div>
+                @endforeach
             </div>
-            <div class="relative w-full h-64 sm:h-72">
-                <canvas id="ordersPerMonthChart"></canvas>
+        </div>
+        <div class="{{ $card }} lg:col-span-2 space-y-5">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Where visitors come from</h3>
+                @forelse($sources as $s)
+                    <div class="flex justify-between text-xs py-1.5 border-b border-slate-100 last:border-0"><span class="font-semibold text-slate-800 truncate pr-2">{{ $s['source'] }}</span><span class="tabular-nums text-slate-600">{{ number_format($s['visitors']) }}</span></div>
+                @empty
+                    <p class="text-xs text-slate-400">No visits recorded yet.</p>
+                @endforelse
+                <p class="text-[11px] text-slate-400 mt-2">Tip: add <code>?utm_source=instagram</code> (or whatsapp, flyer, etc.) to links you share to see exactly which posts bring visitors.</p>
             </div>
-            <div class="flex items-center justify-center gap-2 mt-4 text-xs font-semibold text-slate-600">
-                <span class="inline-block w-3.5 h-3.5 border-2 border-amber-500 bg-amber-100 rounded-sm"></span>
-                <span>Orders</span>
+            <div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Devices</h3>
+                @forelse($devices as $d)
+                    <div class="flex justify-between text-xs py-1.5 border-b border-slate-100 last:border-0"><span class="font-semibold text-slate-800">{{ $d['device'] }}</span><span class="tabular-nums text-slate-600">{{ number_format($d['visitors']) }} ({{ $traffic['visitors'] > 0 ? round($d['visitors'] / $traffic['visitors'] * 100) : 0 }}%)</span></div>
+                @empty
+                    <p class="text-xs text-slate-400">No visits recorded yet.</p>
+                @endforelse
             </div>
         </div>
     </div>
 
-    <!-- Sales by Product Bar Chart Section -->
-    <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-slate-900 text-base sm:text-lg">Sales by Product</h3>
+    <!-- Pages & products viewed -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base mb-3">Most visited pages</h3>
+            <table class="w-full text-xs">
+                <thead><tr class="text-slate-500 text-left border-b border-slate-100"><th class="py-2 font-semibold">Page</th><th class="py-2 font-semibold text-right">Views</th><th class="py-2 font-semibold text-right">Visitors</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($topPages as $p)
+                        <tr><td class="py-2 pr-2"><a href="{{ url($p['path']) }}" target="_blank" rel="noopener" class="font-semibold text-slate-800 hover:text-grape">{{ $p['label'] }}</a></td><td class="py-2 text-right tabular-nums">{{ number_format($p['views']) }}</td><td class="py-2 text-right tabular-nums">{{ number_format($p['visitors']) }}</td></tr>
+                    @empty
+                        <tr><td colspan="3" class="py-6 text-center text-slate-400">No page views recorded yet.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-        <div class="relative w-full h-72 sm:h-80">
-            <canvas id="salesByProductChart"></canvas>
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base mb-3">Most viewed products</h3>
+            <table class="w-full text-xs">
+                <thead><tr class="text-slate-500 text-left border-b border-slate-100"><th class="py-2 font-semibold">Product</th><th class="py-2 font-semibold text-right">Views</th><th class="py-2 font-semibold text-right">Visitors</th><th class="py-2 font-semibold text-right">Sold</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($topProductsViewed as $p)
+                        <tr><td class="py-2 pr-2 font-semibold text-slate-800">{{ $p['name'] }}</td><td class="py-2 text-right tabular-nums">{{ number_format($p['views']) }}</td><td class="py-2 text-right tabular-nums">{{ number_format($p['visitors']) }}</td><td class="py-2 text-right tabular-nums">{{ number_format($p['sold']) }}</td></tr>
+                    @empty
+                        <tr><td colspan="4" class="py-6 text-center text-slate-400">No product views recorded yet.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <p class="text-[11px] text-slate-400 mt-2">Many views but few sales can point to a price, photo or description worth improving.</p>
+        </div>
+    </div>
+
+    <!-- What sells -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base mb-3">Best-selling products</h3>
+            <table class="w-full text-xs">
+                <thead><tr class="text-slate-500 text-left border-b border-slate-100"><th class="py-2 font-semibold">Item</th><th class="py-2 font-semibold text-right">Units</th><th class="py-2 font-semibold text-right">Sales</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($topProducts as $p)
+                        <tr><td class="py-2 pr-2 font-semibold text-slate-800">{{ $p->product_name }}</td><td class="py-2 text-right tabular-nums">{{ number_format($p->units) }}</td><td class="py-2 text-right tabular-nums">{{ $naira($p->sales) }}</td></tr>
+                    @empty
+                        <tr><td colspan="3" class="py-6 text-center text-slate-400">No paid product sales in this period.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base mb-3">Best-selling bundles</h3>
+            <table class="w-full text-xs">
+                <thead><tr class="text-slate-500 text-left border-b border-slate-100"><th class="py-2 font-semibold">Bundle</th><th class="py-2 font-semibold text-right">Units</th><th class="py-2 font-semibold text-right">Sales</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse($topBundles as $p)
+                        <tr><td class="py-2 pr-2 font-semibold text-slate-800">{{ $p->product_name }}</td><td class="py-2 text-right tabular-nums">{{ number_format($p->units) }}</td><td class="py-2 text-right tabular-nums">{{ $naira($p->sales) }}</td></tr>
+                    @empty
+                        <tr><td colspan="3" class="py-6 text-center text-slate-400">No paid bundle sales in this period.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+            <p class="text-[11px] text-slate-500 mt-3 font-semibold"><i class="bi bi-box-seam"></i> Box add-ons sold: {{ number_format($boxAddOns) }}</p>
+        </div>
+        <div class="{{ $card }} space-y-5">
+            <div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Sales by state</h3>
+                @forelse($salesByState as $s)
+                    <div class="flex justify-between text-xs py-1.5 border-b border-slate-100 last:border-0"><span class="font-semibold text-slate-800">{{ $s->state ?: 'Not given' }}</span><span class="tabular-nums text-slate-600">{{ $s->orders }} · {{ $naira($s->sales) }}</span></div>
+                @empty
+                    <p class="text-xs text-slate-400">No paid orders in this period.</p>
+                @endforelse
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-900 text-base mb-2">Payment methods</h3>
+                @forelse($paymentMethods as $m)
+                    <div class="flex justify-between text-xs py-1.5 border-b border-slate-100 last:border-0"><span class="font-semibold text-slate-800">{{ $m->payment_method === 'bank_transfer' ? 'Bank transfer' : ucfirst($m->payment_method) }}</span><span class="tabular-nums text-slate-600">{{ $m->orders }} · {{ $naira($m->sales) }}</span></div>
+                @empty
+                    <p class="text-xs text-slate-400">No paid orders in this period.</p>
+                @endforelse
+            </div>
+        </div>
+    </div>
+
+    <!-- Abandoned carts & checkouts -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base">Abandoned carts</h3>
+            <p class="text-xs text-slate-500 mb-3">Items added but no order placed, and no activity for over an hour. Contact details show only when the shopper was logged in.</p>
+            <div class="space-y-2.5">
+                @forelse($abandonedCarts['list'] as $c)
+                    <div class="rounded-2xl border border-slate-100 p-3 text-xs">
+                        <div class="flex justify-between gap-2 font-bold text-slate-800">
+                            <span>{{ $c->user ? $c->user->name . ' (' . $c->user->email . ')' : 'Guest shopper' }}</span>
+                            <span class="tabular-nums">{{ $naira($c->subtotal) }}</span>
+                        </div>
+                        <div class="text-slate-600 mt-1">{{ collect($c->items)->map(fn ($i) => $i['quantity'] . '× ' . $i['name'])->implode(', ') }}</div>
+                        <div class="text-slate-400 mt-1">Last active {{ $c->last_activity_at->timezone($tz)->format('j M Y, g:ia') }} ({{ $c->last_activity_at->diffForHumans() }})</div>
+                    </div>
+                @empty
+                    <p class="text-xs text-slate-400 py-4 text-center">No abandoned carts in this period.</p>
+                @endforelse
+            </div>
+        </div>
+        <div class="{{ $card }}">
+            <h3 class="font-bold text-slate-900 text-base">Unpaid card checkouts</h3>
+            <p class="text-xs text-slate-500 mb-3">Customers who filled in checkout but did not finish paying by card. These have contact details, so they are worth a friendly follow-up.</p>
+            <div class="space-y-2.5">
+                @forelse($abandonedCheckouts['list'] as $o)
+                    <div class="rounded-2xl border border-slate-100 p-3 text-xs">
+                        <div class="flex justify-between gap-2 font-bold text-slate-800">
+                            <span>{{ $o->customer_name }} <span class="font-mono font-semibold text-slate-400">{{ $o->order_number }}</span></span>
+                            <span class="tabular-nums">{{ $naira($o->total_amount) }}</span>
+                        </div>
+                        <div class="text-slate-600 mt-1 flex flex-wrap gap-x-3">
+                            <a href="mailto:{{ $o->customer_email }}" class="hover:text-grape"><i class="bi bi-envelope"></i> {{ $o->customer_email }}</a>
+                            @if($o->customer_phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $o->customer_phone) }}" class="hover:text-grape"><i class="bi bi-telephone"></i> {{ $o->customer_phone }}</a>@endif
+                        </div>
+                        <div class="text-slate-400 mt-1">{{ ucfirst($o->payment_status) }} · {{ $o->created_at->timezone($tz)->format('j M Y, g:ia') }} · retry link: <span class="font-mono">{{ route('checkout.retry', $o->order_number) }}</span></div>
+                    </div>
+                @empty
+                    <p class="text-xs text-slate-400 py-4 text-center">No unpaid card checkouts in this period.</p>
+                @endforelse
+            </div>
         </div>
     </div>
 
@@ -137,6 +360,7 @@
             
             <!-- Table Search Bar -->
             <form action="{{ route('admin.dashboard') }}" method="GET" class="w-full sm:w-auto">
+                <input type="hidden" name="range" value="{{ $range }}">
                 <div class="relative w-full sm:w-64">
                     <input type="text" name="search" id="orderSearchInput" value="{{ request('search') }}" placeholder="Search" 
                         class="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-2xl text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-amber-400 transition shadow-sm">
@@ -163,7 +387,7 @@
                 <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
                     @forelse($latestOrders as $order)
                         <tr class="hover:bg-slate-50/60 transition group">
-                            <td class="p-3.5 font-bold font-mono text-slate-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</td>
+                            <td class="p-3.5 font-bold font-mono text-slate-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_test)<span class="ml-1 text-[10px] font-extrabold uppercase bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded-md">Test</span>@endif @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</td>
                             <td class="p-3.5 font-semibold text-slate-800 whitespace-nowrap">{{ $order->customer_name }}</td>
                             <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">₦{{ number_format($order->total_amount, 2) }}</td>
                             <td class="p-3.5 whitespace-nowrap">
@@ -186,7 +410,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="p-3.5 text-slate-600 whitespace-nowrap">{{ $order->created_at ? $order->created_at->format('d M Y H:i') : 'N/A' }}</td>
+                            <td class="p-3.5 text-slate-600 whitespace-nowrap">{{ $order->created_at ? $order->created_at->timezone($tz)->format('d M Y H:i') : 'N/A' }}</td>
                             <td class="p-3.5 text-right whitespace-nowrap">
                                 <a href="{{ route('admin.verifications') }}" class="text-purple-700 hover:text-purple-900 font-bold text-xs inline-flex items-center gap-1 group-hover:underline">
                                     Manage <i class="bi bi-arrow-right text-[10px]"></i>
@@ -210,225 +434,49 @@
     </div>
 </div>
 
-<!-- Chart.js Integration -->
+<!-- Charts (Chart.js) -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const monthlyLabels = {!! json_encode($monthlyLabels) !!};
-    const monthlyRevenueData = {!! json_encode($monthlyRevenue) !!};
-    const monthlyOrdersData = {!! json_encode($monthlyOrders) !!};
-    const productLabels = {!! json_encode($productLabels) !!};
-    const productSalesData = {!! json_encode($productSales) !!};
-
-    const commonLineOptions = {
+    const series = @json($series);
+    const naira = v => '₦' + Number(v).toLocaleString('en-NG', { maximumFractionDigits: 0 });
+    const base = {
         responsive: true,
         maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
         plugins: {
-            legend: {
-                display: false
-            },
-            tooltip: {
-                backgroundColor: '#1E1B4B',
-                titleFont: { size: 12, weight: 'bold' },
-                bodyFont: { size: 12 },
-                padding: 10,
-                cornerRadius: 8,
-                displayColors: false
-            }
+            legend: { display: false },
+            tooltip: { backgroundColor: '#1E1B4B', padding: 10, cornerRadius: 8, displayColors: false, titleFont: { weight: 'bold' } }
         },
         scales: {
-            x: {
-                grid: {
-                    display: false
-                },
-                ticks: {
-                    font: { size: 10 },
-                    color: '#64748B',
-                    maxRotation: 45,
-                    minRotation: 45
-                }
-            },
-            y: {
-                beginAtZero: true,
-                grid: {
-                    color: '#F1F5F9',
-                    borderDash: [2, 2]
-                },
-                ticks: {
-                    font: { size: 11 },
-                    color: '#64748B'
-                }
-            }
+            x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#64748B', autoSkip: true, maxTicksLimit: 10, maxRotation: 0 } },
+            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, border: { display: false }, ticks: { font: { size: 11 }, color: '#64748B', precision: 0 } }
         }
     };
+    const merge = (extra) => Object.assign({}, base, extra, { plugins: Object.assign({}, base.plugins, extra.plugins || {}), scales: Object.assign({}, base.scales, extra.scales || {}) });
 
-    // 1. Monthly Sales Revenue Chart
-    const revenueCtx = document.getElementById('monthlyRevenueChart');
-    if (revenueCtx) {
-        new Chart(revenueCtx, {
+    const line = (id, label, data, color, fmt) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        new Chart(el, {
             type: 'line',
-            data: {
-                labels: monthlyLabels,
-                datasets: [{
-                    label: 'Sales Revenue',
-                    data: monthlyRevenueData,
-                    borderColor: '#F59E0B',
-                    backgroundColor: 'rgba(245, 158, 11, 0.08)',
-                    borderWidth: 2,
-                    pointBackgroundColor: '#F59E0B',
-                    pointBorderColor: '#FFFFFF',
-                    pointBorderWidth: 2,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    tension: 0.35,
-                    fill: true
-                }]
-            },
-            options: {
-                ...commonLineOptions,
-                plugins: {
-                    ...commonLineOptions.plugins,
-                    tooltip: {
-                        ...commonLineOptions.plugins.tooltip,
-                        callbacks: {
-                            label: function(context) {
-                                return 'Revenue: ₦' + Number(context.parsed.y).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    ...commonLineOptions.scales,
-                    y: {
-                        ...commonLineOptions.scales.y,
-                        ticks: {
-                            ...commonLineOptions.scales.y.ticks,
-                            callback: function(value) {
-                                return '₦' + value.toLocaleString();
-                            }
-                        }
-                    }
-                }
-            }
+            data: { labels: series.labels, datasets: [{ label, data, borderColor: color, backgroundColor: color + '14', borderWidth: 2, pointRadius: series.labels.length > 31 ? 0 : 3, pointHoverRadius: 6, pointBackgroundColor: color, pointBorderColor: '#fff', pointBorderWidth: 2, pointHitRadius: 12, tension: 0.3, fill: true }] },
+            options: merge({
+                plugins: { tooltip: Object.assign({}, base.plugins.tooltip, { callbacks: { label: c => label + ': ' + fmt(c.parsed.y) } }) },
+                scales: { y: Object.assign({}, base.scales.y, { ticks: Object.assign({}, base.scales.y.ticks, { callback: v => fmt(v) }) }) }
+            })
         });
-    }
+    };
 
-    // 2. Orders Per Month Chart
-    const ordersCtx = document.getElementById('ordersPerMonthChart');
-    if (ordersCtx) {
-        new Chart(ordersCtx, {
-            type: 'line',
-            data: {
-                labels: monthlyLabels,
-                datasets: [{
-                    label: 'Orders',
-                    data: monthlyOrdersData,
-                    borderColor: '#F59E0B',
-                    backgroundColor: 'rgba(245, 158, 11, 0.08)',
-                    borderWidth: 2,
-                    pointBackgroundColor: '#F59E0B',
-                    pointBorderColor: '#FFFFFF',
-                    pointBorderWidth: 2,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    tension: 0.35,
-                    fill: true
-                }]
-            },
-            options: {
-                ...commonLineOptions,
-                plugins: {
-                    ...commonLineOptions.plugins,
-                    tooltip: {
-                        ...commonLineOptions.plugins.tooltip,
-                        callbacks: {
-                            label: function(context) {
-                                return 'Orders: ' + context.parsed.y;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    ...commonLineOptions.scales,
-                    y: {
-                        ...commonLineOptions.scales.y,
-                        ticks: {
-                            ...commonLineOptions.scales.y.ticks,
-                            stepSize: 1,
-                            precision: 0
-                        }
-                    }
-                }
-            }
-        });
-    }
+    line('revenueChart', 'Revenue', series.revenue, '#D97706', naira);
+    line('visitorsChart', 'Visitors', series.visitors, '#7C3AED', v => Number(v).toLocaleString());
 
-    // 3. Sales by Product Bar Chart
-    const productCtx = document.getElementById('salesByProductChart');
-    if (productCtx) {
-        new Chart(productCtx, {
+    const ordersEl = document.getElementById('ordersChart');
+    if (ordersEl) {
+        new Chart(ordersEl, {
             type: 'bar',
-            data: {
-                labels: productLabels.map(l => l.length > 20 ? l.substring(0, 18) + '...' : l),
-                datasets: [{
-                    label: 'Units Sold',
-                    data: productSalesData,
-                    backgroundColor: 'rgba(254, 243, 199, 0.85)',
-                    borderColor: '#F59E0B',
-                    borderWidth: 1.5,
-                    borderRadius: 4,
-                    borderSkipped: false
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        backgroundColor: '#1E1B4B',
-                        titleFont: { size: 12, weight: 'bold' },
-                        bodyFont: { size: 12 },
-                        padding: 10,
-                        cornerRadius: 8,
-                        callbacks: {
-                            title: function(items) {
-                                if (!items.length) return '';
-                                const index = items[0].dataIndex;
-                                return productLabels[index] || items[0].label;
-                            },
-                            label: function(context) {
-                                return 'Sales: ' + context.parsed.y + ' units';
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: {
-                            display: false
-                        },
-                        ticks: {
-                            font: { size: 11 },
-                            color: '#475569'
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: '#F1F5F9'
-                        },
-                        ticks: {
-                            font: { size: 11 },
-                            color: '#64748B',
-                            stepSize: 5,
-                            precision: 0
-                        }
-                    }
-                }
-            }
+            data: { labels: series.labels, datasets: [{ label: 'Paid orders', data: series.orders, backgroundColor: '#312E81', borderRadius: 4, borderSkipped: 'start', maxBarThickness: 28 }] },
+            options: merge({ plugins: { tooltip: Object.assign({}, base.plugins.tooltip, { callbacks: { label: c => 'Paid orders: ' + c.parsed.y } }) } })
         });
     }
 });

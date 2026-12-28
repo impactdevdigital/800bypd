@@ -13,11 +13,12 @@ class Order extends Model
         'subtotal', 'discount_amount', 'shipping_fee', 'total_amount',
         'payment_method', 'payment_status', 'payment_reference',
         'bank_transfer_receipt', 'order_status',
-        'is_preorder', 'preorder_processing_days',
+        'is_preorder', 'preorder_processing_days', 'is_test',
     ];
 
     protected $casts = [
         'is_preorder' => 'boolean',
+        'is_test' => 'boolean',
     ];
 
     public function items() {

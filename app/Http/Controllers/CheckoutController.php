@@ -112,6 +112,7 @@ class CheckoutController extends Controller
             'order_status' => 'pending',
             'is_preorder' => \App\Support\Preorder::enabled(),
             'preorder_processing_days' => \App\Support\Preorder::enabled() ? \App\Support\Preorder::days() : null,
+            'is_test' => \App\Support\Analytics::isTestPayment($validated['payment_method']),
         ]);
 
         foreach ($cart as $item) {
@@ -140,6 +141,8 @@ class CheckoutController extends Controller
                 'quantity' => 1,
             ]);
         }
+
+        \App\Support\Analytics::cartConverted($request, $order);
 
         $this->sendOrderEmails($order);
 
