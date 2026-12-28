@@ -156,7 +156,7 @@
                         <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest Arrivals</option>
                         <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
                         <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
-                        <option value="bestsellers" {{ request('sort') == 'bestsellers' ? 'selected' : '' }}>Featured</option>
+                        <option value="bestsellers" {{ request('sort') == 'bestsellers' ? 'selected' : '' }}>Featured / Bestsellers</option>
                     </select>
                 </div>
 

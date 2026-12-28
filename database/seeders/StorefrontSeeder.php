@@ -312,18 +312,26 @@ class StorefrontSeeder extends Seeder
             [$puzSet6], [$puzSet12], [$colSet], [$fc1, $fc1_v2], [$kiki],
         ]);
 
-        // The Adventure Bundle (6 items): 6-piece puzzle set (3) + colouring book set (2) + Small affirmation cards (1)
-        $makeBundle('the-adventure-bundle-6pc-small', [
-            'name' => 'The Adventure Bundle',
-            'badge' => '6 Items',
-            'price' => 33500.00,
-            'original_price' => 34500.00,
-            'image' => 'products/bundle_starter_box.svg',
-            'description' => 'The Adventure Bundle: the 6-piece jigsaw puzzle set (3 puzzles), the colouring book set (2 books) and the Small Affirmation Cards.',
-            'sort_order' => 2,
-        ], [
-            [$puzSet6], [$colSet], [$fc1, $fc1_v1],
-        ]);
+        // The Adventure Bundle: puzzles (24K) + colouring books (5.5K) + affirmation cards (small 4K or large 5.5K)
+        $adventure = [
+            ['the-adventure-bundle-6pc-small', '6-Piece Puzzles + Small Cards', 'three 6-piece puzzles', $puzSet6, $fc1_v1, 'Small', 33500.00, 34500.00, 2],
+            ['the-adventure-bundle-6pc-large', '6-Piece Puzzles + Large Cards', 'three 6-piece puzzles', $puzSet6, $fc1_v2, 'Large', 35000.00, 36000.00, 3],
+            ['the-adventure-bundle-12pc-small', '12-Piece Puzzles + Small Cards', 'two 12-piece puzzles', $puzSet12, $fc1_v1, 'Small', 33500.00, 34500.00, 4],
+            ['the-adventure-bundle-12pc-large', '12-Piece Puzzles + Large Cards', 'two 12-piece puzzles', $puzSet12, $fc1_v2, 'Large', 35000.00, 36000.00, 5],
+        ];
+        foreach ($adventure as [$slug, $label, $puzzleText, $puzzleSet, $cardVariant, $cardSize, $price, $original, $sort]) {
+            $makeBundle($slug, [
+                'name' => 'The Adventure Bundle',
+                'badge' => $label,
+                'price' => $price,
+                'original_price' => $original,
+                'image' => 'products/bundle_starter_box.svg',
+                'description' => "The Adventure Bundle with {$puzzleText}, both colouring books and the {$cardSize} Affirmation Cards.",
+                'sort_order' => $sort,
+            ], [
+                [$puzzleSet], [$colSet], [$fc1, $cardVariant],
+            ]);
+        }
 
         // 8. Reviews: none are seeded (only real customer reviews are added)
 

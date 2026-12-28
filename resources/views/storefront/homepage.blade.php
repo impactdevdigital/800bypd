@@ -31,7 +31,7 @@
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 mb-6">
                     <a href="#bestsellers" class="h-14 px-7 whitespace-nowrap bg-ink hover:bg-inkdeep text-white font-bold rounded-full flex items-center justify-center gap-2 text-[14px] shadow-lift transition">
-                        <i class="bi bi-star-fill text-sun"></i> Shop Featured Products
+                        <i class="bi bi-star-fill text-sun"></i> Shop Bestsellers
                     </a>
                     <a href="#bundles-section" class="h-14 px-7 whitespace-nowrap bg-sun hover:bg-yellow-300 text-ink font-bold rounded-full flex items-center justify-center gap-2 text-[14px] transition">
                         <i class="bi bi-box2-heart-fill"></i> Buy Ready-Made Bundles
@@ -167,9 +167,9 @@
 <section id="bestsellers" class="pt-16 sm:pt-24 scroll-mt-28">
     <div class="flex items-end justify-between gap-4 mb-8">
         <div>
-            <p class="eyebrow mb-2 flex items-center gap-2"><i class="bi bi-stars text-amber-500"></i> Featured</p>
-            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight">Featured Products</h2>
-            <p class="text-[15px] text-slate-500 mt-2">Puzzles, colouring books, affirmation cards and storybooks by PD</p>
+            <p class="eyebrow mb-2 flex items-center gap-2"><i class="bi bi-trophy-fill text-amber-500"></i> Parent Favourites</p>
+            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight">Curated Bestsellers</h2>
+            <p class="text-[15px] text-slate-500 mt-2">Our most loved physical products for family devotions and active learning</p>
         </div>
         <a href="{{ route('catalog.index') }}" class="hidden sm:flex h-11 px-5 rounded-full border border-ink/15 text-ink font-bold text-[13px] items-center gap-2 hover:bg-ink hover:text-white transition whitespace-nowrap">Explore All Products <i class="bi bi-arrow-right"></i></a>
     </div>
@@ -227,6 +227,21 @@
             <a href="{{ route('bundles.index') }}" class="h-12 px-6 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2 whitespace-nowrap transition">View Dedicated Bundles Page <i class="bi bi-arrow-right"></i></a>
         </div>
 
+        @if($bundles->count() > 1)
+        <div class="relative flex lg:hidden items-center justify-between gap-3 mb-4">
+            <span class="flex items-center gap-2 text-[13px] font-bold text-white whitespace-nowrap">
+                <i class="bi bi-hand-index-thumb-fill text-sun bundle-swipe-hint"></i>
+                <span>Swipe to see all <span class="text-sun">{{ $bundles->count() }}</span></span>
+            </span>
+            <div class="flex items-center gap-2">
+                <span id="bundleCarouselCounter" class="text-[12px] font-bold text-indigo-200 tabular-nums whitespace-nowrap">1 / {{ $bundles->count() }}</span>
+                <button type="button" onclick="stepBundleCarousel(-1)" id="bundlePrevBtn" class="w-10 h-10 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center transition disabled:opacity-30" aria-label="Previous bundle" disabled><i class="bi bi-chevron-left"></i></button>
+                <button type="button" onclick="stepBundleCarousel(1)" id="bundleNextBtn" class="w-10 h-10 rounded-full bg-sun text-ink flex items-center justify-center transition disabled:opacity-30" aria-label="Next bundle"><i class="bi bi-chevron-right"></i></button>
+            </div>
+        </div>
+        @endif
+
+        <div class="relative">
         <div id="bundlesCarousel" class="relative flex lg:grid lg:grid-cols-2 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-none -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
             @forelse($bundles as $index => $bundle)
                 @include('storefront.partials.bundle-card', ['bundle' => $bundle, 'index' => $index, 'formHandler' => 'handleHomepageAddBundle', 'buttonLabel' => 'Add to Cart', 'compact' => true])
@@ -236,9 +251,10 @@
                 </div>
             @endforelse
         </div>
+        <div id="bundleCarouselFade" class="lg:hidden pointer-events-none absolute -right-5 sm:right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-ink to-transparent transition-opacity"></div>
+        </div>
 
-        <div class="relative flex lg:hidden items-center justify-between mt-5 text-[12px] font-semibold text-indigo-200">
-            <span class="flex items-center gap-1.5"><i class="bi bi-arrow-left-right text-sun"></i> Swipe to compare bundles</span>
+        <div class="relative flex lg:hidden items-center justify-center mt-5">
             <div id="bundleCarouselDots" class="flex items-center gap-2">
                 @foreach($bundles as $index => $bundle)
                     <button type="button" onclick="scrollBundleCarousel({{ $index }})" aria-label="Go to bundle {{ $index + 1 }}" class="bundle-dot transition-all duration-300 rounded-full cursor-pointer {{ $index === 0 ? 'w-6 h-2.5 bg-[#FACC15]' : 'w-2.5 h-2.5 bg-indigo-300/40 hover:bg-indigo-200' }}"></button>
@@ -352,10 +368,18 @@ function scrollBundleCarousel(index) {
     }
 }
 
+function stepBundleCarousel(dir) {
+    const carousel = document.getElementById('bundlesCarousel');
+    if (!carousel) return;
+    const cards = carousel.querySelectorAll('[data-bundle-index]');
+    const next = Math.min(Math.max(window.__bundleActive + dir, 0), cards.length - 1);
+    scrollBundleCarousel(next);
+}
+
 function updateBundleCarouselDots() {
     const carousel = document.getElementById('bundlesCarousel');
     const dots = document.querySelectorAll('#bundleCarouselDots .bundle-dot');
-    if (!carousel || dots.length === 0) return;
+    if (!carousel) return;
 
     const cards = carousel.querySelectorAll('[data-bundle-index]');
     if (cards.length === 0) return;
@@ -376,6 +400,16 @@ function updateBundleCarouselDots() {
         }
     });
 
+    window.__bundleActive = activeIndex;
+    const counter = document.getElementById('bundleCarouselCounter');
+    if (counter) counter.textContent = (activeIndex + 1) + ' / ' + cards.length;
+    const prev = document.getElementById('bundlePrevBtn');
+    const nextBtn = document.getElementById('bundleNextBtn');
+    if (prev) prev.disabled = activeIndex === 0;
+    if (nextBtn) nextBtn.disabled = activeIndex === cards.length - 1;
+    const fade = document.getElementById('bundleCarouselFade');
+    if (fade) fade.style.opacity = activeIndex === cards.length - 1 ? '0' : '1';
+
     dots.forEach((dot, idx) => {
         if (idx === activeIndex) {
             dot.className = 'bundle-dot transition-all duration-300 rounded-full cursor-pointer w-6 h-2.5 bg-[#FACC15]';
@@ -392,6 +426,24 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(updateBundleCarouselDots);
         }, { passive: true });
         updateBundleCarouselDots();
+
+        // First view on a phone: slide the cards a little and back, so it is clear they move
+        if ('IntersectionObserver' in window && carousel.scrollWidth > carousel.clientWidth + 10) {
+            const io = new IntersectionObserver((entries) => {
+                if (!entries[0].isIntersecting) return;
+                io.disconnect();
+                if (carousel.scrollLeft > 5 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                setTimeout(() => {
+                    carousel.style.scrollSnapType = 'none';
+                    carousel.scrollTo({ left: 90, behavior: 'smooth' });
+                    setTimeout(() => {
+                        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+                        setTimeout(() => { carousel.style.scrollSnapType = ''; }, 500);
+                    }, 650);
+                }, 400);
+            }, { threshold: 0.6 });
+            io.observe(carousel);
+        }
     }
 });
 </script>

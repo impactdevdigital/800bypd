@@ -22,3 +22,12 @@
     .field:focus { outline: none; border-color: #7C3AED; box-shadow: 0 0 0 4px rgba(124,58,237,.12); }
     .field-label { display: block; font-size: 13px; font-weight: 700; color: #312E81; margin-bottom: .4rem; }
 }
+
+/* Homepage bundles: hand icon that nudges sideways so the swipe is obvious */
+@keyframes bundle-swipe {
+    0%, 55%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px) rotate(-8deg); }
+    40% { transform: translateX(5px) rotate(8deg); }
+}
+.bundle-swipe-hint { display: inline-block; animation: bundle-swipe 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bundle-swipe-hint { animation: none; } }

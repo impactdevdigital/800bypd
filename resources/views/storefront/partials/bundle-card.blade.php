@@ -16,7 +16,7 @@
     $collageBg = ($index ?? 0) % 2 === 0 ? 'bg-peach' : 'bg-lilac';
 @endphp
 
-<div data-bundle-index="{{ $index ?? 0 }}" class="snap-center shrink-0 w-[86vw] max-w-[420px] lg:w-auto lg:max-w-none bg-cream text-slate-800 rounded-[24px] overflow-hidden flex flex-col {{ $compact ? 'xl:flex-row' : '' }} {{ $compact ? '' : 'shadow-soft' }}">
+<div data-bundle-index="{{ $index ?? 0 }}" class="snap-center shrink-0 w-[78vw] max-w-[400px] lg:w-auto lg:max-w-none bg-cream text-slate-800 rounded-[24px] overflow-hidden flex flex-col {{ $compact ? 'xl:flex-row' : '' }} {{ $compact ? '' : 'shadow-soft' }}">
     <!-- Collage of what's inside -->
     <div class="{{ $compact ? 'h-56 xl:h-auto xl:w-[40%] xl:min-h-[300px]' : 'h-64 sm:h-72' }} {{ $collageBg }} relative overflow-hidden flex-shrink-0">
         @if($collage->isNotEmpty())
