@@ -3,7 +3,7 @@
 @php
     $seoDesc = trim(preg_replace('/\s+/', ' ', strip_tags((string) $product->description)));
     $seoBase = (float) ($product->sale_price ?? $product->price);
-    $seoPrices = $product->variants->map(fn ($v) => (float) ($v->price ?? $seoBase))->push($seoBase)->filter(fn ($p) => $p > 0);
+    $seoPrices = $product->variants->toBase()->map(fn ($v) => (float) ($v->price ?? $seoBase))->push($seoBase)->filter(fn ($p) => $p > 0);
     $seoAvailability = \App\Support\Preorder::enabled()
         ? 'https://schema.org/PreOrder'
         : (($product->stock_quantity ?? 1) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock');
@@ -17,7 +17,7 @@
         '@type' => 'Product',
         'name' => $product->name,
         'description' => \Illuminate\Support\Str::limit($seoDesc, 500),
-        'image' => $product->gallery_images->map(fn ($img) => $img->url)->prepend($product->image_url)->unique()->values()->all(),
+        'image' => collect($product->gallery_images)->toBase()->map(fn ($img) => $img->url)->prepend($product->image_url)->unique()->values()->all(),
         'brand' => ['@type' => 'Brand', 'name' => '800BYPD'],
         'offers' => $seoOffer,
     ];
