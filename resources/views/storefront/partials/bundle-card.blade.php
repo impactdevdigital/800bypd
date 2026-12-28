@@ -38,11 +38,11 @@
 
     <div class="flex-1 min-w-0 p-6 sm:p-7 flex flex-col">
         @if($compact)
-            <span class="text-[12px] font-bold text-grape mb-1">Best for Ages 2–7</span>
+            <span class="text-[12px] font-bold text-grape mb-1">Best for Ages 3+</span>
         @else
             <div class="flex flex-wrap items-center gap-1.5 mb-2">
                 <span class="bg-lilac text-grape text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><i class="bi bi-box-seam-fill"></i> {{ $bundle->total_items_count }} Items Combo</span>
-                <span class="bg-white text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-full border border-ink/10">Ages 3–8 yrs</span>
+                <span class="bg-white text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-full border border-ink/10">Ages 3+ yrs</span>
             </div>
         @endif
 

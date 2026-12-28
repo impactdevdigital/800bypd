@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>800byPD website launch flyer</title>
+<!--
+  Website launch flyer for 800byPD.
+  Open with ?format=social (1080 x 1350, Instagram/WhatsApp) or ?format=a4 (A4 portrait, print).
+  Rendered files live next to this one (see render.ps1).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #312E81; --inkdeep: #1E1B4B; --grape: #7C3AED; --sun: #FACC15;
+    --cream: #FFFDF9; --lilac: #F4F1FF; --peach: #FFF5E6; --blush: #FFF0F5; --mint: #ECFDF5;
+    --h: 1350px;
+  }
+  html.a4 { --h: 1527px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d6ee; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink); }
+  .fun { font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; }
+  .naira { font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+
+  .flyer {
+    width: 1080px; height: var(--h); position: relative; overflow: hidden;
+    background: var(--cream); display: flex; flex-direction: column;
+  }
+  .dots { position: absolute; inset: 0; opacity: .45;
+    background-image: radial-gradient(#FACC15 2px, transparent 2px), radial-gradient(#C4B5FD 2px, transparent 2px);
+    background-size: 46px 46px; background-position: 0 0, 23px 23px; pointer-events: none; }
+
+  /* HERO */
+  .hero { position: relative; background: var(--ink); color: #fff; padding: 48px 60px 0; height: 560px; overflow: hidden; flex-shrink: 0; }
+  html.a4 .hero { height: 610px; }
+  .hero::before { content: ""; position: absolute; right: -120px; top: -140px; width: 560px; height: 560px; border-radius: 50%; background: var(--grape); opacity: .55; }
+  .hero::after { content: ""; position: absolute; left: -90px; bottom: -160px; width: 360px; height: 360px; border-radius: 50%; background: var(--sun); opacity: .16; }
+  .brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; }
+  .brand .tile { width: 58px; height: 58px; border-radius: 18px; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-size: 34px; font-weight: 700; transform: rotate(4deg); }
+  .brand .name { font-size: 34px; font-weight: 700; line-height: 1; }
+  .brand .name span { color: var(--sun); }
+  .brand .tag { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; color: #C7C3F5; margin-top: 6px; }
+  .live { position: absolute; z-index: 2; right: 60px; top: 56px; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; padding: 10px 18px; border-radius: 999px; transform: rotate(3deg); display: flex; align-items: center; gap: 8px; }
+  .live i { width: 10px; height: 10px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,.25); display: inline-block; }
+
+  .hero-copy { position: relative; z-index: 2; width: 540px; margin-top: 40px; }
+  .eyebrow { color: var(--sun); font-weight: 800; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; }
+  h1 { font-size: 64px; line-height: .98; font-weight: 600; margin-top: 14px; letter-spacing: -.5px; }
+  h1 em { font-style: normal; color: var(--sun); }
+  .lead { font-size: 19px; line-height: 1.5; color: #DCD8FF; margin-top: 20px; font-weight: 500; }
+  html.a4 .lead { margin-top: 24px; }
+
+  .collage { position: absolute; z-index: 2; right: 40px; top: 130px; width: 430px; height: 460px; }
+  .collage img { position: absolute; border-radius: 16px; box-shadow: 0 28px 50px -20px rgba(0,0,0,.55); border: 6px solid #fff; object-fit: cover; }
+  .c-book { width: 250px; height: 328px; right: 40px; top: 10px; transform: rotate(5deg); z-index: 3; }
+  .c-cards { width: 190px; height: 250px; left: 0; top: 70px; transform: rotate(-8deg); z-index: 2; }
+  .c-puzzle { width: 300px; height: 200px; left: 30px; top: 290px; transform: rotate(-3deg); z-index: 4; }
+  .c-col { width: 160px; height: 210px; right: 0; top: 280px; transform: rotate(9deg); z-index: 1; }
+  html.a4 .collage { top: 150px; }
+  .new-badge { position: absolute; z-index: 5; right: 6px; top: -6px; width: 96px; height: 96px; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 17px; line-height: 1.05; transform: rotate(12deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.4); }
+
+  /* PRODUCTS */
+  .body { position: relative; z-index: 1; padding: 34px 60px 0; flex: 1; display: flex; flex-direction: column; }
+  html.a4 .body { padding-top: 44px; padding-bottom: 20px; justify-content: space-evenly; }
+  html.a4 .spacer { display: none; }
+  @page { size: A4; margin: 0; }
+  @media print { html.a4 { zoom: 0.7351; } body { background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  .section-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+  .section-title h2 { font-size: 34px; font-weight: 600; }
+  .section-title span { font-size: 15px; font-weight: 700; color: var(--grape); letter-spacing: .12em; text-transform: uppercase; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  html.a4 .grid { gap: 20px; }
+  .card { background: #fff; border-radius: 22px; padding: 14px; box-shadow: 0 1px 2px rgba(49,46,129,.05), 0 14px 30px -16px rgba(49,46,129,.28); display: flex; gap: 12px; align-items: center; }
+  .card .thumb { width: 92px; height: 112px; border-radius: 14px; flex-shrink: 0; overflow: hidden; display: grid; place-items: center; }
+  .card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  html.a4 .card .thumb { height: 128px; }
+  .card h3 { font-size: 21px; font-weight: 600; line-height: 1.1; }
+  .card .note { font-size: 12.5px; color: #64748b; font-weight: 600; margin-top: 3px; line-height: 1.3; }
+  .prices { margin-top: 8px; display: grid; gap: 3px; }
+  .row { white-space: nowrap; display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 600; color: #475569; }
+  .row b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+  .big-price { font-size: 30px; font-weight: 800; color: var(--grape); margin-top: 6px; line-height: 1; }
+  .ticks { list-style: none; margin-top: 8px; display: grid; gap: 4px; }
+  .ticks li { font-size: 14px; font-weight: 700; color: #475569; padding-left: 20px; position: relative; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--grape); }
+  .pill { display: inline-block; background: var(--sun); color: var(--ink); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 5px; }
+  .bg-peach { background: var(--peach); } .bg-blush { background: var(--blush); } .bg-lilac { background: var(--lilac); }
+
+  /* BUNDLES */
+  .bundles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  html.a4 .bundles { gap: 20px; margin-top: 20px; }
+  .bundle { border-radius: 22px; padding: 20px 22px; position: relative; overflow: hidden; }
+  .bundle.b800 { background: var(--grape); color: #fff; }
+  .bundle.badv { background: var(--sun); color: var(--ink); }
+  .bundle .kicker { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+  .bundle h3 { font-size: 28px; font-weight: 600; margin-top: 4px; }
+  .bundle p { font-size: 15px; font-weight: 600; line-height: 1.45; margin-top: 8px; max-width: 420px; opacity: .92; }
+  .bundle .amt { position: absolute; right: 22px; bottom: 18px; text-align: right; }
+  .bundle .amt small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  .bundle .amt strong { font-size: 36px; font-weight: 800; line-height: 1; }
+
+  /* FEATURES */
+  .features { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-top: 18px; }
+  html.a4 .features { margin-top: 26px; gap: 12px; }
+  .feat { background: var(--lilac); border: 1.5px solid rgba(124,58,237,.18); border-radius: 999px; padding: 8px 12px; font-size: 13px; white-space: nowrap; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .feat .ico { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #fff; background: var(--grape); }
+  .feat.spotify .ico { background: #1DB954; }
+  .feat.box .ico { background: #F59E0B; }
+
+  /* FOOTER CTA */
+  .cta { margin-top: auto; background: var(--inkdeep); color: #fff; padding: 26px 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; z-index: 1; }
+  html.a4 .cta { padding: 34px 60px; }
+  .cta .shop { font-size: 16px; font-weight: 700; color: #C7C3F5; letter-spacing: .14em; text-transform: uppercase; }
+  .url { display: inline-block; margin-top: 6px; font-size: 44px; font-weight: 700; color: var(--sun); line-height: 1; }
+  .old-url-placeholder { display: inline-block; margin-top: 8px; font-size: 32px; font-weight: 700; color: var(--inkdeep); background: var(--sun); padding: 6px 18px; border-radius: 14px; border: 3px dashed var(--inkdeep); box-shadow: 0 0 0 4px var(--sun); }
+  .cta .contact { text-align: right; font-size: 15px; font-weight: 600; color: #DCD8FF; line-height: 1.55; }
+  .cta .contact b { color: #fff; font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="flyer" id="flyer">
+  <div class="dots"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="brand">
+      <div class="tile fun">8</div>
+      <div>
+        <div class="name fun">800BY<span>PD</span></div>
+        <div class="tag">Shaping Culture For Kids</div>
+      </div>
+    </div>
+    <div class="live"><i></i> Now Live</div>
+
+    <div class="hero-copy">
+      <div class="eyebrow">Our website is officially open</div>
+      <h1 class="fun">Faith-filled fun, now <em>one click</em> away!</h1>
+      <p class="lead">Scripture puzzles, colouring books, affirmation cards and story books by PD (Pelumi Dada), made to help children know God and grow in wisdom. Shop online and get it delivered to your door.</p>
+    </div>
+
+    <div class="collage">
+      <img class="c-cards" src="../../public/images/products/sm/affirmations_flashcards_cover.jpg" alt="Affirmations flashcards">
+      <img class="c-col" src="../../public/images/products/sm/psalm_23_colouring_book_cover.jpg" alt="Psalm 23 colouring book">
+      <img class="c-book" src="../../public/images/products/lg/kiki_labi_thank_you_cover.jpg" alt="Kiki and Labi Learn to Say Thank You">
+      <img class="c-puzzle" src="../../public/images/products/sm/easy_puzzle_1_cover.jpg" alt="Give Thanks jigsaw puzzle">
+      <div class="new-badge fun">New<br>book!</div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="body">
+    <div class="section-title">
+      <h2 class="fun">Shop the collection</h2>
+      <span>For ages 3 and up</span>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="thumb bg-peach"><img src="../../public/images/products/sm/easy_puzzle_2_cut.jpg" alt=""></div>
+        <div style="flex:1">
+          <h3 class="fun">Jigsaw Puzzle Sets</h3>
+          <div class="note">Scripture-inspired puzzles</div>
+          <ul class="ticks"><li>6-piece set</li><li>12-piece set</li><li>Mixed set</li></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb bg-blush"><img src="../../public/images/products/sm/light_series_colouring_book_cover.jpg" alt=""></div>
+        <div style="flex:1">
+          <h3 class="fun">Colouring Books</h3>
+          <div class="note">Creative, faith-filled pages</div>
+          <ul class="ticks"><li>Light Series</li><li>Psalm 23</li><li>Set of both</li></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="thumb bg-lilac"><img src="../../public/images/products/sm/affirmations_flashcards_cover.jpg" alt=""></div>
+        <div style="flex:1">
+          <h3 class="fun">Affirmation Cards</h3>
+          <div class="note">Daily biblical declarations</div>
+          <ul class="ticks"><li>Small size</li><li>Big size</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bundles">
+      <div class="card">
+        <div class="thumb bg-peach" style="width:104px"><img src="../../public/images/products/sm/kiki_labi_thank_you_cover.jpg" alt=""></div>
+        <div style="flex:1">
+          <span class="pill">New story book</span>
+          <h3 class="fun">Kiki &amp; Labi Learn to Say Thank You!</h3>
+          <div class="note">A heartwarming story plus about 10 fun activities on gratitude</div>
+        </div>
+      </div>
+      <div class="bundle b800">
+        <div class="kicker">Our complete set</div>
+        <h3 class="fun">The 800 Bundle</h3>
+        <p>All 5 puzzles, both colouring books, the big Affirmation Cards and Kiki &amp; Labi, in one box.</p>
+      </div>
+    </div>
+
+    <div class="bundles" style="grid-template-columns: 1fr;">
+      <div class="bundle badv">
+        <div class="kicker">Perfect starter box</div>
+        <h3 class="fun">The Adventure Bundle</h3>
+        <p style="max-width:none">A puzzle set (three 6-piece or two 12-piece), both colouring books and Affirmation Cards (small or big).</p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feat"><span class="ico">3+</span> Ages 3-6 (Preschoolers) &amp; 6+</div>
+      <div class="feat box"><span class="ico">+</span> Optional box packaging</div>
+      <div class="feat"><span class="ico">&#10003;</span> Lagos &amp; nationwide delivery</div>
+      <div class="feat spotify"><span class="ico">&#9835;</span> Spotify Affirmation Audios</div>
+    </div>
+    <div class="spacer" style="height:22px"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div>
+      <div class="shop">Shop now at</div>
+      <div class="url fun">800bypd.com</div>
+    </div>
+    <div class="contact">
+      Questions? Chat with us on WhatsApp<br>
+      <b>+234 816 425 4442</b>
+    </div>
+  </section>
+</div>
+<script>
+  // ?format=a4 switches to the A4-ratio canvas (1080 x 1527)
+  if (new URLSearchParams(location.search).get('format') === 'a4') document.documentElement.classList.add('a4');
+</script>
+</body>
+</html>

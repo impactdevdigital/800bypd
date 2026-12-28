@@ -14,8 +14,10 @@ class AdminSettingsController extends Controller
     public function checkout()
     {
         $minOrderQty = Setting::get('checkout_min_order_quantity', 3);
+        $preorderEnabled = \App\Support\Preorder::enabled();
+        $preorderDays = \App\Support\Preorder::days();
 
-        return view('admin.settings.checkout', compact('minOrderQty'));
+        return view('admin.settings.checkout', compact('minOrderQty', 'preorderEnabled', 'preorderDays'));
     }
 
     /**
@@ -25,6 +27,8 @@ class AdminSettingsController extends Controller
     {
         $validated = $request->validate([
             'checkout_min_order_quantity' => 'required|integer|min:1|max:100',
+            'preorder_enabled' => 'nullable|boolean',
+            'preorder_processing_days' => 'required|integer|min:1|max:90',
         ], [
             'checkout_min_order_quantity.required' => 'Minimum Order Quantity is required.',
             'checkout_min_order_quantity.integer' => 'Minimum Order Quantity must be a valid whole number.',
@@ -37,6 +41,10 @@ class AdminSettingsController extends Controller
             'checkout',
             'integer'
         );
+
+        Setting::set('preorder_enabled', $request->boolean('preorder_enabled'), 'checkout', 'boolean');
+        Setting::set('preorder_processing_days', $validated['preorder_processing_days'], 'checkout', 'integer');
+        \App\Support\Preorder::flush();
 
         return redirect()->route('admin.settings.checkout')
             ->with('success', "Checkout settings updated! Minimum order requirement is now {$validated['checkout_min_order_quantity']} items.");

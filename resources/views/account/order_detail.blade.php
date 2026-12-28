@@ -8,6 +8,7 @@
                 <i class="bi bi-arrow-left"></i> Back to All Orders
             </a>
             <h1 class="font-fun text-[28px] sm:text-[38px] font-semibold text-ink leading-tight">Order #{{ $order->order_number }}</h1>
+            @if($order->is_preorder)<p class="text-[13px] font-semibold text-amber-800 mt-1"><i class="bi bi-hourglass-split"></i> Pre-order: processed within {{ $order->preorder_processing_days ?? 10 }} working days of payment</p>@endif
             <p class="text-[14px] text-slate-500">Placed on {{ $order->created_at->format('F j, Y \a\t g:i A') }}</p>
         </div>
         <button onclick="window.print()" class="bg-white shadow-soft hover:bg-lilac text-ink font-bold px-5 h-11 rounded-full text-[13px] flex items-center gap-2 transition print:hidden">

@@ -6,6 +6,7 @@
         <div>
             <h1 class="font-fun text-[30px] sm:text-[42px] font-semibold text-ink leading-tight">Checkout & Order Placement</h1>
             <p class="text-[15px] text-slate-500">Complete your shipping details and select your preferred payment method.</p>
+            @include('storefront.partials.preorder-notice', ['class' => 'mt-3'])
         </div>
 
         @guest
@@ -92,6 +93,16 @@
                             <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="4500">₦4,500</span>
                         </label>
                     </div>
+                    <label class="mt-4 flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac text-[13px]">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" name="add_box" value="1" {{ old('add_box') ? 'checked' : '' }} onchange="updateBoxFee(this.checked)" class="mt-1 accent-[#7C3AED]">
+                            <div>
+                                <p class="font-bold text-ink text-[14px]"><i class="bi bi-box2-heart-fill text-amber-500"></i> Add a Box</p>
+                                <p class="text-[12px] text-slate-500 mt-0.5">Have your order packed in an 800byPD box</p>
+                            </div>
+                        </div>
+                        <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ $boxFee }}">₦{{ number_format($boxFee) }}</span>
+                    </label>
                 </div>
 
                 <!-- Step 3 -->
@@ -194,6 +205,10 @@
                             <span>Shipping Delivery Fee</span>
                             <span id="shippingFeeDisplay" class="font-bold text-ink price-convertible" data-price-ngn="2500">₦2,500</span>
                         </div>
+                        <div id="boxFeeRow" class="{{ old('add_box') ? '' : 'hidden' }} flex justify-between text-slate-600">
+                            <span>Box</span>
+                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ $boxFee }}">₦{{ number_format($boxFee, 2) }}</span>
+                        </div>
                         <div class="flex justify-between items-baseline text-ink border-t border-ink/10 pt-3">
                             <span class="font-bold">Total Payable</span>
                             <span id="totalPayableDisplay" class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + 2500 }}">₦{{ number_format($subtotal + 2500, 2) }}</span>
@@ -216,13 +231,27 @@
 
 <script>
     let currentSubtotal = {{ $subtotal }};
+    let currentShipping = 2500;
+    let currentBoxFee = 0;
+    const BOX_FEE = {{ $boxFee }};
     function toggleBankTransferUpload(show) {
         document.getElementById('bank_transfer_section').classList.toggle('hidden', !show);
     }
 
     function updateShippingFee(fee) {
+        currentShipping = fee;
         document.getElementById('shippingFeeDisplay').setAttribute('data-price-ngn', fee);
-        document.getElementById('totalPayableDisplay').setAttribute('data-price-ngn', currentSubtotal + fee);
+        refreshTotal();
+    }
+
+    function updateBoxFee(checked) {
+        currentBoxFee = checked ? BOX_FEE : 0;
+        document.getElementById('boxFeeRow').classList.toggle('hidden', !checked);
+        refreshTotal();
+    }
+
+    function refreshTotal() {
+        document.getElementById('totalPayableDisplay').setAttribute('data-price-ngn', currentSubtotal + currentShipping + currentBoxFee);
 
         const curr = sessionStorage.getItem('selected_currency') || 'NGN';
         changeCurrency(curr);

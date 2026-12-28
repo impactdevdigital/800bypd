@@ -98,6 +98,26 @@
                     </div>
                 </div>
 
+                <div class="p-5 bg-amber-50/60 rounded-2xl border border-amber-100 space-y-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-1 rounded-md mb-2 inline-block">Pre-orders</span>
+                        <h3 class="font-whimsical text-lg font-bold text-[#312E81] mb-1">Sell everything as pre-order</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">When switched on, every product shows a "Pre-order" label, the cart and checkout explain the processing time, and new orders are marked as pre-orders.</p>
+                    </div>
+                    <label class="flex items-center gap-3 text-xs font-bold text-slate-800 cursor-pointer">
+                        <input type="hidden" name="preorder_enabled" value="0">
+                        <input type="checkbox" name="preorder_enabled" value="1" {{ old('preorder_enabled', $preorderEnabled) ? 'checked' : '' }} class="w-4 h-4 accent-[#7C3AED]">
+                        Pre-order mode is on
+                    </label>
+                    <div>
+                        <label class="block text-slate-800 text-xs font-bold mb-2">Processing time (working days):</label>
+                        <input type="number" name="preorder_processing_days" value="{{ old('preorder_processing_days', $preorderDays) }}" min="1" max="90" required class="w-32 border border-slate-300 px-4 py-3 rounded-xl font-extrabold text-base text-center text-[#312E81] focus:ring-2 focus:ring-[#7C3AED] focus:outline-none bg-white shadow-sm">
+                        @error('preorder_processing_days')
+                            <p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+
                 <!-- Submit Button -->
                 <div class="flex justify-end pt-2">
                     <button type="submit" class="bg-[#312E81] hover:bg-indigo-950 text-[#FACC15] font-extrabold px-7 py-3.5 rounded-2xl shadow-md transition flex items-center gap-2 text-xs">

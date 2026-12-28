@@ -29,18 +29,12 @@ class CatalogController extends Controller
         // Filter by age
         if ($request->filled('age')) {
             $age = $request->age;
-            if ($age === '2-4' || $age === 'toddlers') {
-                $query->where(function($q) {
-                    $q->whereHas('variants', fn($vq) => $vq->where('name', 'like', '%Easy%')->orWhere('name', 'like', '%Pocket%'))
-                      ->orWhereHas('category', fn($cq) => $cq->whereIn('slug', ['jigsaw-puzzles', 'flashcards']));
-                });
-            } elseif ($age === '4-7' || $age === 'early-learners') {
-                $query->where(function($q) {
-                    $q->whereHas('variants', fn($vq) => $vq->where('name', 'like', '%Intermediate%')->orWhere('name', 'like', '%Big%'))
-                      ->orWhereHas('category', fn($cq) => $cq->whereIn('slug', ['colouring-books', 'coloring-books', 'jigsaw-puzzles', 'flashcards']));
-                });
-            } elseif ($age === '7+' || $age === 'growing-readers') {
-                $query->whereHas('category', fn($cq) => $cq->whereIn('slug', ['storybooks', 'colouring-books', 'coloring-books']));
+            // 6-piece puzzles suit preschoolers (3-6), 12-piece puzzles suit children over 6.
+            // Everything else (and the mixed puzzle set) suits both groups.
+            if (in_array($age, ['3-6', 'preschoolers', '2-4', '4-7'], true)) {
+                $query->where(fn ($q) => $q->whereNull('sku')->orWhere('sku', '!=', 'PD-PUZ-SET-12'));
+            } elseif (in_array($age, ['6+', 'over-6', '7+'], true)) {
+                $query->where(fn ($q) => $q->whereNull('sku')->orWhere('sku', '!=', 'PD-PUZ-SET-6'));
             }
         }
 

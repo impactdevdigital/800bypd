@@ -105,7 +105,7 @@
                     @forelse($pendingTransfers as $order)
                         <tr class="hover:bg-slate-50/50 transition">
                             <td class="p-3.5">
-                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap">{{ $order->order_number }}</div>
+                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</div>
                                 <div class="text-[10px] text-slate-400 font-sans mt-0.5">{{ $order->created_at->format('M d, Y · g:i A') }}</div>
                                 <div class="mt-1.5 space-y-1">
                                     @foreach($order->items as $itm)
@@ -193,7 +193,7 @@
                     @forelse($allOrders as $order)
                         <tr class="hover:bg-slate-50/50 transition">
                             <td class="p-3.5">
-                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap">{{ $order->order_number }}</div>
+                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</div>
                                 <div class="text-[10px] text-slate-400 font-sans mt-0.5">{{ $order->created_at->format('M d, Y · g:i A') }}</div>
                                 <div class="mt-1 space-y-0.5">
                                     @foreach($order->items as $itm)

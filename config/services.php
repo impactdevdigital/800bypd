@@ -20,6 +20,16 @@ return [
         'payment_url' => env('PAYSTACK_PAYMENT_URL', 'https://api.paystack.co'),
     ],
 
+    // Transactional email (order receipts) via Resend. Set MAIL_MAILER=resend.
+    'resend' => [
+        'key' => env('RESEND_KEY'),
+    ],
+
+    // Where new-order alerts are sent (comma-separated for several addresses).
+    'orders' => [
+        'notify_email' => env('ORDER_NOTIFY_EMAIL'),
+    ],
+
     // Direct bank transfer details shown at checkout.
     'bank' => [
         'name' => env('BANK_NAME', 'Guaranty Trust Bank (GTBank)'),

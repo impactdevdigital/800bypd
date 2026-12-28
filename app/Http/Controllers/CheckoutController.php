@@ -9,9 +9,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\OrderPlaced;
 
 class CheckoutController extends Controller
 {
+    /** Optional box packaging, charged once per order. */
+    public const BOX_FEE = 5000.00;
+
     protected CartService $cartService;
 
     public function __construct(CartService $cartService)
@@ -39,7 +44,9 @@ class CheckoutController extends Controller
         $subtotal = $this->cartService->getSubtotal();
         $shippingFee = 2500.00; // Default Lagos Flat Rate
 
-        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee'));
+        $boxFee = self::BOX_FEE;
+
+        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'boxFee'));
     }
 
     public function process(Request $request)
@@ -68,11 +75,13 @@ class CheckoutController extends Controller
             'state' => 'required|string|max:100',
             'shipping_method' => 'required|in:lagos_flat,nationwide_courier',
             'special_instructions' => 'nullable|string|max:1000',
+            'add_box' => 'nullable|boolean',
             'payment_method' => 'required|in:paystack,card,bank_transfer',
             'receipt' => 'nullable|required_if:payment_method,bank_transfer|file|mimes:jpeg,png,jpg,pdf|max:4096'
         ]);
 
-        $subtotal = $this->cartService->getSubtotal();
+        $addBox = $request->boolean('add_box');
+        $subtotal = $this->cartService->getSubtotal() + ($addBox ? self::BOX_FEE : 0);
         $shippingFee = $validated['shipping_method'] === 'nationwide_courier' ? 4500.00 : 2500.00;
         $total = $subtotal + $shippingFee;
 
@@ -103,6 +112,8 @@ class CheckoutController extends Controller
             'payment_reference' => $validated['payment_method'] === 'bank_transfer' ? null : $orderNumber,
             'bank_transfer_receipt' => $receiptPath,
             'order_status' => 'pending',
+            'is_preorder' => \App\Support\Preorder::enabled(),
+            'preorder_processing_days' => \App\Support\Preorder::enabled() ? \App\Support\Preorder::days() : null,
         ]);
 
         foreach ($cart as $item) {
@@ -120,6 +131,20 @@ class CheckoutController extends Controller
             ]);
         }
 
+        if ($addBox) {
+            OrderItem::create([
+                'order_id' => $order->id,
+                'product_id' => null,
+                'bundle_id' => null,
+                'product_name' => 'Box',
+                'variation_name' => 'Packaging add-on',
+                'price' => self::BOX_FEE,
+                'quantity' => 1,
+            ]);
+        }
+
+        $this->sendOrderEmails($order);
+
         // Direct Bank Transfer Flow
         if ($validated['payment_method'] === 'bank_transfer') {
             $this->cartService->clear();
@@ -129,6 +154,30 @@ class CheckoutController extends Controller
 
         // Paystack / Online Card Flow: Initialize payment session
         return $this->initializePaystack($order);
+    }
+
+    /**
+     * Email the receipt to the customer and a new-order alert to the shop.
+     * Mail problems must never stop an order from going through.
+     */
+    protected function sendOrderEmails(Order $order): void
+    {
+        $order->load('items');
+
+        try {
+            Mail::to($order->customer_email)->send(new OrderPlaced($order));
+        } catch (\Throwable $e) {
+            Log::warning('Order receipt email failed', ['order' => $order->order_number, 'error' => $e->getMessage()]);
+        }
+
+        $notify = array_filter(array_map('trim', explode(',', (string) config('services.orders.notify_email'))));
+        if ($notify) {
+            try {
+                Mail::to($notify)->send(new OrderPlaced($order, true));
+            } catch (\Throwable $e) {
+                Log::warning('New order alert email failed', ['order' => $order->order_number, 'error' => $e->getMessage()]);
+            }
+        }
     }
 
     /**

@@ -71,7 +71,11 @@
                 <span class="text-[11px] font-bold uppercase tracking-[.12em] text-grape bg-lilac px-3 py-1.5 rounded-full">Children's Store</span>
             @endif
 
-            @if($product->stock_quantity > 0)
+            @if(\App\Support\Preorder::enabled())
+                <span id="stockBadge" class="bg-peach text-amber-900 text-[12px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                    <i class="bi bi-hourglass-split text-amber-600"></i> <span id="stockDisplay">Pre-order</span>
+                </span>
+            @elseif($product->stock_quantity > 0)
                 <span id="stockBadge" class="bg-mint text-emerald-800 text-[12px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5">
                     <i class="bi bi-check-circle-fill text-emerald-600"></i> <span id="stockDisplay">In Stock</span>
                 </span>
@@ -199,13 +203,13 @@
                 <h3 class="text-[14px] font-bold text-ink mb-1.5">Recommended Age & Level</h3>
                 <p class="text-[13px] text-slate-600 leading-relaxed">
                     @if($isPuzzle)
-                        <strong>Ages 3–8 yrs</strong> (Easy: 3–5 yrs, Intermediate: 5–8 yrs). Promotes hand-eye coordination, spatial awareness, and problem solving.
+                        <strong>6-piece puzzles: ages 3-6 (preschoolers). 12-piece puzzles: over 6.</strong> Not suitable for children under 3, as the pieces are small. Promotes hand-eye coordination, spatial awareness, and problem solving.
                     @elseif($isFlashcard)
-                        <strong>Ages 2–6 yrs</strong> (Pocket & Big). Daily biblical identity affirmations and early vocabulary recognition.
+                        <strong>Ages 3+ yrs</strong> (Small & Big sizes). Daily biblical identity affirmations and early vocabulary recognition.
                     @elseif($isColouring)
-                        <strong>Ages 3–8 yrs</strong>. Heavyweight, premium paper perfect for crayons, coloured pencils, and light felt-tip markers.
+                        <strong>Ages 3+ yrs</strong>. Heavyweight, premium paper perfect for crayons, coloured pencils, and light felt-tip markers.
                     @else
-                        <strong>Ages 3–9 yrs</strong>. Engaging character-building stories designed for read-aloud family devotionals.
+                        <strong>Ages 3+ yrs</strong>. Engaging character-building stories with fun activities, designed for reading aloud together.
                     @endif
                 </p>
             </div>
@@ -217,7 +221,7 @@
             <div class="bg-mint p-5 rounded-[24px]">
                 <span class="w-10 h-10 rounded-xl bg-white text-emerald-600 flex items-center justify-center mb-3"><i class="bi bi-shield-check"></i></span>
                 <h3 class="text-[14px] font-bold text-ink mb-1.5">Materials & Safety Guidance</h3>
-                <p class="text-[13px] text-slate-600 leading-relaxed">100% non-toxic vegetable inks, thick rounded-corner boards, child-safe construction. Adult supervision recommended for small puzzle pieces under 3 yrs.</p>
+                <p class="text-[13px] text-slate-600 leading-relaxed">100% non-toxic vegetable inks, thick rounded-corner boards, child-safe construction. Puzzles are not suitable for children under 3, as the pieces are small.</p>
             </div>
         </div>
     </div>
@@ -402,6 +406,7 @@ function handleVariantSelection(input) {
     const stockBadge = document.getElementById('stockBadge');
     if (stockDisplay && stockBadge) {
         const icon = stockBadge.querySelector('i');
+        if ({{ \App\Support\Preorder::enabled() ? 'true' : 'false' }}) return;
         if (!isNaN(stock) && stock <= 0) {
             stockDisplay.textContent = 'Out of Stock';
             stockBadge.className = 'bg-rose-50 text-rose-800 text-[12px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5';

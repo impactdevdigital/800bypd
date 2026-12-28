@@ -3,15 +3,15 @@
 @section('content')
 
 @php
-    $heroPuzzle = $bestsellers->firstWhere('slug', 'give-thanks-psalm-107-jigsaw-puzzle') ?? $puzzles->first();
+    $heroPuzzle = $bestsellers->firstWhere('slug', '6-piece-jigsaw-puzzle-set') ?? $puzzles->first();
     $heroColouring = $bestsellers->firstWhere('slug', 'psalm-23-colouring-book') ?? $colouring->first();
     $heroFlashcard = $bestsellers->firstWhere('slug', 'affirmations-flashcards') ?? $flashcards->first();
-    $heroStorybook = $bestsellers->firstWhere('slug', 'adventures-of-the-little-explorer') ?? $storybooks->first();
+    $heroStorybook = $bestsellers->firstWhere('slug', 'kiki-and-labi-learn-to-say-thank-you') ?? $storybooks->first();
     $heroItems = [
-        [$heroPuzzle, '6 & 12 Pieces', 'bg-peach', 'give-thanks-psalm-107-jigsaw-puzzle', 'Give Thanks Puzzle'],
+        [$heroPuzzle, '6 & 12 Pieces', 'bg-peach', '6-piece-jigsaw-puzzle-set', 'Puzzle Set'],
         [$heroColouring, 'Thick Premium Pages', 'bg-blush', 'psalm-23-colouring-book', 'Psalm 23 Colouring'],
-        [$heroFlashcard, 'Pocket & Big', 'bg-white', 'affirmations-flashcards', 'Affirmations Cards'],
-        [$heroStorybook, 'Written by PD', 'bg-ink', 'adventures-of-the-little-explorer', 'Little Explorer Book'],
+        [$heroFlashcard, 'Small & Big', 'bg-white', 'affirmations-flashcards', 'Affirmations Cards'],
+        [$heroStorybook, 'Written by PD', 'bg-ink', 'kiki-and-labi-learn-to-say-thank-you', 'Kiki & Labi Book'],
     ];
 @endphp
 
@@ -27,7 +27,7 @@
                     Faith-filled books and activities for growing young minds.
                 </h1>
                 <p class="text-slate-600 text-[15px] sm:text-[17px] leading-relaxed mb-8 max-w-md">
-                    Scripture-inspired jigsaw puzzles, biblical affirmations, illustrated storybooks, and creative colouring books crafted for young disciples.
+                    Scripture-inspired jigsaw puzzles, biblical affirmations, illustrated storybooks, and creative colouring books crafted for children.
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 mb-6">
                     <a href="#bestsellers" class="h-14 px-7 whitespace-nowrap bg-ink hover:bg-inkdeep text-white font-bold rounded-full flex items-center justify-center gap-2 text-[14px] shadow-lift transition">
@@ -42,15 +42,15 @@
                 </a>
                 <div class="flex flex-wrap gap-x-6 gap-y-2 text-[12px] font-semibold text-slate-500">
                     <span class="flex items-center gap-2"><i class="bi bi-shield-check text-emerald-600"></i> 100% Child-Safe &amp; Thick Board</span>
-                    <span class="flex items-center gap-2"><i class="bi bi-truck text-amber-500"></i> Lagos (1–2 Days) &amp; Nationwide Delivery</span>
+                    <span class="flex items-center gap-2"><i class="bi bi-truck text-amber-500"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }} @else Lagos (1–2 Days) &amp; Nationwide Delivery @endif</span>
                 </div>
             </div>
 
             <div class="lg:col-span-6 relative order-1 lg:order-2 flex flex-col items-center justify-center px-4 pt-6 pb-2 sm:px-12 sm:pt-12 lg:p-12 lg:pl-4">
                 <div class="absolute right-[-60px] top-[-40px] w-[420px] h-[420px] rounded-full bg-sun/50"></div>
                 <div class="absolute left-[10%] bottom-[-80px] w-[260px] h-[260px] rounded-full bg-grape/15"></div>
-                <span class="absolute right-6 top-3 sm:right-14 sm:top-6 lg:top-10 z-10 bg-ink text-sun text-[12px] font-bold px-3.5 py-1.5 rounded-full rotate-3 shadow-soft">Ages 2 to 9</span>
-                <a href="{{ route('catalog.show', $heroPuzzle?->slug ?? 'give-thanks-psalm-107-jigsaw-puzzle') }}" class="relative w-full rotate-[1.5deg] block">
+                <span class="absolute right-6 top-3 sm:right-14 sm:top-6 lg:top-10 z-10 bg-ink text-sun text-[12px] font-bold px-3.5 py-1.5 rounded-full rotate-3 shadow-soft">Ages 3 and up</span>
+                <a href="{{ route('catalog.show', $heroPuzzle?->slug ?? '6-piece-jigsaw-puzzle-set') }}" class="relative w-full rotate-[1.5deg] block">
                     <img src="{{ \App\Support\Img::lg('easy_puzzle_1_cover.jpg') }}" alt="Give Thanks (Psalm 107:1) artwork" class="w-full aspect-[3168/2145] object-cover rounded-[20px] sm:rounded-[24px] shadow-lift ring-[5px] sm:ring-[6px] ring-white">
                 </a>
 
@@ -89,18 +89,18 @@
         </div>
         <div class="flex gap-2 overflow-x-auto scrollbar-none -mx-4 px-4 md:mx-0 md:px-0">
             <a href="{{ route('catalog.index') }}" class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-ink text-white">All Ages</a>
-            <a href="{{ route('catalog.index', ['age' => '2-4']) }}" class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape transition">Toddlers (Ages 2–4)</a>
-            <a href="{{ route('catalog.index', ['age' => '4-7']) }}" class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape transition">Early Learners (Ages 4–7)</a>
-            <a href="{{ route('catalog.index', ['age' => '7+']) }}" class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape transition">Growing Readers (Ages 7+)</a>
+            <a href="{{ route('catalog.index', ['age' => '3-6']) }}" class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape transition">Preschoolers (Ages 3-6)</a>
+            <a href="{{ route('catalog.index', ['age' => '6+']) }}" class="whitespace-nowrap px-4 h-10 flex items-center rounded-full text-[13px] font-bold bg-white border border-ink/10 text-ink hover:border-grape transition">Over 6 Years</a>
+            
         </div>
     </div>
 
     @php
         $categoryTiles = [
-            ['jigsaw-puzzles', 'Jigsaw Puzzles', 'Ages 2–7 yrs', '6 & 12 Pcs', "Vibrant scripture-inspired puzzles that teach God's Word while developing fine motor and problem-solving skills.", 'Browse Puzzles', 'easy_puzzle_2_cut.jpg', 'bg-peach', true],
-            ['colouring-books', 'Colouring Books', 'Ages 3–8 yrs', 'Heavyweight Paper', "Inspiring, premium heavyweight doodle and colouring sheets celebrating God's love, friendship, and joyful worship.", 'Browse Colouring', 'psalm_23_colouring_book_cover.jpg', 'bg-blush', false],
-            ['flashcards', 'Flashcards', 'Ages 2–6 yrs', 'Pocket & Big', 'Daily biblical affirmations and vocabulary cards in Pocket and Big sizes to build identity in Christ.', 'Browse Flashcards', 'affirmations_flashcards_cover.jpg', 'bg-lilac', false],
-            ['storybooks', 'Storybooks', 'Ages 3–9 yrs', 'Illustrated', 'Illustrated bedtime stories by PD designed to cultivate godly character, empathy, and courage.', 'Browse Storybooks', 'story_little_explorer.svg', 'bg-ink', false],
+            ['jigsaw-puzzles', 'Jigsaw Puzzles', 'Ages 3+ yrs', '6 & 12 Pcs', "Vibrant scripture-inspired puzzles that teach God's Word while developing fine motor and problem-solving skills.", 'Browse Puzzles', 'easy_puzzle_2_cut.jpg', 'bg-peach', true],
+            ['colouring-books', 'Colouring Books', 'Ages 3+ yrs', 'Heavyweight Paper', "Inspiring, premium heavyweight doodle and colouring sheets celebrating God's love, friendship, and joyful worship.", 'Browse Colouring', 'psalm_23_colouring_book_cover.jpg', 'bg-blush', false],
+            ['flashcards', 'Flashcards', 'Ages 3+ yrs', 'Small & Big', 'Daily biblical affirmations and vocabulary cards in Small and Big sizes to build identity in Christ.', 'Browse Flashcards', 'affirmations_flashcards_cover.jpg', 'bg-lilac', false],
+            ['storybooks', 'Storybooks', 'Ages 3+ yrs', 'Illustrated', 'Story books by PD with fun activities that help children grow in gratitude and godly character.', 'Browse Storybooks', 'kiki_labi_thank_you_cover.jpg', 'bg-ink', false],
         ];
     @endphp
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">

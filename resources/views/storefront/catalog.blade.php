@@ -5,16 +5,16 @@
     $keep = fn (array $extra) => array_filter(array_merge(['age' => request('age'), 'category' => request('category'), 'search' => request('search'), 'sort' => request('sort')], $extra));
     $activeCat = request('category');
     $catPills = [
-        ['jigsaw-puzzles', 'Jigsaw Puzzles', 'Easy & 12-pc', 'easy_puzzle_2_cut.jpg', 'bg-peach', true],
+        ['jigsaw-puzzles', 'Jigsaw Puzzles', '6 & 12-pc', 'easy_puzzle_2_cut.jpg', 'bg-peach', true],
         ['colouring-books', 'Colouring Books', null, 'psalm_23_colouring_book_cover.jpg', 'bg-blush', false],
-        ['flashcards', 'Flashcards', 'Pocket & Big', 'affirmations_flashcards_cover.jpg', 'bg-lilac', false],
-        ['storybooks', 'Storybooks', null, 'story_little_explorer.svg', 'bg-ink', false],
+        ['flashcards', 'Flashcards', 'Small & Big', 'affirmations_flashcards_cover.jpg', 'bg-lilac', false],
+        ['storybooks', 'Storybooks', null, 'kiki_labi_thank_you_cover.jpg', 'bg-ink', false],
     ];
     $agePills = [
         ['', 'All Ages'],
-        ['2-4', 'Ages 2–4 yrs (Toddlers)'],
-        ['4-7', 'Ages 4–7 yrs (Early Learners)'],
-        ['7+', 'Ages 7+ yrs (Growing Readers)'],
+        ['3-6', 'Ages 3-6 yrs (Preschoolers)'],
+        ['6+', 'Over 6 yrs'],
+        
     ];
 @endphp
 

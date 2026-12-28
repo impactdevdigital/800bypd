@@ -7,6 +7,7 @@
         <div>
             <h1 class="font-fun text-[32px] sm:text-[44px] font-semibold text-ink leading-tight">Your Shopping Cart</h1>
             <p class="text-[15px] text-slate-500">Review your selected items and fill your box before checkout</p>
+            @include('storefront.partials.preorder-notice', ['class' => 'mt-3'])
         </div>
         <a href="{{ route('catalog.index') }}" class="h-11 px-5 rounded-full bg-white shadow-soft text-ink font-bold text-[13px] flex items-center gap-2 hover:bg-lilac transition">
             <i class="bi bi-arrow-left"></i> Continue Shopping

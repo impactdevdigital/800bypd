@@ -59,10 +59,10 @@ class HomeController extends Controller
         // 4. Curated Flagship Bestsellers (one from each primary category)
         $bestsellers = Product::with(['primaryImage', 'images', 'category', 'variants'])
             ->whereIn('slug', [
-                'give-thanks-psalm-107-jigsaw-puzzle',
+                '6-piece-jigsaw-puzzle-set',
                 'psalm-23-colouring-book',
                 'affirmations-flashcards',
-                'adventures-of-the-little-explorer'
+                'kiki-and-labi-learn-to-say-thank-you'
             ])
             ->where('is_active', true)->inActiveCategory()
             ->get();

@@ -163,7 +163,7 @@
                 <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
                     @forelse($latestOrders as $order)
                         <tr class="hover:bg-slate-50/60 transition group">
-                            <td class="p-3.5 font-bold font-mono text-slate-900 whitespace-nowrap">{{ $order->order_number }}</td>
+                            <td class="p-3.5 font-bold font-mono text-slate-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</td>
                             <td class="p-3.5 font-semibold text-slate-800 whitespace-nowrap">{{ $order->customer_name }}</td>
                             <td class="p-3.5 font-bold text-slate-900 whitespace-nowrap">₦{{ number_format($order->total_amount, 2) }}</td>
                             <td class="p-3.5 whitespace-nowrap">

@@ -2,10 +2,10 @@
     $catSlug = $product->category->slug ?? null;
     $ageLabel = 'Ages 3+';
     $tileBg = 'bg-lilac';
-    if ($catSlug === 'jigsaw-puzzles') { $ageLabel = 'Ages 3–8 yrs'; $tileBg = 'bg-peach'; }
-    elseif ($catSlug === 'flashcards') { $ageLabel = 'Ages 2–6 yrs'; $tileBg = 'bg-lilac'; }
-    elseif (in_array($catSlug, ['colouring-books', 'coloring-books'])) { $ageLabel = 'Ages 3–8 yrs'; $tileBg = 'bg-blush'; }
-    elseif ($catSlug === 'storybooks') { $ageLabel = 'Ages 3–9 yrs'; $tileBg = 'bg-ink'; }
+    if ($catSlug === 'jigsaw-puzzles') { $ageLabel = str_contains($product->sku ?? '', 'SET-12') ? 'Over 6 yrs' : (str_contains($product->sku ?? '', 'SET-6') ? 'Ages 3-6 yrs' : 'Ages 3+ yrs'); $tileBg = 'bg-peach'; }
+    elseif ($catSlug === 'flashcards') { $ageLabel = 'Ages 3+ yrs'; $tileBg = 'bg-lilac'; }
+    elseif (in_array($catSlug, ['colouring-books', 'coloring-books'])) { $ageLabel = 'Ages 3+ yrs'; $tileBg = 'bg-blush'; }
+    elseif ($catSlug === 'storybooks') { $ageLabel = 'Ages 3+ yrs'; $tileBg = 'bg-ink'; }
 
     [$cleanTitle, $subReference] = \App\Support\ProductTitle::split($product->name);
     $showDescription = $showDescription ?? true;
@@ -20,6 +20,9 @@
              onerror="this.onerror=null; this.src='{{ asset('images/products/placeholder.svg') }}';">
         @if($product->category)
             <span class="absolute left-2.5 top-2.5 bg-sun text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">{{ $product->category->name }}</span>
+        @endif
+        @if(\App\Support\Preorder::enabled())
+            <span class="absolute left-2.5 bottom-2.5 bg-ink text-sun text-[11px] font-bold px-2.5 py-1 rounded-full">Pre-order</span>
         @endif
         @if($product->sale_price)
             <span class="absolute right-2.5 top-2.5 bg-white text-ink text-[11px] font-bold px-2.5 py-1 rounded-full">Special Offer</span>

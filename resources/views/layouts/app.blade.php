@@ -25,7 +25,7 @@
     <div class="bg-inkdeep text-white/90 text-[12px] font-semibold">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-center md:justify-between gap-6">
             <span class="hidden md:flex items-center gap-2"><i class="bi bi-shield-check text-sun"></i> Paystack SSL Secured</span>
-            <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> Lagos (1–2 Days) &amp; Nationwide Delivery</span>
+            <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }}, delivered nationwide @else Lagos (1–2 Days) &amp; Nationwide Delivery @endif</span>
             <span class="hidden md:flex items-center gap-2"><i class="bi bi-flower1 text-sun"></i> Non-Toxic Child-Safe Materials</span>
         </div>
     </div>
@@ -66,10 +66,10 @@
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('flashcards'))<a href="{{ route('catalog.index', ['category' => 'flashcards']) }}" class="group/item rounded-2xl overflow-hidden bg-lilac hover:ring-2 hover:ring-grape/30 transition">
                                     <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
-                                    <div class="p-3"><span class="font-bold text-ink block text-[13px]">Flashcards</span><span class="text-[11px] text-slate-500 font-medium">Pocket & Big learning sizes</span></div>
+                                    <div class="p-3"><span class="font-bold text-ink block text-[13px]">Flashcards</span><span class="text-[11px] text-slate-500 font-medium">Small & Big sizes</span></div>
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('storybooks'))<a href="{{ route('catalog.index', ['category' => 'storybooks']) }}" class="group/item rounded-2xl overflow-hidden bg-ink hover:ring-2 hover:ring-grape/30 transition">
-                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ asset('images/products/story_little_explorer.svg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300"></div>
+                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300"></div>
                                     <div class="p-3 bg-white"><span class="font-bold text-ink block text-[13px]">Storybooks</span><span class="text-[11px] text-slate-500 font-medium">Illustrated bedtime adventures</span></div>
                                 </a>@endif
                             </div>
@@ -162,7 +162,7 @@
                     <span class="bg-ink text-sun text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Curated</span>
                 </a>
                 <a href="{{ route('catalog.index') }}" class="px-3 py-3 rounded-2xl hover:bg-lilac transition flex items-center justify-between">All Products Catalog <i class="bi bi-chevron-right text-xs text-slate-400"></i></a>
-                <a href="{{ route('audios.index') }}" class="px-3 py-3 rounded-2xl hover:bg-lilac transition flex items-center justify-between"><span class="flex items-center gap-2"><i class="bi bi-spotify text-[#1DB954]"></i> Spotify Storytime Audios</span> <i class="bi bi-chevron-right text-xs text-slate-400"></i></a>
+                <a href="{{ route('audios.index') }}" class="px-3 py-3 rounded-2xl hover:bg-lilac transition flex items-center justify-between"><span class="flex items-center gap-2"><i class="bi bi-spotify text-[#1DB954]"></i> Spotify Affirmation Audios</span> <i class="bi bi-chevron-right text-xs text-slate-400"></i></a>
             </nav>
 
             <div>
@@ -178,10 +178,10 @@
                     </a>@endif
                     @if(\App\Models\Category::isSlugActive('flashcards'))<a href="{{ route('catalog.index', ['category' => 'flashcards']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
                         <div class="h-20 bg-lilac flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain"></div>
-                        <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Flashcards</span><span class="text-[11px] text-slate-400">Pocket & Big</span></div>
+                        <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Flashcards</span><span class="text-[11px] text-slate-400">Small & Big</span></div>
                     </a>@endif
                     @if(\App\Models\Category::isSlugActive('storybooks'))<a href="{{ route('catalog.index', ['category' => 'storybooks']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
-                        <div class="h-20 bg-ink flex items-center justify-center p-2"><img src="{{ asset('images/products/story_little_explorer.svg') }}" alt="" class="h-full object-contain"></div>
+                        <div class="h-20 bg-ink flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain"></div>
                         <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Storybooks</span><span class="text-[11px] text-slate-400">Bedtime Tales</span></div>
                     </a>@endif
                 </div>
@@ -213,12 +213,12 @@
     </header>
 
     @if(request()->routeIs('home'))
-    <!-- Spotify Storytime Banner (Homepage Only) -->
+    <!-- Spotify Affirmation Audios Banner (Homepage Only) -->
     <div class="bg-grape text-white text-[13px] font-semibold">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
                 <i class="bi bi-spotify text-sun text-base flex-shrink-0"></i>
-                <span><strong>Spotify Storytime Companion:</strong> Listen to 800BYPD children's audiobooks &amp; podcasts narrated by PD!</span>
+                <span><strong>Spotify Affirmation Audios:</strong> Listen to 800BYPD children's audiobooks &amp; podcasts narrated by PD!</span>
             </div>
             <a href="{{ route('audios.index') }}" class="bg-sun hover:bg-yellow-300 text-ink font-bold px-4 py-1.5 rounded-full text-[12px] transition flex-shrink-0">
                 Explore Audios <i class="bi bi-play-fill ml-0.5"></i>
@@ -477,7 +477,7 @@
                 <ul class="space-y-3">
                     <li><a href="{{ route('catalog.index') }}" class="hover:text-sun transition">Explore All Products</a></li>
                     <li><a href="{{ route('bundles.index') }}" class="hover:text-sun transition">Curated Value Bundles</a></li>
-                    <li><a href="{{ route('audios.index') }}" class="hover:text-sun transition">Spotify Audiobooks</a></li>
+                    <li><a href="{{ route('audios.index') }}" class="hover:text-sun transition">Spotify Affirmation Audios</a></li>
                     <li><a href="{{ auth()->check() ? (in_array(auth()->user()->role, ['admin', 'staff']) ? route('admin.dashboard') : route('account.dashboard')) : route('login') }}" class="hover:text-sun transition">Customer Account</a></li>
                 </ul>
             </div>

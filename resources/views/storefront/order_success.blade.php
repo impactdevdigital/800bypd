@@ -12,6 +12,10 @@
         <p class="relative text-[15px] font-semibold text-slate-700">Your order has been confirmed! Please check your email for your order receipt.</p>
     </div>
 
+    @if($order->is_preorder)
+        @include('storefront.partials.preorder-notice', ['class' => 'mb-5', 'text' => 'This is a pre-order. It will be processed within ' . ($order->preorder_processing_days ?? \App\Support\Preorder::days()) . ' working days of payment, then dispatched for delivery.'])
+    @endif
+
     <div class="bg-white rounded-[24px] shadow-soft p-5 sm:p-6 mb-5 flex items-start gap-4">
         <div class="w-11 h-11 rounded-2xl bg-grape text-white flex items-center justify-center flex-shrink-0 text-xl">
             <i class="bi bi-envelope-check-fill"></i>

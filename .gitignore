@@ -22,3 +22,4 @@ yarn-error.log
 database/database.sqlite
 database/database.sqlite-journal
 scratch/
+/bootstrap/cache/*.php
