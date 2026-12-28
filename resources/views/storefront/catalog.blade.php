@@ -31,7 +31,7 @@
                 <i class="bi bi-box-seam-fill text-grape"></i> Fill Your Box Store
             </span>
             <h1 class="font-fun text-[34px] sm:text-[48px] font-semibold text-ink leading-tight">Product Catalog</h1>
-            <p class="text-[15px] text-slate-600 mt-1">Explore our 4 faith-nurturing collections & curated bundles in <span class="currency-name font-bold text-ink">Naira (₦)</span></p>
+            <p class="text-[15px] text-slate-600 mt-1">Puzzles, colouring books, affirmation cards, storybooks and bundles, priced in <span class="currency-name font-bold text-ink">Naira (₦)</span></p>
         </div>
         <div class="flex items-center gap-2 w-full md:w-auto">
             <a href="{{ route('bundles.index') }}" class="flex-1 md:flex-none h-12 px-5 inline-flex items-center justify-center gap-2 bg-sun hover:bg-yellow-300 text-ink text-[13px] font-bold rounded-full transition">
@@ -156,7 +156,7 @@
                         <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Newest Arrivals</option>
                         <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price: Low to High</option>
                         <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price: High to Low</option>
-                        <option value="bestsellers" {{ request('sort') == 'bestsellers' ? 'selected' : '' }}>Featured / Bestsellers</option>
+                        <option value="bestsellers" {{ request('sort') == 'bestsellers' ? 'selected' : '' }}>Featured</option>
                     </select>
                 </div>
 

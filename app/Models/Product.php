@@ -8,7 +8,7 @@ class Product extends Model
 {
     protected $fillable = [
         'category_id', 'name', 'slug', 'sku', 'price', 
-        'sale_price', 'stock_quantity', 'description', 
+        'sale_price', 'stock_quantity', 'set_size', 'description', 
         'specifications', 'is_featured', 'is_active'
     ];
 

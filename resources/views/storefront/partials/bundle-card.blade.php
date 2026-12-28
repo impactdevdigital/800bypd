@@ -47,9 +47,6 @@
         @endif
 
         <h3 class="font-fun font-semibold text-ink {{ $compact ? 'text-[24px]' : 'text-[28px]' }} leading-tight mb-1">{{ $bundle->name }}</h3>
-        @unless($compact)
-            <p class="text-[13px] font-bold text-grape mb-2">Best for: Family Devotions & Complete Early Learning</p>
-        @endunless
         <p class="text-[13px] text-slate-500 leading-relaxed mb-4 {{ $compact ? 'line-clamp-3' : '' }}">{{ $bundle->description }}</p>
 
         <details class="group/details mb-5" {{ $compact ? '' : 'open' }}>
@@ -62,12 +59,21 @@
                 @endif
                 <i class="bi bi-chevron-down text-[10px] group-open/details:rotate-180 transition-transform"></i>
             </summary>
-            <div class="grid grid-cols-1 {{ $compact ? '' : 'sm:grid-cols-2' }} gap-1.5 pt-3">
+            <div class="grid grid-cols-1 gap-1.5 pt-3">
                 @foreach($bundle->items as $item)
                     <div class="flex items-center gap-2 text-[12px] text-slate-700 bg-white px-3 py-2 rounded-xl">
+                        @php
+                            // Sets (2 or 3 items sold together) get their count highlighted
+                            $isSet = $item->set_size > 1;
+                            $label = e($item->display_name);
+                            if ($isSet) {
+                                $label = preg_replace('/\((\d+ [^)]*)\)/', '<strong class="text-grape font-extrabold">($1)</strong>', $label, 1, $hit);
+                                if (! $hit) { $label .= ' <strong class="text-grape font-extrabold">(set of ' . $item->set_size . ')</strong>'; }
+                            }
+                        @endphp
                         <i class="bi bi-check-circle-fill text-emerald-600 flex-shrink-0"></i>
-                        <span class="font-extrabold text-ink">{{ $item->quantity }}x</span>
-                        <span class="font-semibold text-slate-800 line-clamp-1">{{ $item->display_name }}</span>
+                        <span class="min-w-[1.5rem] h-6 px-1.5 rounded-full flex items-center justify-center text-[12px] font-extrabold flex-shrink-0 {{ $isSet ? 'bg-grape text-white' : 'bg-lilac text-ink' }}" title="{{ $item->item_count }} {{ Str::plural('item', $item->item_count) }}">{{ $item->item_count }}</span>
+                        <span class="font-semibold text-slate-800 leading-snug">{!! $label !!}</span>
                     </div>
                 @endforeach
             </div>

@@ -44,7 +44,8 @@ class Bundle extends Model
      */
     public function getTotalItemsCountAttribute(): int
     {
-        return (int) $this->items->sum('quantity');
+        // A set counts as all its items (the 3-puzzle set is 3 items)
+        return (int) $this->items->sum(fn ($item) => $item->item_count);
     }
 
     public function getFormattedPriceAttribute(): string

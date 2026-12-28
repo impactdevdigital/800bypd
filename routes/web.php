@@ -37,7 +37,6 @@ Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index
 Route::get('/bundles', [BundleController::class, 'index'])->name('bundles.index');
 Route::get('/audios', [AudioController::class, 'index'])->name('audios.index');
 Route::get('/product/{slug}', [CatalogController::class, 'show'])->name('catalog.show');
-Route::post('/product/{id}/reviews', [CatalogController::class, 'storeReview'])->name('products.reviews.store');
 
 // Shopping Cart Routes
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');

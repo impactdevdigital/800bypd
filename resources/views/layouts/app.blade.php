@@ -70,9 +70,9 @@
     <!-- Top Trust Strip -->
     <div class="bg-inkdeep text-white/90 text-[12px] font-semibold">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-center md:justify-between gap-6">
-            <span class="hidden md:flex items-center gap-2"><i class="bi bi-shield-check text-sun"></i> Paystack SSL Secured</span>
-            <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }}, delivered nationwide @else Lagos (1–2 Days) &amp; Nationwide Delivery @endif</span>
-            <span class="hidden md:flex items-center gap-2"><i class="bi bi-flower1 text-sun"></i> Non-Toxic Child-Safe Materials</span>
+            <span class="hidden md:flex items-center gap-2"><i class="bi bi-shield-check text-sun"></i> Secure Paystack Checkout</span>
+            <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }}, then delivered @else Lagos &amp; Nationwide Delivery @endif</span>
+            <span class="hidden md:flex items-center gap-2"><i class="bi bi-heart-fill text-sun"></i> Created by PD</span>
         </div>
     </div>
 
@@ -108,7 +108,7 @@
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('colouring-books'))<a href="{{ route('catalog.index', ['category' => 'colouring-books']) }}" class="group/item rounded-2xl overflow-hidden bg-blush hover:ring-2 hover:ring-grape/30 transition">
                                     <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
-                                    <div class="p-3"><span class="font-bold text-ink block text-[13px]">Colouring Books</span><span class="text-[11px] text-slate-500 font-medium">Creative doodle & premium thick pages</span></div>
+                                    <div class="p-3"><span class="font-bold text-ink block text-[13px]">Colouring Books</span><span class="text-[11px] text-slate-500 font-medium">Light Series & Psalm 23</span></div>
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('flashcards'))<a href="{{ route('catalog.index', ['category' => 'flashcards']) }}" class="group/item rounded-2xl overflow-hidden bg-lilac hover:ring-2 hover:ring-grape/30 transition">
                                     <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
@@ -116,7 +116,7 @@
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('storybooks'))<a href="{{ route('catalog.index', ['category' => 'storybooks']) }}" class="group/item rounded-2xl overflow-hidden bg-ink hover:ring-2 hover:ring-grape/30 transition">
                                     <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300"></div>
-                                    <div class="p-3 bg-white"><span class="font-bold text-ink block text-[13px]">Storybooks</span><span class="text-[11px] text-slate-500 font-medium">Illustrated bedtime adventures</span></div>
+                                    <div class="p-3 bg-white"><span class="font-bold text-ink block text-[13px]">Storybooks</span><span class="text-[11px] text-slate-500 font-medium">Kiki & Labi by PD</span></div>
                                 </a>@endif
                             </div>
                             <a href="{{ route('catalog.index') }}" class="mt-2 flex items-center justify-between px-4 py-3 rounded-2xl hover:bg-lilac text-grape font-bold text-[13px] transition">
@@ -228,7 +228,7 @@
                     </a>@endif
                     @if(\App\Models\Category::isSlugActive('storybooks'))<a href="{{ route('catalog.index', ['category' => 'storybooks']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
                         <div class="h-20 bg-ink flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain"></div>
-                        <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Storybooks</span><span class="text-[11px] text-slate-400">Bedtime Tales</span></div>
+                        <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Storybooks</span><span class="text-[11px] text-slate-400">Kiki &amp; Labi</span></div>
                     </a>@endif
                 </div>
             </div>
@@ -264,7 +264,7 @@
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
                 <i class="bi bi-spotify text-sun text-base flex-shrink-0"></i>
-                <span><strong>Spotify Affirmation Audios:</strong> Listen to 800BYPD children's audiobooks &amp; podcasts narrated by PD!</span>
+                <span><strong>Spotify Affirmation Audios:</strong> Listen to "Roars, Scribbles, Bows &amp; Laces" by PD on Spotify!</span>
             </div>
             <a href="{{ route('audios.index') }}" class="bg-sun hover:bg-yellow-300 text-ink font-bold px-4 py-1.5 rounded-full text-[12px] transition flex-shrink-0">
                 Explore Audios <i class="bi bi-play-fill ml-0.5"></i>
@@ -493,7 +493,7 @@
                 <span class="w-12 h-12 rounded-2xl bg-[#1DB954] flex items-center justify-center text-2xl flex-shrink-0"><i class="bi bi-spotify"></i></span>
                 <div>
                     <h3 class="font-fun font-semibold text-2xl leading-tight">Spotify Audio Channel</h3>
-                    <p class="text-[13px] text-indigo-200">Listen to bedtime story audiobooks and podcasts narrated by PD.</p>
+                    <p class="text-[13px] text-indigo-200">Listen to "Roars, Scribbles, Bows &amp; Laces" by PD.</p>
                 </div>
             </div>
             <div class="relative mb-5">
@@ -514,7 +514,7 @@
                     <div class="w-10 h-10 bg-sun text-ink rounded-xl flex items-center justify-center font-fun font-bold text-xl rotate-3">8</div>
                     <span class="font-fun text-2xl font-bold text-white">800BY<span class="text-sun">PD</span></span>
                 </div>
-                <p class="leading-relaxed mb-4 max-w-sm">Faith-filled children's bookstore and audio workshop created by <strong class="text-white">PD</strong>. Nurturing young hearts in God's love, character, and wisdom through scripture puzzles, biblical affirmations, illustrated storybooks, and audio episodes.</p>
+                <p class="leading-relaxed mb-4 max-w-sm">Faith-based puzzles, colouring books, affirmation cards and storybooks for children, created by <strong class="text-white">PD</strong>, plus PD's affirmation audios on Spotify.</p>
                 <p class="text-sun font-bold"><i class="bi bi-geo-alt-fill mr-1"></i> Based in Lagos, Nigeria</p>
             </div>
 
@@ -533,17 +533,16 @@
                 <ul class="space-y-3">
                     <li><a href="https://wa.me/2348164254442" target="_blank" class="hover:text-sun transition flex items-center gap-2"><i class="bi bi-whatsapp text-emerald-400"></i> +234 816 425 4442</a></li>
                     <li><a href="mailto:800bypd@gmail.com" class="hover:text-sun transition flex items-center gap-2"><i class="bi bi-envelope-fill text-[#A78BFA]"></i> 800bypd@gmail.com</a></li>
-                    <li class="flex items-center gap-2"><i class="bi bi-truck text-amber-300"></i> Lagos: 1–2 Days Flat</li>
-                    <li class="flex items-center gap-2"><i class="bi bi-send-check text-purple-300"></i> Nationwide: 3–5 Days Tracked</li>
+                    <li class="flex items-center gap-2"><i class="bi bi-hourglass-split text-amber-300"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }} @else Orders processed after payment @endif</li>
+                    <li class="flex items-center gap-2"><i class="bi bi-truck text-purple-300"></i> Lagos &amp; nationwide delivery</li>
                 </ul>
             </div>
 
             <div class="lg:col-span-3">
                 <h4 class="text-white font-fun text-base font-semibold mb-4">Secure Shopping</h4>
                 <ul class="space-y-3">
-                    <li class="flex items-center gap-2"><i class="bi bi-shield-lock-fill text-emerald-400"></i> Paystack 256-Bit SSL Encryption</li>
-                    <li class="flex items-center gap-2"><i class="bi bi-credit-card-fill text-sun"></i> Cards, Direct Transfer &amp; USSD</li>
-                    <li class="flex items-center gap-2"><i class="bi bi-flower1 text-pink-300"></i> 100% Non-Toxic Child-Safe Board</li>
+                    <li class="flex items-center gap-2"><i class="bi bi-shield-lock-fill text-emerald-400"></i> Secure checkout with Paystack</li>
+                    <li class="flex items-center gap-2"><i class="bi bi-bank text-sun"></i> Or pay by bank transfer</li>
                 </ul>
                 <button onclick="openSpotifyModal()" class="mt-5 bg-[#1DB954] hover:bg-emerald-600 text-white font-bold px-5 h-11 rounded-full text-[13px] inline-flex items-center gap-2 transition cursor-pointer">
                     <i class="bi bi-spotify"></i> Listen on Spotify
@@ -555,9 +554,8 @@
             <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-5 text-[12px] flex flex-col md:flex-row justify-between items-center gap-2 text-center">
                 <p>&copy; {{ date('Y') }} <strong class="text-white">800BYPD</strong>. All rights reserved.</p>
                 <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                    <span><i class="bi bi-shield-check text-sun"></i> Paystack SSL Secured</span>
-                    <span><i class="bi bi-flower1 text-sun"></i> Non-Toxic Child-Safe Materials</span>
-                    <span><i class="bi bi-truck text-sun"></i> Fast Nationwide Delivery</span>
+                    <span><i class="bi bi-shield-check text-sun"></i> Secure Paystack Checkout</span>
+                    <span><i class="bi bi-truck text-sun"></i> Lagos &amp; Nationwide Delivery</span>
                 </p>
             </div>
         </div>

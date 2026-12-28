@@ -9,7 +9,7 @@
     $heroStorybook = $bestsellers->firstWhere('slug', 'kiki-and-labi-learn-to-say-thank-you') ?? $storybooks->first();
     $heroItems = [
         [$heroPuzzle, '6 & 12 Pieces', 'bg-peach', '6-piece-jigsaw-puzzle-set', 'Puzzle Set'],
-        [$heroColouring, 'Thick Premium Pages', 'bg-blush', 'psalm-23-colouring-book', 'Psalm 23 Colouring'],
+        [$heroColouring, 'Psalm 23', 'bg-blush', 'psalm-23-colouring-book', 'Psalm 23 Colouring'],
         [$heroFlashcard, 'Small & Big', 'bg-white', 'affirmations-flashcards', 'Affirmations Cards'],
         [$heroStorybook, 'Written by PD', 'bg-ink', 'kiki-and-labi-learn-to-say-thank-you', 'Kiki & Labi Book'],
     ];
@@ -31,7 +31,7 @@
                 </p>
                 <div class="flex flex-col sm:flex-row gap-3 mb-6">
                     <a href="#bestsellers" class="h-14 px-7 whitespace-nowrap bg-ink hover:bg-inkdeep text-white font-bold rounded-full flex items-center justify-center gap-2 text-[14px] shadow-lift transition">
-                        <i class="bi bi-star-fill text-sun"></i> Shop Bestsellers
+                        <i class="bi bi-star-fill text-sun"></i> Shop Featured Products
                     </a>
                     <a href="#bundles-section" class="h-14 px-7 whitespace-nowrap bg-sun hover:bg-yellow-300 text-ink font-bold rounded-full flex items-center justify-center gap-2 text-[14px] transition">
                         <i class="bi bi-box2-heart-fill"></i> Buy Ready-Made Bundles
@@ -41,8 +41,8 @@
                     <span class="underline underline-offset-4 decoration-ink/20 group-hover:decoration-grape">Full Catalogue</span> <i class="bi bi-arrow-right group-hover:translate-x-1 transition"></i>
                 </a>
                 <div class="flex flex-wrap gap-x-6 gap-y-2 text-[12px] font-semibold text-slate-500">
-                    <span class="flex items-center gap-2"><i class="bi bi-shield-check text-emerald-600"></i> 100% Child-Safe &amp; Thick Board</span>
-                    <span class="flex items-center gap-2"><i class="bi bi-truck text-amber-500"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }} @else Lagos (1–2 Days) &amp; Nationwide Delivery @endif</span>
+                    <span class="flex items-center gap-2"><i class="bi bi-heart-fill text-grape"></i> Created by PD</span>
+                    <span class="flex items-center gap-2"><i class="bi bi-truck text-amber-500"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }} @else Lagos &amp; Nationwide Delivery @endif</span>
                 </div>
             </div>
 
@@ -97,10 +97,10 @@
 
     @php
         $categoryTiles = [
-            ['jigsaw-puzzles', 'Jigsaw Puzzles', 'Ages 3+ yrs', '6 & 12 Pcs', "Vibrant scripture-inspired puzzles that teach God's Word while developing fine motor and problem-solving skills.", 'Browse Puzzles', 'easy_puzzle_2_cut.jpg', 'bg-peach', true],
-            ['colouring-books', 'Colouring Books', 'Ages 3+ yrs', 'Heavyweight Paper', "Inspiring, premium heavyweight doodle and colouring sheets celebrating God's love, friendship, and joyful worship.", 'Browse Colouring', 'psalm_23_colouring_book_cover.jpg', 'bg-blush', false],
-            ['flashcards', 'Flashcards', 'Ages 3+ yrs', 'Small & Big', 'Daily biblical affirmations and vocabulary cards in Small and Big sizes to build identity in Christ.', 'Browse Flashcards', 'affirmations_flashcards_cover.jpg', 'bg-lilac', false],
-            ['storybooks', 'Storybooks', 'Ages 3+ yrs', 'Illustrated', 'Story books by PD with fun activities that help children grow in gratitude and godly character.', 'Browse Storybooks', 'kiki_labi_thank_you_cover.jpg', 'bg-ink', false],
+            ['jigsaw-puzzles', 'Jigsaw Puzzles', 'Ages 3+ yrs', '6 & 12 Pcs', "Scripture puzzles in 6-piece (ages 3-6) and 12-piece (over 6) sets.", 'Browse Puzzles', 'easy_puzzle_2_cut.jpg', 'bg-peach', true],
+            ['colouring-books', 'Colouring Books', 'Ages 3+ yrs', 'Single or Set of 2', "The Light Series and Psalm 23 colouring books by PD, sold singly or as a set of 2.", 'Browse Colouring', 'psalm_23_colouring_book_cover.jpg', 'bg-blush', false],
+            ['flashcards', 'Flashcards', 'Ages 3+ yrs', 'Small & Big', 'Affirmations! cards by PD in a Small size and a Big size.', 'Browse Flashcards', 'affirmations_flashcards_cover.jpg', 'bg-lilac', false],
+            ['storybooks', 'Storybooks', 'Ages 3+ yrs', 'Illustrated', 'Kiki & Labi Learn to Say Thank You! by PD, with gratitude activities at the back.', 'Browse Storybooks', 'kiki_labi_thank_you_cover.jpg', 'bg-ink', false],
         ];
     @endphp
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -149,7 +149,7 @@
             <div class="sm:col-span-3 p-6 sm:p-8 flex flex-col order-2 sm:order-1">
                 <span class="font-fun text-[44px] leading-none font-semibold text-amber-500/40 mb-3">02</span>
                 <h3 class="font-fun font-semibold text-ink text-[22px] leading-tight mb-2">Option 2: Pick a Ready-Made Bundle</h3>
-                <p class="text-[14px] text-slate-600 leading-relaxed mb-6">Want an all-in-one package without counting items? Grab our <strong>Starter (5 items)</strong> or <strong>Explorer (10 items)</strong> bundle for instant 1-click checkout.</p>
+                <p class="text-[14px] text-slate-600 leading-relaxed mb-6">Want an all-in-one package without counting items? Pick <strong>The 800 Bundle (9 items)</strong> or <strong>The Adventure Bundle</strong> and check out in one click.</p>
                 <a href="#bundles-section" class="mt-auto h-12 px-6 bg-sun hover:bg-yellow-300 text-ink rounded-full font-bold text-[13px] w-fit flex items-center gap-2 transition">See Ready-Made Bundles <i class="bi bi-arrow-right"></i></a>
             </div>
             <div class="sm:col-span-2 relative h-56 sm:h-auto bg-amber-100 flex items-center justify-center order-1 sm:order-2 overflow-hidden">
@@ -167,11 +167,11 @@
 <section id="bestsellers" class="pt-16 sm:pt-24 scroll-mt-28">
     <div class="flex items-end justify-between gap-4 mb-8">
         <div>
-            <p class="eyebrow mb-2 flex items-center gap-2"><i class="bi bi-trophy-fill text-amber-500"></i> Parent Favourites</p>
-            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight">Curated Bestsellers</h2>
-            <p class="text-[15px] text-slate-500 mt-2">Our most loved physical products for family devotions and active learning</p>
+            <p class="eyebrow mb-2 flex items-center gap-2"><i class="bi bi-stars text-amber-500"></i> Featured</p>
+            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight">Featured Products</h2>
+            <p class="text-[15px] text-slate-500 mt-2">Puzzles, colouring books, affirmation cards and storybooks by PD</p>
         </div>
-        <a href="{{ route('catalog.index') }}" class="hidden sm:flex h-11 px-5 rounded-full border border-ink/15 text-ink font-bold text-[13px] items-center gap-2 hover:bg-ink hover:text-white transition whitespace-nowrap">Explore All 14+ Items <i class="bi bi-arrow-right"></i></a>
+        <a href="{{ route('catalog.index') }}" class="hidden sm:flex h-11 px-5 rounded-full border border-ink/15 text-ink font-bold text-[13px] items-center gap-2 hover:bg-ink hover:text-white transition whitespace-nowrap">Explore All Products <i class="bi bi-arrow-right"></i></a>
     </div>
 
     <div class="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto scrollbar-none snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-3">
@@ -179,7 +179,7 @@
             @include('storefront.partials.product-card', ['product' => $product, 'class' => 'snap-start min-w-[78%] sm:min-w-[46%] lg:min-w-0'])
         @endforeach
     </div>
-    <a href="{{ route('catalog.index') }}" class="sm:hidden mt-4 h-12 rounded-full border border-ink/15 text-ink font-bold text-[13px] flex items-center justify-center gap-2">Explore All 14+ Items <i class="bi bi-arrow-right"></i></a>
+    <a href="{{ route('catalog.index') }}" class="sm:hidden mt-4 h-12 rounded-full border border-ink/15 text-ink font-bold text-[13px] flex items-center justify-center gap-2">Explore All Products <i class="bi bi-arrow-right"></i></a>
 </section>
 
 <!-- 5. MORE PUZZLES STRIP -->
@@ -188,7 +188,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
             <h2 class="font-fun font-semibold text-[24px] sm:text-[32px] text-ink leading-tight">Looking for more puzzles, flashcards, or colouring books?</h2>
-            <p class="text-[14px] text-slate-500 mt-2">We have 14+ faith-anchored educational titles ready to ship nationwide.</p>
+            <p class="text-[14px] text-slate-500 mt-2">See every puzzle set, colouring book, affirmation card and storybook in the full catalogue.</p>
         </div>
         <a href="{{ route('catalog.index') }}" class="h-12 px-6 bg-grape hover:bg-purple-800 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2 transition whitespace-nowrap flex-shrink-0">Browse Full Catalogue <i class="bi bi-arrow-right"></i></a>
     </div>
@@ -222,7 +222,7 @@
             <div class="max-w-xl">
                 <p class="text-sun font-bold text-[12px] uppercase tracking-[.16em] mb-2">Curated Value Packages</p>
                 <h2 class="font-fun font-semibold text-[32px] sm:text-[44px] leading-tight">Ready-Made Bundles</h2>
-                <p class="text-indigo-200 text-[15px] mt-2 leading-relaxed">Thoughtfully combined collections for families and classrooms. Instantly fulfills your box order for seamless 1-click checkout.</p>
+                <p class="text-indigo-200 text-[15px] mt-2 leading-relaxed">Our products combined in one order. A bundle fills your box on its own, so you can check out straight away.</p>
             </div>
             <a href="{{ route('bundles.index') }}" class="h-12 px-6 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2 whitespace-nowrap transition">View Dedicated Bundles Page <i class="bi bi-arrow-right"></i></a>
         </div>
@@ -248,53 +248,11 @@
     </div>
 </section>
 
-<!-- 7. PARENT TESTIMONIALS -->
-<section class="pt-16 sm:pt-24">
-    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <div class="lg:col-span-4 lg:sticky lg:top-28">
-            <p class="eyebrow mb-2">Parent Testimonials</p>
-            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight mb-4">Loved by Families Across Nigeria</h2>
-            <div class="flex items-center gap-3">
-                <div class="font-fun text-[48px] font-semibold text-ink leading-none">4.9</div>
-                <div>
-                    <div class="flex text-amber-400 text-sm gap-0.5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
-                    <div class="text-[12px] font-bold text-slate-500 mt-1">4.9 / 5.0 (Verified Purchases)</div>
-                </div>
-            </div>
-        </div>
-        @php
-            $testimonials = [
-                ['"The Give Thanks puzzle has become our morning devotion routine. The pieces are thick, durable, and don\'t bend when my 3-year-old handles them. Seeing her memorize Psalm 107:1 while playing is pure joy!"', 'CO', 'Chidinma O.', 'Lekki, Lagos', 'bg-lilac text-grape'],
-                ['"We speak the Affirmations Flashcards together in the car on the school run every morning. It has built so much godly confidence in my son. Delivered to Abuja within 3 days without a scratch."', 'EK', 'Pastor Emmanuel K.', 'Abuja FCT', 'bg-indigo-100 text-indigo-700'],
-                ['"The Psalm 23 Colouring Book paper quality is exceptional! My twins used both crayons and washable markers, and the heavyweight pages held up with zero seep-through. The Starter Bundle made checkout effortless."', 'GA', 'Grace A.', 'Ikeja, Lagos', 'bg-pink-100 text-pink-700'],
-            ];
-        @endphp
-        <div class="lg:col-span-8 flex lg:grid lg:grid-cols-2 gap-4 overflow-x-auto lg:overflow-visible scrollbar-none snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-10">
-            @foreach($testimonials as $i => [$quote, $initials, $name, $place, $avatar])
-                <figure class="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto bg-white rounded-[24px] p-6 sm:p-7 shadow-soft {{ $i === 1 ? 'lg:translate-y-10' : '' }}">
-                    <i class="bi bi-quote text-[40px] leading-none text-sun"></i>
-                    <blockquote class="text-[15px] text-slate-700 leading-relaxed mt-2 mb-6">{{ $quote }}</blockquote>
-                    <figcaption class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-full {{ $avatar }} font-black text-[12px] flex items-center justify-center">{{ $initials }}</span>
-                        <span>
-                            <span class="block text-[14px] font-bold text-ink">{{ $name }}</span>
-                            <span class="text-[12px] text-emerald-600 font-semibold"><i class="bi bi-patch-check-fill"></i> Verified Buyer • {{ $place }}</span>
-                        </span>
-                    </figcaption>
-                </figure>
-            @endforeach
-            <div class="hidden lg:block rounded-[24px] overflow-hidden lg:translate-y-10 min-h-[240px]">
-                <img src="{{ \App\Support\Img::sm('easy_puzzle_3_cut.jpg') }}" alt="" loading="lazy" class="w-full h-full object-cover">
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- 8. MEET THE CREATOR -->
 <section class="pt-16 sm:pt-24">
     <div class="grid lg:grid-cols-2 rounded-[28px] sm:rounded-[40px] overflow-hidden bg-peach">
         <div class="relative min-h-[300px] lg:min-h-[480px] bg-ink">
-            <img src="{{ \App\Support\Img::lg('easy_puzzle_3_cover.jpg') }}" alt="Kiki, her brother and puppy from 800BYPD's illustrated world" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[center_75%]">
+            <img src="{{ \App\Support\Img::lg('easy_puzzle_3_cover.jpg') }}" alt="Artwork from an 800BYPD scripture puzzle" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[center_75%]">
             <div class="absolute left-5 bottom-5 bg-white/95 rounded-2xl pl-2 pr-4 py-2 shadow-lift flex items-center gap-3">
                 <span class="w-12 h-12 rounded-xl bg-ink text-sun flex items-center justify-center font-fun font-bold text-xl rotate-2">PD</span>
                 <span>
@@ -305,9 +263,8 @@
         </div>
         <div class="p-6 sm:p-12 lg:p-14 flex flex-col justify-center">
             <p class="eyebrow mb-2">Behind the Brand</p>
-            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight mb-5">A Mission to Anchor Young Hearts in Faith</h2>
-            <p class="text-[15px] sm:text-[16px] text-slate-700 leading-relaxed mb-6">"As an author and educator, I created <strong>800BYPD</strong> out of a desire to make God’s Word accessible, engaging, and memorable for children. From bedtime storybooks to hands-on scripture puzzles and affirmation flashcards, every item is prayerfully designed to help parents raise confident, joyful, and faith-filled children."</p>
-            <p class="font-bold text-ink mb-7">Pelumi Dada (PD), Founder &amp; Author</p>
+            <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight mb-5">Created by PD</h2>
+            <p class="text-[15px] sm:text-[16px] text-slate-700 leading-relaxed mb-7"><strong>800BYPD</strong> is home to PD's scripture jigsaw puzzles, colouring books, Affirmations! cards, the Kiki &amp; Labi story book and the "Roars, Scribbles, Bows &amp; Laces" affirmation audios on Spotify.</p>
             <a href="https://wa.me/2348164254442?text=Hello%20PD!%20I%20have%20a%20question%20about%20your%20products." target="_blank" class="h-12 px-6 bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2 transition">
                 <i class="bi bi-whatsapp"></i> Chat with PD on WhatsApp
             </a>
@@ -322,10 +279,10 @@
             <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-grape/40 blur-2xl"></div>
             <div class="relative flex items-center gap-3 mb-5">
                 <div class="w-12 h-12 rounded-2xl bg-[#1DB954] flex items-center justify-center text-2xl flex-shrink-0"><i class="bi bi-spotify"></i></div>
-                <p class="text-sun font-bold text-[11px] uppercase tracking-[.16em]">Audio Companion Stream</p>
+                <p class="text-sun font-bold text-[11px] uppercase tracking-[.16em]">Spotify Affirmation Audios</p>
             </div>
-            <h3 class="relative font-fun font-semibold text-[24px] sm:text-[26px] leading-tight mb-3">Affirmations, Bedtime Faith Stories &amp; Scripture Audio</h3>
-            <p class="relative text-[14px] text-indigo-200 mb-6">Listen to "The Steadfast Love of God" &amp; "Starry Night Journey" narrated by PD.</p>
+            <h3 class="relative font-fun font-semibold text-[24px] sm:text-[26px] leading-tight mb-3">Roars, Scribbles, Bows &amp; Laces</h3>
+            <p class="relative text-[14px] text-indigo-200 mb-6">Listen to PD's affirmation audios for children on Spotify.</p>
             <div class="relative mb-6">
                 <x-spotify-player height="152" />
             </div>
@@ -334,12 +291,12 @@
 
         <div class="lg:col-span-7 rounded-[28px] bg-white shadow-soft p-6 sm:p-9">
             <p class="eyebrow mb-2">Shipping &amp; Support</p>
-            <h3 class="font-fun font-semibold text-[26px] sm:text-[30px] text-ink leading-tight mb-7">Fast, Safe &amp; Dependable Delivery</h3>
+            <h3 class="font-fun font-semibold text-[26px] sm:text-[30px] text-ink leading-tight mb-7">Ordering &amp; Delivery</h3>
             <div class="grid sm:grid-cols-2 gap-x-8 gap-y-6">
-                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-lilac text-grape flex items-center justify-center text-xl"><i class="bi bi-truck"></i></span><div><h4 class="font-bold text-ink text-[15px]">Lagos Express</h4><p class="text-[13px] text-slate-500 leading-relaxed">1–2 business days flat delivery across all Lagos locations.</p></div></div>
-                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-peach text-amber-700 flex items-center justify-center text-xl"><i class="bi bi-geo-alt-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">All 36 States</h4><p class="text-[13px] text-slate-500 leading-relaxed">3–5 business days nationwide delivery via dependable tracked courier.</p></div></div>
-                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-mint text-emerald-700 flex items-center justify-center text-xl"><i class="bi bi-patch-check-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">Quality Assured</h4><p class="text-[13px] text-slate-500 leading-relaxed">Carefully inspected and securely packaged to arrive at your door in pristine condition.</p></div></div>
-                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl"><i class="bi bi-lock-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">Secure Payments</h4><p class="text-[13px] text-slate-500 leading-relaxed">Encrypted checkout via Paystack with Cards, Bank Transfer, &amp; USSD.</p></div></div>
+                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-lilac text-grape flex items-center justify-center text-xl"><i class="bi bi-hourglass-split"></i></span><div><h4 class="font-bold text-ink text-[15px]">Pre-order Processing</h4><p class="text-[13px] text-slate-500 leading-relaxed">@if(\App\Support\Preorder::enabled()) Orders are processed within {{ \App\Support\Preorder::window() }} of payment, then sent out for delivery. @else Orders are processed after payment, then sent out for delivery. @endif</p></div></div>
+                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-peach text-amber-700 flex items-center justify-center text-xl"><i class="bi bi-truck"></i></span><div><h4 class="font-bold text-ink text-[15px]">Lagos &amp; Nationwide</h4><p class="text-[13px] text-slate-500 leading-relaxed">We deliver within Lagos and to other states. The delivery fee is shown at checkout.</p></div></div>
+                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-mint text-emerald-700 flex items-center justify-center text-xl"><i class="bi bi-box2-heart-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">Add a Box</h4><p class="text-[13px] text-slate-500 leading-relaxed">Have your order packed in an 800byPD box for an extra fee at checkout.</p></div></div>
+                <div class="flex gap-4"><span class="w-12 h-12 shrink-0 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl"><i class="bi bi-lock-fill"></i></span><div><h4 class="font-bold text-ink text-[15px]">Payment</h4><p class="text-[13px] text-slate-500 leading-relaxed">Pay online with Paystack, or by bank transfer with your payment receipt.</p></div></div>
             </div>
         </div>
     </div>

@@ -57,6 +57,12 @@
                 <label class="block text-slate-700 font-bold mb-1">Total Stock Quantity *</label>
                 <input type="number" name="stock_quantity" value="{{ old('stock_quantity', $product->stock_quantity) }}" required min="0" class="w-full border border-slate-300 px-3.5 py-3 rounded-xl focus:ring-2 focus:ring-[#7C3AED] focus:outline-none">
             </div>
+
+            <div>
+                <label class="block text-slate-700 font-bold mb-1">Items in this set</label>
+                <input type="number" name="set_size" value="{{ old('set_size', $product->set_size ?? 1) }}" min="1" max="50" class="w-full border border-slate-300 px-3.5 py-3 rounded-xl focus:ring-2 focus:ring-[#7C3AED] focus:outline-none">
+                <p class="text-xs text-slate-500 mt-1">1 for a single item. For a set, how many items it holds (e.g. 3 for a 3-puzzle set). Used for bundle item counts.</p>
+            </div>
         </div>
 
         <!-- 3. SKU Code & Cover Image -->

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Spotify Affirmation Audios for Kids')
-@section('meta_description', 'Listen to 800BYPD affirmation audios on Spotify: short faith-filled affirmations that help children build confidence, gratitude and a love for God.')
+@section('meta_description', 'Listen to Roars, Scribbles, Bows & Laces, the affirmation audios for children by PD of 800BYPD, on Spotify.')
 
 @section('content')
 @php
@@ -19,9 +19,9 @@
             <span class="inline-flex items-center gap-2 bg-sun text-ink font-bold text-[11px] uppercase tracking-[.14em] px-3.5 py-1.5 rounded-full mb-5">
                 <i class="bi bi-spotify"></i> Spotify Audio Channel
             </span>
-            <h1 class="font-fun text-[34px] sm:text-[50px] font-semibold leading-[1.05] mb-4">Affirmations, Bedtime Stories & Audiobooks</h1>
+            <h1 class="font-fun text-[34px] sm:text-[50px] font-semibold leading-[1.05] mb-4">Roars, Scribbles, Bows &amp; Laces</h1>
             <p class="text-indigo-200 text-[15px] sm:text-[17px] leading-relaxed mb-8 max-w-lg">
-                Immerse children in soothing storytelling and truths narrated by <strong class="text-white">PD</strong>. Stream directly on Spotify or listen below!
+                Affirmation audios for children by <strong class="text-white">PD</strong>. Stream on Spotify or listen below.
             </p>
             <div class="flex flex-col sm:flex-row gap-3">
                 <button onclick="openSpotifyModal()" class="h-14 px-7 bg-sun hover:bg-yellow-300 text-ink font-bold rounded-full text-[14px] transition flex items-center justify-center gap-2">
@@ -46,8 +46,8 @@
         <div class="flex items-end justify-between mb-6">
             <div>
                 <p class="eyebrow mb-2">Spotify Audio Channel</p>
-                <h2 class="font-fun font-semibold text-[28px] sm:text-[36px] text-ink leading-tight">Bedtime Stories</h2>
-                <p class="text-[14px] text-slate-500 mt-1">Narrated by PD</p>
+                <h2 class="font-fun font-semibold text-[28px] sm:text-[36px] text-ink leading-tight">All Episodes</h2>
+                <p class="text-[14px] text-slate-500 mt-1">Roars, Scribbles, Bows &amp; Laces</p>
             </div>
         </div>
         <x-spotify-player type="show" height="352" class="shadow-soft" />

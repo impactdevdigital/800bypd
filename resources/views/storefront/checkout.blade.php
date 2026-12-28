@@ -77,7 +77,7 @@
                                 <input type="radio" name="shipping_method" value="lagos_flat" checked onchange="updateShippingFee(2500)" class="mt-1 accent-[#7C3AED]">
                                 <div>
                                     <p class="font-bold text-ink text-[14px]">Lagos Flat Rate Standard Delivery</p>
-                                    <p class="text-[12px] text-slate-500 mt-0.5">Delivered within 1 - 3 business days across Lagos</p>
+                                    <p class="text-[12px] text-slate-500 mt-0.5">Delivery within Lagos{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
                                 </div>
                             </div>
                             <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="2500">₦2,500</span>
@@ -86,8 +86,8 @@
                             <div class="flex items-start gap-3">
                                 <input type="radio" name="shipping_method" value="nationwide_courier" onchange="updateShippingFee(4500)" class="mt-1 accent-[#7C3AED]">
                                 <div>
-                                    <p class="font-bold text-ink text-[14px]">Nationwide Express Courier (Outside Lagos)</p>
-                                    <p class="text-[12px] text-slate-500 mt-0.5">Delivered via GIG / Red Star Courier (3 - 5 Days)</p>
+                                    <p class="font-bold text-ink text-[14px]">Nationwide Delivery (Outside Lagos)</p>
+                                    <p class="text-[12px] text-slate-500 mt-0.5">Delivery by courier{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
                                 </div>
                             </div>
                             <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="4500">₦4,500</span>
@@ -117,7 +117,7 @@
                                 <input type="radio" name="payment_method" value="paystack" checked onclick="toggleBankTransferUpload(false)" class="accent-[#7C3AED]">
                                 <div>
                                     <p class="font-bold text-ink text-[14px]">Paystack (Instant Online Payment)</p>
-                                    <p class="text-[12px] text-slate-500 mt-0.5">Instant approval via Bank Transfer, USSD, Cards or QR Code</p>
+                                    <p class="text-[12px] text-slate-500 mt-0.5">Pay online by card, bank transfer or USSD</p>
                                 </div>
                             </div>
                             <span class="w-10 h-10 rounded-xl bg-white flex items-center justify-center flex-shrink-0"><i class="bi bi-lightning-charge-fill text-amber-500 text-lg"></i></span>

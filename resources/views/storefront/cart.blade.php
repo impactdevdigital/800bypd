@@ -183,8 +183,7 @@
                     @endif
 
                     <div class="flex items-center justify-center gap-4 text-[11px] text-slate-400 font-semibold pt-1">
-                        <span class="flex items-center gap-1"><i class="bi bi-shield-lock-fill text-emerald-500"></i> Paystack SSL Secured</span>
-                        <span class="flex items-center gap-1"><i class="bi bi-flower1 text-pink-400"></i> Child-Safe</span>
+                        <span class="flex items-center gap-1"><i class="bi bi-shield-lock-fill text-emerald-500"></i> Secure Paystack Checkout</span>
                     </div>
                 </div>
             </div>

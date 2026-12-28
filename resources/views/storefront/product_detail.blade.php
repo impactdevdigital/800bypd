@@ -135,7 +135,8 @@
 
         <h1 class="font-fun text-[30px] sm:text-[38px] font-semibold text-ink leading-[1.1] mb-3">{{ $product->name }}</h1>
 
-        @php $avgRating = round($product->reviews->avg('rating') ?: 5); @endphp
+        @if($product->reviews->isNotEmpty())
+        @php $avgRating = round($product->reviews->avg('rating')); @endphp
         <div class="flex items-center gap-2 mb-5">
             <div class="flex text-sun text-sm gap-0.5">
                 @for($i = 1; $i <= 5; $i++)
@@ -146,6 +147,7 @@
                 {{ $product->reviews->count() }} {{ Str::plural('Review', $product->reviews->count()) }}
             </a>
         </div>
+        @endif
 
         <div class="flex items-baseline flex-wrap gap-3 mb-5">
             <span id="priceDisplay" class="font-fun text-[36px] font-semibold text-ink price-convertible leading-none" data-price-ngn="{{ $product->variants->first()?->price ?? ($product->sale_price ?? $product->price) }}">
@@ -155,11 +157,6 @@
                 <span class="text-base text-slate-400 line-through price-convertible" data-price-ngn="{{ $product->price }}">{{ $product->formatted_original_price }}</span>
                 <span class="bg-sun text-ink text-[12px] font-bold px-3 py-1 rounded-full">Special Offer</span>
             @endif
-        </div>
-
-        <div class="text-[14px] text-ink bg-lilac p-4 rounded-2xl mb-6 flex items-start gap-3">
-            <i class="bi bi-stars text-amber-500 text-lg leading-none mt-0.5 flex-shrink-0"></i>
-            <div><strong>Why Kids & Parents Love This:</strong> Crafted to stimulate imagination, problem-solving, and faith-filled learning in young minds.</div>
         </div>
 
         <form id="productAddToCartForm" action="{{ route('cart.add', $product->id) }}" method="POST" onsubmit="handleProductDetailAddToCart(event)" class="space-y-5 mb-6">
@@ -216,8 +213,8 @@
         <div class="grid grid-cols-3 gap-2 text-center text-[12px] text-slate-600">
             <div class="bg-white rounded-2xl p-3 shadow-soft">
                 <i class="bi bi-truck text-grape text-lg mb-1 block"></i>
-                <span class="font-bold block text-ink">1-3 Days Delivery</span>
-                <span class="text-[11px] text-slate-400">Lagos & Nationwide</span>
+                <span class="font-bold block text-ink">{{ \App\Support\Preorder::enabled() ? 'Pre-order' : 'Delivery' }}</span>
+                <span class="text-[11px] text-slate-400">{{ \App\Support\Preorder::enabled() ? 'Processed in ' . \App\Support\Preorder::window() : 'Lagos & Nationwide' }}</span>
             </div>
             <div class="bg-white rounded-2xl p-3 shadow-soft">
                 <i class="bi bi-shield-check text-grape text-lg mb-1 block"></i>
@@ -240,33 +237,23 @@
             <h2 class="font-fun text-[28px] sm:text-[32px] font-semibold text-ink leading-tight mb-4">Product Overview & Details</h2>
             <p class="text-[15px] text-slate-600 leading-relaxed">{{ $product->description }}</p>
         </div>
-        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+        <div class="lg:col-span-7 grid gap-4 content-start">
             <div class="bg-lilac p-5 rounded-[24px]">
                 <span class="w-10 h-10 rounded-xl bg-white text-grape flex items-center justify-center mb-3"><i class="bi bi-person-heart"></i></span>
                 <h3 class="text-[14px] font-bold text-ink mb-1.5">Recommended Age & Level</h3>
                 <p class="text-[13px] text-slate-600 leading-relaxed">
                     @if($isPuzzle)
-                        <strong>6-piece puzzles: ages 3-6 (preschoolers). 12-piece puzzles: over 6.</strong> Not suitable for children under 3, as the pieces are small. Promotes hand-eye coordination, spatial awareness, and problem solving.
+                        <strong>6-piece puzzles: ages 3-6 (preschoolers). 12-piece puzzles: over 6.</strong> Not suitable for children under 3, as the pieces are small.
                     @elseif($isFlashcard)
-                        <strong>Ages 3+ yrs</strong> (Small & Big sizes). Daily biblical identity affirmations and early vocabulary recognition.
+                        <strong>Ages 3+ yrs</strong> Available in a Small size and a Big size.
                     @elseif($isColouring)
-                        <strong>Ages 3+ yrs</strong>. Heavyweight, premium paper perfect for crayons, coloured pencils, and light felt-tip markers.
+                        <strong>Ages 3+ yrs</strong>. Sold singly or as a set of 2 books.
                     @else
-                        <strong>Ages 3+ yrs</strong>. Engaging character-building stories with fun activities, designed for reading aloud together.
+                        <strong>Ages 3+ yrs</strong>. Story books by PD with fun activities.
                     @endif
                 </p>
             </div>
-            <div class="bg-peach p-5 rounded-[24px]">
-                <span class="w-10 h-10 rounded-xl bg-white text-amber-600 flex items-center justify-center mb-3"><i class="bi bi-award"></i></span>
-                <h3 class="text-[14px] font-bold text-ink mb-1.5">Faith & Skills Supported</h3>
-                <p class="text-[13px] text-slate-600 leading-relaxed">Scripture memorization, confidence in God's love, patience, fine motor dexterity, and independent active play.</p>
-            </div>
-            <div class="bg-mint p-5 rounded-[24px]">
-                <span class="w-10 h-10 rounded-xl bg-white text-emerald-600 flex items-center justify-center mb-3"><i class="bi bi-shield-check"></i></span>
-                <h3 class="text-[14px] font-bold text-ink mb-1.5">Materials & Safety Guidance</h3>
-                <p class="text-[13px] text-slate-600 leading-relaxed">100% non-toxic vegetable inks, thick rounded-corner boards, child-safe construction. Puzzles are not suitable for children under 3, as the pieces are small.</p>
-            </div>
-        </div>
+                    </div>
     </div>
 
     @if($product->variants->count() > 0)
@@ -282,7 +269,7 @@
                             @if(!empty($variant->attributes['description']))
                                 {{ $variant->attributes['description'] }}
                             @elseif(!empty($variant->attributes['pieces']))
-                                Contains {{ $variant->attributes['pieces'] }} large, durable puzzle pieces.
+                                Contains {{ $variant->attributes['pieces'] }} pieces.
                             @elseif(!empty($variant->attributes['size']))
                                 Format: {{ $variant->attributes['size'] }} cards.
                             @else
@@ -296,132 +283,27 @@
     @endif
 </section>
 
-<!-- Reviews -->
+<!-- Reviews (only shown once real reviews have been added) -->
+@if($product->reviews->isNotEmpty())
 <section id="reviews-section" class="mt-16 sm:mt-20 scroll-mt-28">
-    @php
-        $ratingCount = $product->reviews->count();
-        $avgScore = $ratingCount > 0 ? round($product->reviews->avg('rating'), 1) : 5.0;
-    @endphp
-    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-5 mb-8">
-        <div>
-            <h2 class="font-fun font-semibold text-ink text-[28px] sm:text-[36px] leading-tight flex items-center gap-2">Customer Ratings & Reviews</h2>
-            <p class="text-[14px] text-slate-500 mt-1">Authentic experiences and comments from verified families and parents.</p>
-        </div>
-        <button type="button" onclick="toggleReviewForm()" class="bg-ink hover:bg-inkdeep text-white font-bold text-[13px] px-6 h-12 rounded-full transition flex items-center gap-2 flex-shrink-0">
-            <i class="bi bi-pencil-square text-sun"></i> <span>Write a Review</span>
-        </button>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4">
-            <div class="bg-white p-6 rounded-[24px] shadow-soft lg:sticky lg:top-28">
-                <div class="flex items-center gap-4 mb-5">
-                    <div class="font-fun text-[56px] font-semibold text-ink leading-none">{{ number_format($avgScore, 1) }}</div>
-                    <div>
-                        <div class="flex text-sun text-base gap-0.5">
-                            @for($i = 1; $i <= 5; $i++)
-                                <i class="bi {{ $i <= round($avgScore) ? 'bi-star-fill' : 'bi-star' }}"></i>
-                            @endfor
-                        </div>
-                        <span class="text-[13px] text-slate-500 font-semibold">Based on {{ $ratingCount }} {{ Str::plural('rating', $ratingCount) }}</span>
+    <h2 class="font-fun font-semibold text-ink text-[28px] sm:text-[36px] leading-tight mb-8">Reviews</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+        @foreach($product->reviews as $review)
+            <div class="bg-white p-6 rounded-[24px] shadow-soft">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <span class="font-bold text-ink text-[14px]">{{ $review->customer_name }}</span>
+                    <div class="flex text-sun text-xs gap-0.5" aria-label="{{ $review->rating }} out of 5">
+                        @for($i = 1; $i <= 5; $i++)
+                            <i class="bi {{ $i <= $review->rating ? 'bi-star-fill' : 'bi-star' }}"></i>
+                        @endfor
                     </div>
                 </div>
-                <div class="space-y-2 text-[13px]">
-                    @for($stars = 5; $stars >= 1; $stars--)
-                        @php
-                            $starsCount = $product->reviews->where('rating', $stars)->count();
-                            $percent = $ratingCount > 0 ? round(($starsCount / $ratingCount) * 100) : ($stars === 5 ? 100 : 0);
-                        @endphp
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 font-bold text-slate-700 flex items-center gap-1">{{ $stars }} <i class="bi bi-star-fill text-sun text-[10px]"></i></span>
-                            <div class="flex-1 bg-lilac rounded-full h-2.5 overflow-hidden">
-                                <div class="bg-sun h-full rounded-full" style="width: {{ $percent }}%"></div>
-                            </div>
-                            <span class="w-6 text-right text-slate-400">{{ $starsCount }}</span>
-                        </div>
-                    @endfor
-                </div>
+                <p class="text-[14px] text-slate-600 leading-relaxed">{{ $review->comment }}</p>
             </div>
-        </div>
-
-        <div class="lg:col-span-8 space-y-4">
-            <!-- Review Form -->
-            <div id="reviewFormContainer" class="hidden bg-white p-6 sm:p-7 rounded-[24px] shadow-lift ring-2 ring-grape/20">
-                <div class="flex items-center justify-between mb-5">
-                    <h3 class="font-fun font-semibold text-ink text-xl flex items-center gap-2">
-                        <i class="bi bi-chat-left-heart-fill text-grape"></i> Share Your Experience
-                    </h3>
-                    <button type="button" onclick="toggleReviewForm()" class="w-9 h-9 rounded-full hover:bg-lilac text-slate-500 flex items-center justify-center" aria-label="Close">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
-                </div>
-                <form action="{{ route('products.reviews.store', $product->id) }}" method="POST" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="field-label">Your Rating *</label>
-                        <div class="flex items-center gap-1.5" id="starRatingSelector">
-                            @for($i = 1; $i <= 5; $i++)
-                                <button type="button" onclick="setFormRating({{ $i }})" class="star-rating-btn text-3xl text-slate-300 hover:text-[#FACC15] transition" data-rating="{{ $i }}">
-                                    <i class="bi bi-star-fill"></i>
-                                </button>
-                            @endfor
-                            <input type="hidden" name="rating" id="ratingInput" value="5" required>
-                            <span id="ratingLabel" class="text-[13px] font-bold text-grape ml-2">5 Stars (Excellent)</span>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="field-label">Your Name *</label>
-                        <input type="text" name="customer_name" required value="{{ auth()->user()?->name ?? old('customer_name') }}" placeholder="e.g. Mrs. Folake (Lekki)" class="field">
-                    </div>
-                    <div>
-                        <label class="field-label">Customer Review & Comments *</label>
-                        <textarea name="comment" rows="4" required placeholder="What did your children think of this product? How was the build quality, learning value, and packaging?" class="field leading-relaxed">{{ old('comment') }}</textarea>
-                    </div>
-                    <div class="flex items-center justify-end gap-3 pt-1">
-                        <button type="button" onclick="toggleReviewForm()" class="px-5 h-11 text-[13px] font-bold text-slate-600 hover:text-ink">Cancel</button>
-                        <button type="submit" class="bg-ink hover:bg-inkdeep text-white font-bold text-[13px] px-6 h-11 rounded-full transition">Submit Review</button>
-                    </div>
-                </form>
-            </div>
-
-            @forelse($product->reviews as $review)
-                <div class="bg-white p-5 sm:p-6 rounded-[24px] shadow-soft">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-lilac text-grape font-black text-[12px] flex items-center justify-center flex-shrink-0">
-                                {{ strtoupper(substr($review->customer_name, 0, 2)) }}
-                            </div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="font-bold text-ink text-[14px]">{{ $review->customer_name }}</span>
-                                    <span class="bg-mint text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
-                                        <i class="bi bi-patch-check-fill text-emerald-600"></i> Verified
-                                    </span>
-                                </div>
-                                <span class="text-[12px] text-slate-400">{{ $review->created_at ? $review->created_at->diffForHumans() : 'Recent Customer' }}</span>
-                            </div>
-                        </div>
-                        <div class="flex text-sun text-sm gap-0.5">
-                            @for($i = 1; $i <= 5; $i++)
-                                <i class="bi {{ $i <= $review->rating ? 'bi-star-fill' : 'bi-star' }}"></i>
-                            @endfor
-                        </div>
-                    </div>
-                    <p class="text-[14px] text-slate-600 leading-relaxed sm:pl-[52px]">{{ $review->comment }}</p>
-                </div>
-            @empty
-                <div class="text-center py-12 bg-white rounded-[24px] shadow-soft p-6">
-                    <div class="w-14 h-14 rounded-2xl bg-lilac text-grape flex items-center justify-center text-2xl mx-auto mb-3"><i class="bi bi-chat-heart"></i></div>
-                    <h3 class="font-fun font-semibold text-ink text-lg mb-1">No reviews yet for this product</h3>
-                    <p class="text-[13px] text-slate-500 max-w-sm mx-auto mb-5">Be the first parent to share feedback and let other families know about this item!</p>
-                    <button type="button" onclick="toggleReviewForm()" class="inline-flex items-center gap-2 bg-ink text-white text-[13px] font-bold px-5 h-11 rounded-full">
-                        <i class="bi bi-pencil-square text-sun"></i> Leave the First Review
-                    </button>
-                </div>
-            @endforelse
-        </div>
+        @endforeach
     </div>
 </section>
+@endif
 
 <script>
 function handleVariantSelection(input) {
@@ -463,37 +345,6 @@ function handleVariantSelection(input) {
 
     const curr = sessionStorage.getItem('selected_currency') || 'NGN';
     if (typeof changeCurrency === 'function') changeCurrency(curr);
-}
-
-function toggleReviewForm() {
-    const form = document.getElementById('reviewFormContainer');
-    form.classList.toggle('hidden');
-    if (!form.classList.contains('hidden')) {
-        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-}
-
-function setFormRating(rating) {
-    document.getElementById('ratingInput').value = rating;
-    const labels = {
-        1: '1 Star (Needs Improvement)',
-        2: '2 Stars (Fair)',
-        3: '3 Stars (Good)',
-        4: '4 Stars (Very Good)',
-        5: '5 Stars (Excellent)'
-    };
-    document.getElementById('ratingLabel').textContent = labels[rating] || (rating + ' Stars');
-
-    document.querySelectorAll('.star-rating-btn').forEach(btn => {
-        const r = parseInt(btn.getAttribute('data-rating'), 10);
-        if (r <= rating) {
-            btn.classList.remove('text-slate-300');
-            btn.classList.add('text-[#FACC15]');
-        } else {
-            btn.classList.remove('text-[#FACC15]');
-            btn.classList.add('text-slate-300');
-        }
-    });
 }
 
 let currentDetailQty = 1;
@@ -553,8 +404,5 @@ function handleProductDetailAddToCart(e) {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    setFormRating(5);
-});
 </script>
 @endsection
