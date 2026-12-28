@@ -16,14 +16,14 @@ as_app "git fetch --quiet origin $BRANCH && git reset --hard --quiet origin/$BRA
 git -C "$APP_DIR" log -1 --oneline
 
 echo "==> Installing PHP dependencies"
-as_app "composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet"
+as_app "/usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet"
 
 echo "==> Database migrations"
 as_app "php artisan migrate --force"
 
 echo "==> Rebuilding caches"
 as_app "php artisan storage:link >/dev/null 2>&1 || true"
-as_app "php artisan optimize:clear >/dev/null && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan event:cache"
+as_app "mkdir -p storage/framework/{views,sessions,cache/data} storage/logs && php artisan optimize:clear >/dev/null && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan event:cache"
 
 echo "==> Reloading PHP (clears OPcache)"
 systemctl reload php-fpm
