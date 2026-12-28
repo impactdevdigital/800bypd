@@ -61,8 +61,8 @@
   .new-badge { position: absolute; z-index: 5; right: 6px; top: -6px; width: 96px; height: 96px; border-radius: 50%; background: var(--sun); color: var(--ink); display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 17px; line-height: 1.05; transform: rotate(12deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.4); }
 
   /* PRODUCTS */
-  .body { position: relative; z-index: 1; padding: 34px 60px 0; flex: 1; display: flex; flex-direction: column; }
-  html.a4 .body { padding-top: 44px; padding-bottom: 20px; justify-content: space-evenly; }
+  .body { position: relative; z-index: 1; padding: 52px 60px 0; flex: 1; display: flex; flex-direction: column; }
+  html.a4 .body { padding-top: 58px; padding-bottom: 20px; justify-content: space-evenly; }
   html.a4 .spacer { display: none; }
   @page { size: A4; margin: 0; }
   @media print { html.a4 { zoom: 0.7351; } body { background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
@@ -104,10 +104,18 @@
   /* FEATURES */
   .features { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-top: 18px; }
   html.a4 .features { margin-top: 26px; gap: 12px; }
-  .feat { background: var(--lilac); border: 1.5px solid rgba(124,58,237,.18); border-radius: 999px; padding: 8px 12px; font-size: 13px; white-space: nowrap; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .feat { flex: 1; justify-content: center; background: var(--lilac); border: 1.5px solid rgba(124,58,237,.18); border-radius: 999px; padding: 8px 12px; font-size: 13px; white-space: nowrap; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .feat .ico { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #fff; background: var(--grape); }
   .feat.spotify .ico { background: #1DB954; }
   .feat.box .ico { background: #F59E0B; }
+
+  /* SPOTIFY STICKER (straddles hero and body) */
+  .spotify-chip { position: absolute; z-index: 6; left: 60px; top: calc(560px - 24px); display: flex; align-items: center; gap: 10px;
+    background: #fff; color: var(--ink); border-radius: 999px; padding: 7px 18px 7px 7px; font-size: 15px; font-weight: 700;
+    box-shadow: 0 12px 26px -12px rgba(30,27,75,.5); border: 2px solid #1DB954; }
+  html.a4 .spotify-chip { top: calc(610px - 24px); }
+  .spotify-chip .ico { width: 34px; height: 34px; border-radius: 50%; background: #1DB954; display: grid; place-items: center; }
+  .spotify-chip b { color: #15803d; font-weight: 800; }
 
   /* FOOTER CTA */
   .cta { margin-top: auto; background: var(--inkdeep); color: #fff; padding: 26px 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; z-index: 1; }
@@ -148,6 +156,11 @@
       <div class="new-badge fun">New<br>book!</div>
     </div>
   </section>
+
+  <div class="spotify-chip">
+    <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 9.5c4.6-1.5 9.6-1.1 14 1.2"/><path d="M6 13.3c3.8-1.1 7.8-.8 11.3 1"/><path d="M7 16.8c2.9-.8 5.9-.6 8.5.7"/></svg></span>
+    <span>Listen along: <b>Affirmation Audios on Spotify</b></span>
+  </div>
 
   <!-- PRODUCTS -->
   <section class="body">
@@ -213,7 +226,6 @@
       <div class="feat"><span class="ico">3+</span> Ages 3-6 (Preschoolers) &amp; 6+</div>
       <div class="feat box"><span class="ico">+</span> Optional box packaging</div>
       <div class="feat"><span class="ico">&#10003;</span> Lagos &amp; nationwide delivery</div>
-      <div class="feat spotify"><span class="ico">&#9835;</span> Spotify Affirmation Audios</div>
     </div>
     <div class="spacer" style="height:22px"></div>
   </section>
