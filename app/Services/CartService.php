@@ -125,7 +125,7 @@ class CartService
      */
     public function addBundle(int $bundleId, int $quantity = 1): array
     {
-        $bundle = Bundle::with(['items.product', 'items.variant'])->findOrFail($bundleId);
+        $bundle = Bundle::with(['items.product', 'items.variant'])->where('is_active', true)->findOrFail($bundleId);
         $cart = $this->getCart();
 
         $key = "bundle_{$bundle->id}";
