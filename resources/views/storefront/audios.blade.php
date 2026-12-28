@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'Spotify Affirmation Audios for Kids')
+@section('meta_description', 'Listen to 800BYPD affirmation audios on Spotify: short faith-filled affirmations that help children build confidence, gratitude and a love for God.')
+
 @section('content')
 @php
     $listenUrl = \App\Support\Spotify::listenUrl();

@@ -1,5 +1,8 @@
 @extends('layouts.app')
 
+@section('title', 'Gift Bundles & Learning Sets')
+@section('meta_description', 'Save with 800BYPD bundles: The 800 Bundle and The Adventure Bundle combine scripture puzzles, colouring books, affirmation cards and storybooks in one gift box for children.')
+
 @section('content')
 
 <!-- Bundles Page Header -->

@@ -27,6 +27,10 @@ if (isset($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
     }
 }
 
+// Search engine files
+Route::get('/sitemap.xml', [\App\Http\Controllers\SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/robots.txt', [\App\Http\Controllers\SeoController::class, 'robots'])->name('seo.robots');
+
 // Public Storefront Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');

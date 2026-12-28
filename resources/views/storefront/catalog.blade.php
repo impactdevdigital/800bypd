@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php $seoCat = request('category') ? \App\Models\Category::active()->where('slug', request('category'))->first() : null; @endphp
+@section('title', $seoCat ? $seoCat->name . ' for Children' : 'Shop All Faith-Based Kids Products')
+@section('meta_description', $seoCat && $seoCat->description ? $seoCat->description : 'Browse 800BYPD scripture jigsaw puzzles, Bible colouring books, affirmation flashcards and storybooks for children aged 3 and up. Delivered across Nigeria.')
+
 @section('content')
 @php
     $keep = fn (array $extra) => array_filter(array_merge(['age' => request('age'), 'category' => request('category'), 'search' => request('search'), 'sort' => request('sort')], $extra));

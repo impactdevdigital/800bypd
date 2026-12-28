@@ -1,5 +1,48 @@
 @extends('layouts.app')
 
+@php
+    $seoDesc = trim(preg_replace('/\s+/', ' ', strip_tags((string) $product->description)));
+    $seoBase = (float) ($product->sale_price ?? $product->price);
+    $seoPrices = $product->variants->map(fn ($v) => (float) ($v->price ?? $seoBase))->push($seoBase)->filter(fn ($p) => $p > 0);
+    $seoAvailability = \App\Support\Preorder::enabled()
+        ? 'https://schema.org/PreOrder'
+        : (($product->stock_quantity ?? 1) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock');
+    $seoOffer = ['@type' => 'Offer', 'url' => route('catalog.show', $product->slug), 'priceCurrency' => 'NGN', 'price' => number_format($seoPrices->min() ?: $seoBase, 2, '.', ''), 'availability' => $seoAvailability, 'itemCondition' => 'https://schema.org/NewCondition', 'seller' => ['@id' => url('/') . '#organization']];
+    if ($seoPrices->unique()->count() > 1) {
+        $seoOffer = array_merge($seoOffer, ['@type' => 'AggregateOffer', 'lowPrice' => number_format($seoPrices->min(), 2, '.', ''), 'highPrice' => number_format($seoPrices->max(), 2, '.', ''), 'offerCount' => $seoPrices->unique()->count()]);
+        unset($seoOffer['price'], $seoOffer['url']);
+    }
+    $seoProduct = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $product->name,
+        'description' => \Illuminate\Support\Str::limit($seoDesc, 500),
+        'image' => $product->gallery_images->map(fn ($img) => $img->url)->prepend($product->image_url)->unique()->values()->all(),
+        'brand' => ['@type' => 'Brand', 'name' => '800BYPD'],
+        'offers' => $seoOffer,
+    ];
+    if ($product->sku) { $seoProduct['sku'] = $product->sku; }
+    if ($product->category) { $seoProduct['category'] = $product->category->name; }
+    if ($product->reviews->count() > 0) {
+        $seoProduct['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => round($product->reviews->avg('rating'), 1), 'reviewCount' => $product->reviews->count(), 'bestRating' => 5, 'worstRating' => 1];
+    }
+    $seoCrumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')]];
+    $seoCrumbs[] = $product->category
+        ? ['@type' => 'ListItem', 'position' => 2, 'name' => $product->category->name, 'item' => route('catalog.index', ['category' => $product->category->slug])]
+        : ['@type' => 'ListItem', 'position' => 2, 'name' => 'Products', 'item' => route('catalog.index')];
+    $seoCrumbs[] = ['@type' => 'ListItem', 'position' => 3, 'name' => $product->name, 'item' => route('catalog.show', $product->slug)];
+@endphp
+@section('title', $product->name)
+@section('meta_description', $seoDesc !== '' ? $seoDesc : $product->name . ' from 800BYPD: faith-based learning for children, delivered across Nigeria.')
+@section('og_image', $product->image_url)
+@section('og_type', 'product')
+@if(! $product->is_active)
+    @section('noindex', '1')
+@endif
+@push('structured_data')
+<script type="application/ld+json">{!! json_encode($seoProduct, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $seoCrumbs], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 @section('content')
 @php
     $catName = strtolower($product->category->name ?? '');

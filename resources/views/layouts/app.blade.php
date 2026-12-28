@@ -3,7 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>800BYPD - Faith-Based Children's Books, Scripture Puzzles & Learning by PD</title>
+    @php
+        $seoSiteName = '800BYPD';
+        $seoDefaultTitle = "800BYPD - Faith-Based Children's Books, Scripture Puzzles & Learning by PD";
+        $seoDefaultDescription = "Faith-based learning resources for children in Nigeria: scripture jigsaw puzzles, Bible colouring books, affirmation flashcards and storybooks. Shop single items or bundles, delivered nationwide.";
+        $seoPageTitle = trim(html_entity_decode($__env->yieldContent('title'), ENT_QUOTES | ENT_HTML5));
+        $seoTitle = $seoPageTitle !== '' ? $seoPageTitle . ' | ' . $seoSiteName : $seoDefaultTitle;
+        $seoDescription = trim(html_entity_decode($__env->yieldContent('meta_description'), ENT_QUOTES | ENT_HTML5)) ?: $seoDefaultDescription;
+        $seoImage = trim(html_entity_decode($__env->yieldContent('og_image'), ENT_QUOTES | ENT_HTML5)) ?: \App\Support\Img::lg('easy_puzzle_1_cover.jpg');
+        $seoType = trim($__env->yieldContent('og_type')) ?: 'website';
+        // Private or transactional pages stay out of search results.
+        $seoNoindex = trim($__env->yieldContent('noindex')) !== ''
+            || request()->routeIs('cart.*', 'checkout.*', 'paystack.*', 'login', 'register', 'account.*', 'admin.*')
+            || request()->filled('search') || request()->filled('sort') || request()->filled('min_price') || request()->filled('max_price');
+        // Canonical URL: drop filter/sort/tracking parameters, keep category and page on the catalog.
+        $seoCanonicalParams = request()->routeIs('catalog.index')
+            ? array_filter(request()->only(['category', 'page']), fn ($v) => $v !== null && $v !== '' && $v !== '1')
+            : [];
+        $seoCanonical = url()->current() . ($seoCanonicalParams ? '?' . http_build_query($seoCanonicalParams) : '');
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ \Illuminate\Support\Str::limit($seoDescription, 160) }}">
+    <meta name="robots" content="{{ $seoNoindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' }}">
+    @unless($seoNoindex)<link rel="canonical" href="{{ $seoCanonical }}">@endunless
+    <meta name="theme-color" content="#FACC15">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
+    <meta property="og:site_name" content="{{ $seoSiteName }}">
+    <meta property="og:locale" content="en_NG">
+    <meta property="og:type" content="{{ $seoType }}">
+    <meta property="og:title" content="{{ $seoPageTitle !== '' ? $seoPageTitle : $seoDefaultTitle }}">
+    <meta property="og:description" content="{{ \Illuminate\Support\Str::limit($seoDescription, 200) }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoPageTitle !== '' ? $seoPageTitle : $seoDefaultTitle }}">
+    <meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit($seoDescription, 200) }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            ['@type' => 'Organization', '@id' => url('/') . '#organization', 'name' => $seoSiteName, 'url' => url('/'), 'logo' => asset('favicon.svg'), 'slogan' => 'Shaping Culture For Kids'],
+            ['@type' => 'WebSite', '@id' => url('/') . '#website', 'name' => $seoSiteName, 'url' => url('/'), 'publisher' => ['@id' => url('/') . '#organization'],
+                'potentialAction' => ['@type' => 'SearchAction', 'target' => route('catalog.index') . '?search={search_term_string}', 'query-input' => 'required name=search_term_string']],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @stack('structured_data')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) }}">
