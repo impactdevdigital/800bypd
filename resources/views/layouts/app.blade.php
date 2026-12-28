@@ -26,6 +26,7 @@
     <meta name="description" content="{{ \Illuminate\Support\Str::limit($seoDescription, 160) }}">
     <meta name="robots" content="{{ $seoNoindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' }}">
     @unless($seoNoindex)<link rel="canonical" href="{{ $seoCanonical }}">@endunless
+    <meta name="google-site-verification" content="bnX6YQSm4hb2ealK4pLT6gkTyOnMyOShzWGL46-MJVU" />
     <meta name="theme-color" content="#FACC15">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
