@@ -9,8 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\OrderPlaced;
 
 class CheckoutController extends Controller
 {
@@ -162,22 +160,7 @@ class CheckoutController extends Controller
      */
     protected function sendOrderEmails(Order $order): void
     {
-        $order->load('items');
-
-        try {
-            Mail::to($order->customer_email)->send(new OrderPlaced($order));
-        } catch (\Throwable $e) {
-            Log::warning('Order receipt email failed', ['order' => $order->order_number, 'error' => $e->getMessage()]);
-        }
-
-        $notify = array_filter(array_map('trim', explode(',', (string) config('services.orders.notify_email'))));
-        if ($notify) {
-            try {
-                Mail::to($notify)->send(new OrderPlaced($order, true));
-            } catch (\Throwable $e) {
-                Log::warning('New order alert email failed', ['order' => $order->order_number, 'error' => $e->getMessage()]);
-            }
-        }
+        \App\Services\OrderNotifier::orderPlaced($order);
     }
 
     /**
@@ -366,11 +349,9 @@ class CheckoutController extends Controller
                     ->with('error', 'Payment verification failed: Currency mismatch.');
             }
 
-            // Payment Verified Successfully!
-            $order->update([
-                'payment_status' => 'paid',
+            // Payment Verified Successfully! (sends the payment-confirmed emails once)
+            \App\Services\OrderNotifier::markPaid($order, [
                 'payment_reference' => $data['reference'] ?? $reference,
-                'order_status' => 'processing',
             ]);
 
             // Clear Cart upon confirmed payment
@@ -441,10 +422,8 @@ class CheckoutController extends Controller
                         || ($netAmountKobo === $expectedAmountKobo);
 
                     if ($isAmountValid && $currency === 'NGN') {
-                        $order->update([
-                            'payment_status' => 'paid',
+                        \App\Services\OrderNotifier::markPaid($order, [
                             'payment_reference' => $reference,
-                            'order_status' => 'processing',
                         ]);
 
                         Log::info("Paystack Webhook marked Order #{$order->order_number} as PAID.", [

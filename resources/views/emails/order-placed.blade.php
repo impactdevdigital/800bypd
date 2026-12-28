@@ -1,5 +1,14 @@
 <!DOCTYPE html>
 <html>
+@php
+    $paymentConfirmed = $paymentConfirmed ?? false;
+    $paymentLabel = [
+        'unpaid' => 'awaiting payment',
+        'pending_verification' => 'transfer receipt awaiting check',
+        'paid' => 'paid',
+        'failed' => 'failed',
+    ][$order->payment_status] ?? str_replace('_', ' ', $order->payment_status);
+@endphp
 <body style="margin:0;padding:24px;background:#f5f3ff;font-family:Arial,Helvetica,sans-serif;color:#1e1b4b;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;">
     <tr>
@@ -8,23 +17,33 @@
     <tr>
         <td style="padding:24px;">
             @if($forAdmin)
-                <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">New order received</p>
+                <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">{{ $paymentConfirmed ? 'Payment received: ready to process' : 'New order received' }}</p>
                 <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
                     {{ $order->customer_name }} ({{ $order->customer_email }}, {{ $order->customer_phone }})<br>
                     {{ $order->shipping_address }}, {{ $order->city }}, {{ $order->state }}<br>
-                    Payment: {{ str_replace('_', ' ', $order->payment_method) }} ({{ str_replace('_', ' ', $order->payment_status) }})
+                    Order: {{ $order->order_number }}<br>
+                    Payment: {{ ucfirst(str_replace('_', ' ', $order->payment_method)) }} ({{ $paymentLabel }})
                 </p>
                 @if($order->special_instructions)
                     <p style="margin:0 0 16px;font-size:14px;"><strong>Notes:</strong> {{ $order->special_instructions }}</p>
                 @endif
             @else
-                <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">Thank you for your order, {{ $order->customer_name }}!</p>
-                <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
-                    We have received your order <strong>{{ $order->order_number }}</strong>.
-                    @if($order->payment_method === 'bank_transfer')
-                        We will confirm your bank transfer receipt shortly.
-                    @endif
-                </p>
+                @if($paymentConfirmed)
+                    <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">Payment confirmed, thank you {{ $order->customer_name }}!</p>
+                    <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
+                        We have received your payment of <strong>₦{{ number_format($order->total_amount, 2) }}</strong> for order <strong>{{ $order->order_number }}</strong>. Your order is now being processed.
+                    </p>
+                @else
+                    <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">Thank you for your order, {{ $order->customer_name }}!</p>
+                    <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
+                        We have received your order <strong>{{ $order->order_number }}</strong>.
+                        @if($order->payment_method === 'bank_transfer')
+                            We will check your bank transfer receipt and email you as soon as your payment is confirmed.
+                        @elseif($order->payment_status !== 'paid')
+                            We will email you again as soon as your payment is confirmed.
+                        @endif
+                    </p>
+                @endif
             @endif
 
             @if($order->is_preorder)

@@ -22,12 +22,12 @@ class OrderVerificationController extends Controller
 
     public function approve($id) {
         $order = Order::findOrFail($id);
-        $order->update([
-            'payment_status' => 'paid',
-            'order_status' => 'processing',
-        ]);
 
-        return back()->with('success', "Order {$order->order_number} bank transfer verified and marked as Paid!");
+        if (! \App\Services\OrderNotifier::markPaid($order)) {
+            return back()->with('success', "Order {$order->order_number} was already marked as Paid.");
+        }
+
+        return back()->with('success', "Order {$order->order_number} bank transfer verified and marked as Paid! The customer has been emailed a payment confirmation.");
     }
 
     public function reject($id) {
