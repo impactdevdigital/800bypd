@@ -13,7 +13,7 @@ as_app() { sudo -u "$APP_USER" -H bash -c "cd $APP_DIR && $*"; }
 
 echo "==> Fetching $BRANCH"
 as_app "git fetch --quiet origin $BRANCH && git reset --hard --quiet origin/$BRANCH"
-git -C "$APP_DIR" log -1 --oneline
+as_app "git log -1 --oneline"
 
 echo "==> Installing PHP dependencies"
 as_app "/usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction --no-progress --quiet"
