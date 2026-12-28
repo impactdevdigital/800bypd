@@ -87,7 +87,7 @@
         </a>
     </div>
     <div class="hidden md:block md:col-span-4 h-full min-h-[200px] relative">
-        <img src="{{ \App\Support\Img::sm('intermediate_puzzle_2_cover.jpg') }}" alt="" class="absolute inset-0 w-full h-full object-cover">
+        <img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('intermediate_puzzle_2_cover.jpg') }}" alt="" class="absolute inset-0 w-full h-full object-cover">
     </div>
 </div>
 

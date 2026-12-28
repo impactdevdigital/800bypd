@@ -34,7 +34,7 @@
 @endphp
 @section('title', $product->name)
 @section('meta_description', $seoDesc !== '' ? $seoDesc : $product->name . ' from 800BYPD: faith-based learning for children, delivered across Nigeria.')
-@section('og_image', $product->image_url)
+@section('og_image', \App\Support\Img::jpg($product->image_url))
 @section('og_type', 'product')
 @if(! $product->is_active)
     @section('noindex', '1')

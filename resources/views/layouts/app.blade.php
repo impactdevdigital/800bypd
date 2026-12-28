@@ -10,7 +10,7 @@
         $seoPageTitle = trim(html_entity_decode($__env->yieldContent('title'), ENT_QUOTES | ENT_HTML5));
         $seoTitle = $seoPageTitle !== '' ? $seoPageTitle . ' | ' . $seoSiteName : $seoDefaultTitle;
         $seoDescription = trim(html_entity_decode($__env->yieldContent('meta_description'), ENT_QUOTES | ENT_HTML5)) ?: $seoDefaultDescription;
-        $seoImage = trim(html_entity_decode($__env->yieldContent('og_image'), ENT_QUOTES | ENT_HTML5)) ?: \App\Support\Img::lg('easy_puzzle_1_cover.jpg');
+        $seoImage = trim(html_entity_decode($__env->yieldContent('og_image'), ENT_QUOTES | ENT_HTML5)) ?: \App\Support\Img::jpg(\App\Support\Img::lg('easy_puzzle_1_cover.jpg'));
         $seoType = trim($__env->yieldContent('og_type')) ?: 'website';
         // Private or transactional pages stay out of search results.
         $seoNoindex = trim($__env->yieldContent('noindex')) !== ''
@@ -50,11 +50,11 @@
         ],
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @stack('structured_data')
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {{-- Fonts and icons are served from this site (no extra connections to Google or a CDN) --}}
+    <link rel="preload" href="{{ asset('fonts/plus-jakarta-sans-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/fredoka-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ @filemtime(public_path('css/app.css')) }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}?v=1.11.3">
 </head>
 <body class="bg-cream text-slate-800 antialiased flex flex-col min-h-screen overflow-x-clip">
 
@@ -103,19 +103,19 @@
                             <div class="px-3 pt-2 pb-2 eyebrow !text-[10px] !text-slate-400">Product Collections</div>
                             <div class="grid grid-cols-2 gap-2">
                                 @if(\App\Models\Category::isSlugActive('jigsaw-puzzles'))<a href="{{ route('catalog.index', ['category' => 'jigsaw-puzzles']) }}" class="group/item rounded-2xl overflow-hidden bg-peach hover:ring-2 hover:ring-grape/30 transition">
-                                    <div class="h-20 overflow-hidden"><img src="{{ \App\Support\Img::sm('easy_puzzle_2_cut.jpg') }}" alt="" class="w-full h-full object-cover group-hover/item:scale-105 transition duration-300"></div>
+                                    <div class="h-20 overflow-hidden"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('easy_puzzle_2_cut.jpg') }}" alt="" class="w-full h-full object-cover group-hover/item:scale-105 transition duration-300"></div>
                                     <div class="p-3"><span class="font-bold text-ink block text-[13px]">Jigsaw Puzzles</span><span class="text-[11px] text-slate-500 font-medium">Easy (6 pcs) & 12 pieces</span></div>
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('colouring-books'))<a href="{{ route('catalog.index', ['category' => 'colouring-books']) }}" class="group/item rounded-2xl overflow-hidden bg-blush hover:ring-2 hover:ring-grape/30 transition">
-                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
+                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
                                     <div class="p-3"><span class="font-bold text-ink block text-[13px]">Colouring Books</span><span class="text-[11px] text-slate-500 font-medium">Light Series & Psalm 23</span></div>
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('flashcards'))<a href="{{ route('catalog.index', ['category' => 'flashcards']) }}" class="group/item rounded-2xl overflow-hidden bg-lilac hover:ring-2 hover:ring-grape/30 transition">
-                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
+                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300 drop-shadow"></div>
                                     <div class="p-3"><span class="font-bold text-ink block text-[13px]">Flashcards</span><span class="text-[11px] text-slate-500 font-medium">Small & Big sizes</span></div>
                                 </a>@endif
                                 @if(\App\Models\Category::isSlugActive('storybooks'))<a href="{{ route('catalog.index', ['category' => 'storybooks']) }}" class="group/item rounded-2xl overflow-hidden bg-ink hover:ring-2 hover:ring-grape/30 transition">
-                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300"></div>
+                                    <div class="h-20 overflow-hidden flex items-center justify-center p-2"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain group-hover/item:scale-105 transition duration-300"></div>
                                     <div class="p-3 bg-white"><span class="font-bold text-ink block text-[13px]">Storybooks</span><span class="text-[11px] text-slate-500 font-medium">Kiki & Labi by PD</span></div>
                                 </a>@endif
                             </div>
@@ -215,19 +215,19 @@
                 <span class="eyebrow !text-[10px] !text-slate-400 px-1 block mb-2">Collections & Categories</span>
                 <div class="grid grid-cols-2 gap-2.5">
                     @if(\App\Models\Category::isSlugActive('jigsaw-puzzles'))<a href="{{ route('catalog.index', ['category' => 'jigsaw-puzzles']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
-                        <div class="h-20 bg-peach overflow-hidden"><img src="{{ \App\Support\Img::sm('easy_puzzle_2_cut.jpg') }}" alt="" class="w-full h-full object-cover"></div>
+                        <div class="h-20 bg-peach overflow-hidden"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('easy_puzzle_2_cut.jpg') }}" alt="" class="w-full h-full object-cover"></div>
                         <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Puzzles</span><span class="text-[11px] text-slate-400">6 & 12 pcs</span></div>
                     </a>@endif
                     @if(\App\Models\Category::isSlugActive('colouring-books'))<a href="{{ route('catalog.index', ['category' => 'colouring-books']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
-                        <div class="h-20 bg-blush flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="h-full object-contain"></div>
+                        <div class="h-20 bg-blush flex items-center justify-center p-2"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="h-full object-contain"></div>
                         <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Colouring</span><span class="text-[11px] text-slate-400">Doodle Books</span></div>
                     </a>@endif
                     @if(\App\Models\Category::isSlugActive('flashcards'))<a href="{{ route('catalog.index', ['category' => 'flashcards']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
-                        <div class="h-20 bg-lilac flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain"></div>
+                        <div class="h-20 bg-lilac flex items-center justify-center p-2"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="h-full object-contain"></div>
                         <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Flashcards</span><span class="text-[11px] text-slate-400">Small & Big</span></div>
                     </a>@endif
                     @if(\App\Models\Category::isSlugActive('storybooks'))<a href="{{ route('catalog.index', ['category' => 'storybooks']) }}" class="rounded-2xl overflow-hidden bg-white shadow-soft">
-                        <div class="h-20 bg-ink flex items-center justify-center p-2"><img src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain"></div>
+                        <div class="h-20 bg-ink flex items-center justify-center p-2"><img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('kiki_labi_thank_you_cover.jpg') }}" alt="" class="h-full object-contain"></div>
                         <div class="px-3 py-2"><span class="block text-ink font-bold text-[13px]">Storybooks</span><span class="text-[11px] text-slate-400">Kiki &amp; Labi</span></div>
                     </a>@endif
                 </div>
@@ -386,9 +386,9 @@
                 <!-- Empty State -->
                 <div id="sidebarEmptyState" class="{{ $boxItemsTotal === 0 ? '' : 'hidden' }} flex-1 flex flex-col items-center justify-center p-8 text-center">
                     <div class="relative w-40 h-28 mb-5">
-                        <img src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="absolute left-2 top-2 w-16 rounded-lg shadow-lift -rotate-6">
-                        <img src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="absolute right-2 top-0 w-16 rounded-lg shadow-lift rotate-6">
-                        <img src="{{ \App\Support\Img::sm('easy_puzzle_3_cut.jpg') }}" alt="" class="absolute left-1/2 -translate-x-1/2 bottom-0 w-24 rounded-lg shadow-lift">
+                        <img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('psalm_23_colouring_book_cover.jpg') }}" alt="" class="absolute left-2 top-2 w-16 rounded-lg shadow-lift -rotate-6">
+                        <img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('affirmations_flashcards_cover.jpg') }}" alt="" class="absolute right-2 top-0 w-16 rounded-lg shadow-lift rotate-6">
+                        <img loading="lazy" decoding="async" src="{{ \App\Support\Img::sm('easy_puzzle_3_cut.jpg') }}" alt="" class="absolute left-1/2 -translate-x-1/2 bottom-0 w-24 rounded-lg shadow-lift">
                     </div>
                     <h3 class="font-fun font-semibold text-ink text-xl mb-1">Your Box is Empty</h3>
                     <p class="text-[13px] text-slate-500 max-w-xs mb-6">Start adding inspiring storybooks, scripture puzzles, flashcards, or colouring books to fill your box.</p>
@@ -616,8 +616,21 @@
             }
         });
 
+        // Swap a Spotify placeholder for the real player (only loaded when wanted)
+        function loadSpotifyPlayer(btn, autoplay = true) {
+            if (!btn || !btn.dataset.spotifySrc) return;
+            const frame = document.createElement('iframe');
+            frame.src = btn.dataset.spotifySrc + (autoplay ? '&autoplay=1' : '');
+            frame.height = btn.dataset.spotifyHeight || 232;
+            frame.className = btn.className.replace(/\bspotify-facade\b|\bgroup\b|\bbg-\[#181818\]|\bp-5\b|\bflex\b|\bitems-center\b|\bgap-4\b|\bcursor-pointer\b|\btext-left\b|\brelative\b/g, '') + ' border-0 block';
+            frame.title = '800BYPD on Spotify';
+            frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            btn.replaceWith(frame);
+        }
+
         function openSpotifyModal() {
             document.getElementById('spotifyModal').classList.remove('hidden');
+            loadSpotifyPlayer(document.querySelector('#spotifyModal .spotify-facade'), false);
         }
 
         function closeSpotifyModal() {
