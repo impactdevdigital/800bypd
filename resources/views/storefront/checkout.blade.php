@@ -156,6 +156,8 @@
                         </label>
                     </div>
 
+                    <p id="paystackFeeNote" class="mt-3 flex items-start gap-2 text-[12px] text-slate-500 leading-relaxed"><i class="bi bi-info-circle text-grape mt-px"></i><span>Online payments through Paystack may include a small processing fee, shown on the Paystack payment page before you pay.</span></p>
+
                     <div id="bank_transfer_section" class="hidden mt-4 p-5 bg-peach rounded-2xl space-y-4 text-[13px]">
                         <div>
                             <p class="font-bold text-ink mb-2"><i class="bi bi-bank mr-1"></i> Bank Account for Transfer:</p>
@@ -252,6 +254,7 @@
     const BOX_FEE = {{ $boxFee }};
     function toggleBankTransferUpload(show) {
         document.getElementById('bank_transfer_section').classList.toggle('hidden', !show);
+        document.getElementById('paystackFeeNote').classList.toggle('hidden', show);
     }
 
     function updateShippingFee(fee) {
