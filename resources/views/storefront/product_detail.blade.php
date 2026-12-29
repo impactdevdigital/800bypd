@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $seoDesc = trim(preg_replace('/\s+/', ' ', strip_tags((string) $product->description)));
+    $seoDesc = \App\Support\Text::plain(strip_tags((string) $product->description));
     $seoBase = (float) ($product->sale_price ?? $product->price);
     $seoPrices = $product->variants->toBase()->map(fn ($v) => (float) ($v->price ?? $seoBase))->push($seoBase)->filter(fn ($p) => $p > 0);
     $seoAvailability = \App\Support\Preorder::enabled()
@@ -235,7 +235,7 @@
     <div class="grid lg:grid-cols-12 gap-8">
         <div class="lg:col-span-5">
             <h2 class="font-fun text-[28px] sm:text-[32px] font-semibold text-ink leading-tight mb-4">Product Overview & Details</h2>
-            <p class="text-[15px] text-slate-600 leading-relaxed">{{ $product->description }}</p>
+            <div class="text-[15px] text-slate-600 leading-relaxed">{{ \App\Support\Text::paragraphs($product->description) }}</div>
         </div>
         <div class="lg:col-span-7 grid gap-4 content-start">
             <div class="bg-lilac p-5 rounded-[24px]">
@@ -267,7 +267,7 @@
                         <span class="font-bold text-ink block mb-0.5">{{ $variant->name }}</span>
                         <span class="text-slate-500">
                             @if(!empty($variant->attributes['description']))
-                                {{ $variant->attributes['description'] }}
+                                {{ \App\Support\Text::plain($variant->attributes['description']) }}
                             @elseif(!empty($variant->attributes['pieces']))
                                 Contains {{ $variant->attributes['pieces'] }} pieces.
                             @elseif(!empty($variant->attributes['size']))

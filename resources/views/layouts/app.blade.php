@@ -552,7 +552,7 @@
 
         <div class="border-t border-white/10">
             <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-5 text-[12px] flex flex-col md:flex-row justify-between items-center gap-2 text-center">
-                <p>&copy; {{ date('Y') }} <strong class="text-white">800BYPD</strong>. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} <strong class="text-white">800BYPD</strong>. All rights reserved. <span class="whitespace-nowrap"><a href="{{ route('legal.privacy') }}" class="hover:text-sun underline underline-offset-2 ml-2">Privacy Policy</a> <a href="{{ route('legal.terms') }}" class="hover:text-sun underline underline-offset-2 ml-2">Terms &amp; Conditions</a></span></p>
                 <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                     <span><i class="bi bi-shield-check text-sun"></i> Secure Paystack Checkout</span>
                     <span><i class="bi bi-truck text-sun"></i> Lagos &amp; Nationwide Delivery</span>

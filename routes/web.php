@@ -37,6 +37,8 @@ Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index
 Route::get('/bundles', [BundleController::class, 'index'])->name('bundles.index');
 Route::get('/audios', [AudioController::class, 'index'])->name('audios.index');
 Route::get('/product/{slug}', [CatalogController::class, 'show'])->name('catalog.show');
+Route::view('/privacy-policy', 'storefront.legal.privacy')->name('legal.privacy');
+Route::view('/terms', 'storefront.legal.terms')->name('legal.terms');
 
 // Shopping Cart Routes
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');

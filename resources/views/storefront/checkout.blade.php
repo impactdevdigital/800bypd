@@ -219,6 +219,8 @@
                         Place Order & Proceed <i class="bi bi-arrow-right"></i>
                     </button>
 
+                    <p class="text-[12px] text-slate-500 text-center leading-relaxed">By placing your order, you agree to our <a href="{{ route('legal.terms') }}" target="_blank" class="text-grape font-bold hover:underline">Terms &amp; Conditions</a> and <a href="{{ route('legal.privacy') }}" target="_blank" class="text-grape font-bold hover:underline">Privacy Policy</a>.</p>
+
                     <div class="flex items-center justify-center gap-4 text-[11px] text-slate-400 font-semibold">
                         <span class="flex items-center gap-1"><i class="bi bi-shield-lock-fill text-emerald-500"></i> Paystack SSL Secured</span>
                         <span class="flex items-center gap-1"><i class="bi bi-credit-card-fill text-sun"></i> Cards, Direct Transfer &amp; USSD</span>

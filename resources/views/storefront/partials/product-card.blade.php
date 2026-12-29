@@ -37,7 +37,7 @@
             <a href="{{ route('catalog.show', $product->slug) }}" class="hover:text-grape transition">{{ $cleanTitle }}</a>
         </h3>
         @if($showDescription)
-            <p class="text-[13px] text-slate-500 line-clamp-2 leading-relaxed mt-1.5">{{ $product->description }}</p>
+            <p class="text-[13px] text-slate-500 line-clamp-2 leading-relaxed mt-1.5">{{ \App\Support\Text::plain($product->description) }}</p>
         @endif
 
         <div class="flex flex-wrap items-end justify-between gap-x-2 gap-y-3 mt-auto pt-4">
@@ -62,7 +62,7 @@
                     data-price="{{ $product->price }}"
                     data-saleprice="{{ $product->sale_price }}"
                     data-stock="{{ $product->stock_quantity }}"
-                    data-desc="{{ $product->description }}"
+                    data-desc="{{ \App\Support\Text::plain($product->description) }}"
                     data-category="{{ $product->category->name ?? 'Book' }}"
                     data-image="{{ $product->card_image_url }}"
                     onclick="triggerQuickAddFromBtn(this)"

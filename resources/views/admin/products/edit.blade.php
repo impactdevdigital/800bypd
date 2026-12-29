@@ -89,6 +89,7 @@
         <div>
             <label class="block text-slate-700 font-bold mb-1">Product Overview & Description *</label>
             <textarea name="description" rows="4" required class="w-full border border-slate-300 px-3.5 py-3 rounded-xl focus:ring-2 focus:ring-[#7C3AED] focus:outline-none">{{ old('description', $product->description) }}</textarea>
+            <p class="text-[12px] text-slate-500 mt-1.5">Leave a blank line to start a new paragraph. Start a line with "- " to make a bullet point.</p>
         </div>
 
         <!-- 5. Product Variations Manager -->
