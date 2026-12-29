@@ -266,10 +266,10 @@
 
 <!-- 8. MEET THE CREATOR -->
 <section class="pt-16 sm:pt-24">
-    <div class="grid lg:grid-cols-2 rounded-[28px] sm:rounded-[40px] overflow-hidden bg-peach">
-        <div class="relative min-h-[300px] lg:min-h-[480px] bg-ink">
-            <img src="{{ \App\Support\Img::lg('easy_puzzle_3_cover.jpg') }}" alt="Artwork from an 800BYPD scripture puzzle" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[center_75%]">
-            <div class="absolute left-5 bottom-5 bg-white/95 rounded-2xl pl-2 pr-4 py-2 shadow-lift flex items-center gap-3">
+    <div class="grid lg:grid-cols-[5fr_7fr] rounded-[28px] sm:rounded-[40px] overflow-hidden bg-peach">
+        <div class="relative aspect-[4/5] sm:aspect-square lg:aspect-auto lg:min-h-[560px] bg-[#e4e1ea]">
+            <img src="{{ \App\Support\Img::lg('pelumi_dada_kiki_labi.jpg') }}" alt="Pelumi Dada (PD) holding her book, Kiki &amp; Labi Learn to Say Thank You!" loading="lazy" width="720" height="1080" class="absolute inset-0 w-full h-full object-cover object-[center_40%] sm:object-[center_62%] lg:object-[center_78%]">
+            <div class="absolute left-4 top-4 lg:top-auto lg:left-5 lg:bottom-5 bg-white/95 rounded-2xl pl-2 pr-4 py-2 shadow-lift flex items-center gap-3">
                 <span class="w-12 h-12 rounded-xl bg-ink text-sun flex items-center justify-center font-fun font-bold text-xl rotate-2">PD</span>
                 <span>
                     <span class="block font-fun text-ink text-[17px] font-semibold leading-tight">Pelumi Dada (PD)</span>
