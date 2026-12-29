@@ -3,7 +3,14 @@
         <tr>
             <td style="padding:10px 0;border-bottom:1px solid #f1f5f9;">
                 {{ $item->quantity }} x {{ $item->product_name }}
-                @if($item->variation_name)<br><span style="color:#64748b;font-size:12px;">{{ $item->variation_name }}</span>@endif
+                @if($item->bundle_id && $item->version_label)
+                    <br><span style="display:inline-block;margin-top:4px;padding:2px 8px;background:#ede9fe;color:#5b21b6;border-radius:6px;font-size:12px;font-weight:bold;">Version: {{ $item->version_label }}</span>
+                @elseif($item->variation_name)
+                    <br><span style="color:#64748b;font-size:12px;">{{ $item->variation_name }}</span>
+                @endif
+                @if($item->bundle_contents)
+                    <br><span style="color:#64748b;font-size:12px;line-height:1.6;">Includes: {{ implode(' · ', $item->bundle_contents) }}</span>
+                @endif
             </td>
             <td style="padding:10px 0;border-bottom:1px solid #f1f5f9;text-align:right;white-space:nowrap;">₦{{ number_format($item->price * $item->quantity, 2) }}</td>
         </tr>

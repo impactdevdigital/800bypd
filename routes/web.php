@@ -84,6 +84,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/verifications/{id}/approve', [OrderVerificationController::class, 'approve'])->name('verifications.approve');
     Route::post('/verifications/{id}/reject', [OrderVerificationController::class, 'reject'])->name('verifications.reject');
     Route::post('/orders/{id}/status', [OrderVerificationController::class, 'updateStatus'])->name('orders.updateStatus');
+    Route::get('/orders/{id}', [OrderVerificationController::class, 'show'])->name('orders.show');
 
     // Product Management Resource Routes
     Route::resource('products', AdminProductController::class);
@@ -107,8 +108,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
 // Storage File Fallback Route (ensures uploaded assets serve reliably across all environments)
 Route::get('/storage/{path}', function ($path) {
-    $fullPath = storage_path('app/public/' . $path);
-    if (!file_exists($fullPath)) {
+    // Only serve files that really are inside storage/app/public (no "../" tricks).
+    $root = realpath(storage_path('app/public'));
+    $fullPath = realpath(storage_path('app/public/' . $path));
+    if (!$root || !$fullPath || !str_starts_with($fullPath, $root . DIRECTORY_SEPARATOR) || !is_file($fullPath)) {
         abort(404);
     }
     return response()->file($fullPath);

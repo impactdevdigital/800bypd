@@ -58,7 +58,7 @@
             </div>
             <div>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Pending Receipts</span>
-                <h3 class="text-2xl font-black text-slate-900">{{ $pendingTransfers->count() }}</h3>
+                <h3 class="text-2xl font-black text-slate-900">{{ $pendingTransfers->total() }}</h3>
             </div>
         </div>
 
@@ -68,7 +68,7 @@
             </div>
             <div>
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Orders</span>
-                <h3 class="text-2xl font-black text-slate-900">{{ $allOrders->count() }}</h3>
+                <h3 class="text-2xl font-black text-slate-900">{{ $allOrders->total() }}</h3>
             </div>
         </div>
 
@@ -105,21 +105,10 @@
                     @forelse($pendingTransfers as $order)
                         <tr class="hover:bg-slate-50/50 transition">
                             <td class="p-3.5">
-                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</div>
+                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap"><a href="{{ route('admin.orders.show', $order->id) }}" class="underline decoration-dotted underline-offset-2 hover:text-[#7C3AED]">{{ $order->order_number }}</a> @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</div>
                                 <div class="text-[10px] text-slate-400 font-sans mt-0.5">{{ $order->created_at->format('M d, Y · g:i A') }}</div>
-                                <div class="mt-1.5 space-y-1">
-                                    @foreach($order->items as $itm)
-                                        <div class="text-[11px] text-slate-700">
-                                            <span class="font-bold text-[#312E81]">{{ $itm->quantity }}x</span> {{ $itm->product_name }}
-                                            @if($itm->variation_name)
-                                                <span class="bg-purple-100 text-[#7C3AED] px-1.5 py-0.2 rounded font-bold text-[9px]">{{ $itm->variation_name }}</span>
-                                            @endif
-                                            @if($itm->bundle_id)
-                                                <span class="bg-amber-100 text-amber-900 px-1.5 py-0.2 rounded font-black text-[9px]">BUNDLE</span>
-                                            @endif
-                                        </div>
-                                    @endforeach
-                                </div>
+                                @include('admin.partials.order-items-compact', ['order' => $order])
+                                <a href="{{ route('admin.orders.show', $order->id) }}" class="inline-flex items-center gap-1 mt-2 text-[11px] font-bold text-[#7C3AED] hover:underline"><i class="bi bi-eye"></i> View full order</a>
                             </td>
                             <td class="p-3.5 whitespace-nowrap">
                                 <span class="font-bold block text-slate-900">{{ $order->customer_name }}</span>
@@ -193,21 +182,10 @@
                     @forelse($allOrders as $order)
                         <tr class="hover:bg-slate-50/50 transition">
                             <td class="p-3.5">
-                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap">{{ $order->order_number }} @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</div>
+                                <div class="font-bold font-mono text-purple-900 whitespace-nowrap"><a href="{{ route('admin.orders.show', $order->id) }}" class="underline decoration-dotted underline-offset-2 hover:text-[#7C3AED]">{{ $order->order_number }}</a> @if($order->is_preorder)<span class="ml-1 text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-md">Pre-order</span>@endif</div>
                                 <div class="text-[10px] text-slate-400 font-sans mt-0.5">{{ $order->created_at->format('M d, Y · g:i A') }}</div>
-                                <div class="mt-1 space-y-0.5">
-                                    @foreach($order->items as $itm)
-                                        <div class="text-[10px] text-slate-600">
-                                            <span class="font-bold text-[#312E81]">{{ $itm->quantity }}x</span> {{ $itm->product_name }}
-                                            @if($itm->variation_name)
-                                                <span class="text-[#7C3AED] font-bold">({{ $itm->variation_name }})</span>
-                                            @endif
-                                            @if($itm->bundle_id)
-                                                <span class="text-amber-800 font-black">[Bundle]</span>
-                                            @endif
-                                        </div>
-                                    @endforeach
-                                </div>
+                                @include('admin.partials.order-items-compact', ['order' => $order])
+                                <a href="{{ route('admin.orders.show', $order->id) }}" class="inline-flex items-center gap-1 mt-2 text-[11px] font-bold text-[#7C3AED] hover:underline"><i class="bi bi-eye"></i> View full order</a>
                             </td>
                             <td class="p-3.5 font-bold text-slate-800 whitespace-nowrap">{{ $order->customer_name }}</td>
                             <td class="p-3.5 font-bold uppercase text-[10px] text-slate-600 whitespace-nowrap">{{ str_replace('_', ' ', $order->payment_method) }}</td>
@@ -217,17 +195,7 @@
                                 </span>
                             </td>
                             <td class="p-3.5 whitespace-nowrap">
-                                <form action="{{ route('admin.orders.updateStatus', $order->id) }}" method="POST" class="inline-flex items-center gap-2">
-                                    @csrf
-                                    <input type="hidden" name="note" value="">
-                                    <select name="order_status" data-current="{{ $order->order_status }}" onchange="adminChangeOrderStatus(this)" class="border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-amber-400 focus:outline-none">
-                                        <option value="pending" {{ $order->order_status === 'pending' ? 'selected' : '' }}>Pending</option>
-                                        <option value="processing" {{ $order->order_status === 'processing' ? 'selected' : '' }}>Processing</option>
-                                        <option value="dispatched" {{ $order->order_status === 'dispatched' ? 'selected' : '' }}>Dispatched</option>
-                                        <option value="delivered" {{ $order->order_status === 'delivered' ? 'selected' : '' }}>Delivered</option>
-                                        <option value="cancelled" {{ $order->order_status === 'cancelled' ? 'selected' : '' }}>Cancelled</option>
-                                    </select>
-                                </form>
+                                @include('admin.partials.order-status-select', ['order' => $order])
                             </td>
                             <td class="p-3.5 text-right font-black text-purple-950 text-sm price-convertible whitespace-nowrap" data-price-ngn="{{ $order->total_amount }}">{{ $order->formatted_total }}</td>
                         </tr>
@@ -242,29 +210,5 @@
     </div>
 </div>
 
-<script>
-// Dispatched, Delivered and Cancelled email the customer, so ask first.
-function adminChangeOrderStatus(select) {
-    const value = select.value;
-    const label = select.options[select.selectedIndex].text;
-    const emails = ['dispatched', 'delivered', 'cancelled'];
-    if (emails.includes(value)) {
-        if (!confirm('Mark this order as ' + label + ' and email the customer?')) {
-            select.value = select.dataset.current;
-            return;
-        }
-        if (value === 'dispatched' || value === 'cancelled') {
-            const note = prompt(value === 'dispatched'
-                ? 'Optional: delivery details to include in the email (for example courier name, tracking number or expected day). Leave blank to skip.'
-                : 'Optional: reason for cancelling, to include in the email. Leave blank to skip.', '');
-            if (note === null) {
-                select.value = select.dataset.current;
-                return;
-            }
-            select.form.querySelector('[name=note]').value = note;
-        }
-    }
-    select.form.submit();
-}
-</script>
+@include('admin.partials.order-status-script')
 @endsection

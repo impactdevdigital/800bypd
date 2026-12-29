@@ -20,6 +20,13 @@ class OrderVerificationController extends Controller
         return view('admin.verifications', compact('pendingTransfers', 'allOrders'));
     }
 
+    /** Everything about one order on a single page, ready to pack from. */
+    public function show($id) {
+        $order = Order::with(['items.bundle.items.product', 'items.bundle.items.variant', 'items.product', 'user'])->findOrFail($id);
+
+        return view('admin.orders.show', compact('order'));
+    }
+
     public function approve($id) {
         $order = Order::findOrFail($id);
 
