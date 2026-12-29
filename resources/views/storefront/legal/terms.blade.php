@@ -1,10 +1,11 @@
 @extends('layouts.app')
 
 @section('title', 'Terms & Conditions')
-@section('meta_description', 'The terms that apply when you order PD\'s puzzles, colouring books, affirmation cards and storybooks from 800BYPD.')
+@section('meta_description', 'The terms, delivery and refund policy that apply when you order PD\'s puzzles, colouring books, affirmation cards and storybooks from 800BYPD.')
 
 @php($h2 = 'font-fun text-[21px] sm:text-[23px] font-semibold text-ink pt-4')
 @php($ul = 'list-disc pl-5 space-y-1.5')
+@php($h3 = 'font-bold text-ink text-[16px] pt-2')
 
 @section('content')
 <section class="max-w-[820px] mx-auto">
@@ -35,7 +36,7 @@
         @else
             <p>Orders are processed after payment is confirmed, and then sent for delivery.</p>
         @endif
-        <p>After you order, we send a confirmation email. We may cancel an order and give a full refund if an item becomes unavailable, if there is an obvious pricing error, or if we cannot confirm the payment.</p>
+        <p>After you order, we send a confirmation email. We may cancel an order if an item becomes unavailable, if there is an obvious pricing error, or if we cannot confirm the payment. If we cancel an order you have paid for, we refund the price of the items (see section 5).</p>
 
         <h2 class="{{ $h2 }}">4. Delivery</h2>
         <ul class="{{ $ul }}">
@@ -45,8 +46,33 @@
             <li>If a delivery fails because the address or phone number is wrong, or nobody is available to receive it, an extra delivery fee may apply to send it again.</li>
         </ul>
 
-        <h2 class="{{ $h2 }}">5. Damaged, missing or incorrect items</h2>
-        <p>Please check your order when it arrives. If anything is damaged, missing or not what you ordered, contact us on WhatsApp or by email as soon as possible, with your order number and photos, and we will work with you to put it right.</p>
+        <h2 id="refunds" class="{{ $h2 }} scroll-mt-28">5. Cancellations, returns and refunds</h2>
+
+        <h3 class="{{ $h3 }}">Cancelling an order</h3>
+        <p>Because our items are made to order, you can cancel within <strong class="text-ink">24 hours</strong> of paying and get a refund of the price of the items. After that, your order will already be in preparation and cannot be cancelled.</p>
+        <p>If we do not send your order within the {{ \App\Support\Preorder::enabled() ? 'pre-order window we gave you' : 'time we gave you' }}, you can cancel at any time before it is sent and get a refund of the price of the items.</p>
+
+        <h3 class="{{ $h3 }}">Damaged, missing or incorrect items</h3>
+        <p>Please check your order when it arrives. If anything is damaged, missing (including puzzle pieces) or not what you ordered:</p>
+        <ul class="{{ $ul }}">
+            <li>contact us on WhatsApp (+234 816 425 4442) or by email (800bypd@gmail.com) within <strong class="text-ink">48 hours</strong> of delivery</li>
+            <li>include your order number and clear photos (an unboxing video is even better)</li>
+        </ul>
+        <p>We will send a replacement at no cost to you. If a replacement is not available, we will refund the price of the item.</p>
+
+        <h3 class="{{ $h3 }}">Change of mind</h3>
+        <p>As our products are made to order, we do not accept returns or give refunds if you change your mind.</p>
+
+        <h3 class="{{ $h3 }}">What we cannot refund</h3>
+        <ul class="{{ $ul }}">
+            <li>Delivery fees</li>
+            <li>The 800BYPD box add-on</li>
+            <li>Items damaged after delivery or through misuse</li>
+            <li>Problems reported more than 48 hours after delivery</li>
+        </ul>
+
+        <h3 class="{{ $h3 }}">How refunds are paid</h3>
+        <p>Approved refunds are paid back to the payment method you used: your card or bank account for Paystack payments, or your bank account for direct transfers. Refunds are made within 7 working days of approval. Your bank may take a few extra days to show the money.</p>
 
         <h2 class="{{ $h2 }}">6. Your account</h2>
         <p>If you create an account, please keep your password private. You are responsible for orders placed through your account. Let us know straight away if you think someone else has used it.</p>
