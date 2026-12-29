@@ -77,7 +77,7 @@
 
         <div class="border-t border-ink/10 pt-4 mt-2 space-y-2.5 text-[14px] text-slate-600">
             <div class="flex justify-between"><span>Subtotal</span><span class="price-convertible" data-price-ngn="{{ $order->subtotal }}">{{ $order->formatted_subtotal }}</span></div>
-            <div class="flex justify-between gap-3"><span>Shipping Fee ({{ $order->shipping_method === 'nationwide_courier' ? 'Nationwide Courier' : 'Lagos Flat Rate' }})</span><span class="price-convertible whitespace-nowrap" data-price-ngn="{{ $order->shipping_fee }}">₦{{ number_format($order->shipping_fee, 2) }}</span></div>
+            <div class="flex justify-between gap-3"><span>Shipping Fee ({{ $order->delivery_zone ?: ($order->shipping_method === 'nationwide_courier' ? 'Nationwide Courier' : 'Lagos Flat Rate') }})</span><span class="price-convertible whitespace-nowrap" data-price-ngn="{{ $order->shipping_fee }}">₦{{ number_format($order->shipping_fee, 2) }}</span></div>
             @if($order->discount_amount > 0)
                 <div class="flex justify-between text-grape"><span>Discount</span><span class="price-convertible" data-price-ngn="{{ $order->discount_amount }}">-₦{{ number_format($order->discount_amount, 2) }}</span></div>
             @endif

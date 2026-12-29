@@ -9,21 +9,19 @@ namespace App\Support;
  */
 class SeoShipping
 {
-    /** ISO 3166-2 codes of Nigeria's states and the FCT, apart from Lagos (LA). */
-    protected const OUTSIDE_LAGOS = [
-        'AB', 'AD', 'AK', 'AN', 'BA', 'BE', 'BO', 'BY', 'CR', 'DE', 'EB', 'ED',
-        'EK', 'EN', 'FC', 'GO', 'IM', 'JI', 'KD', 'KE', 'KN', 'KO', 'KT', 'KW',
-        'NA', 'NI', 'OG', 'ON', 'OS', 'OY', 'PL', 'RI', 'SO', 'TA', 'YO', 'ZA',
-    ];
-
     /** Extra properties to merge into a product's Offer. */
     public static function offerProperties(): array
     {
+        $shipping = [];
+        foreach (Delivery::zones() as $zone) {
+            $codes = array_values(array_filter(array_map([NigerianStates::class, 'code'], Delivery::statesServedBy($zone))));
+            if ($codes) {
+                $shipping[] = self::rate($zone, $codes);
+            }
+        }
+
         return [
-            'shippingDetails' => [
-                self::rate(Delivery::lagosFee(), ['LA']),
-                self::rate(Delivery::nationwideFee(), self::OUTSIDE_LAGOS),
-            ],
+            'shippingDetails' => $shipping,
             'hasMerchantReturnPolicy' => [
                 '@type' => 'MerchantReturnPolicy',
                 'applicableCountry' => 'NG',
@@ -35,12 +33,26 @@ class SeoShipping
         ];
     }
 
-    protected static function rate(float $fee, array $regions): array
+    protected static function rate(array $zone, array $regions): array
     {
-        return [
+        $rate = [
             '@type' => 'OfferShippingDetails',
-            'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => number_format($fee, 2, '.', ''), 'currency' => 'NGN'],
+            'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => number_format($zone['fee'], 2, '.', ''), 'currency' => 'NGN'],
             'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'NG', 'addressRegion' => $regions],
         ];
+
+        // Delivery time, when the admin has set one for the zone. The processing (handling) time
+        // is only known in pre-order mode, so the delivery time is only shared then.
+        if (Preorder::enabled() && ($zone['min_days'] !== null || $zone['max_days'] !== null)) {
+            $min = $zone['min_days'] ?? $zone['max_days'];
+            $max = $zone['max_days'] ?? $zone['min_days'];
+            $rate['deliveryTime'] = [
+                '@type' => 'ShippingDeliveryTime',
+                'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => Preorder::days(), 'unitCode' => 'DAY'],
+                'transitTime' => ['@type' => 'QuantitativeValue', 'minValue' => min($min, $max), 'maxValue' => max($min, $max), 'unitCode' => 'DAY'],
+            ];
+        }
+
+        return $rate;
     }
 }

@@ -40,11 +40,15 @@ class CheckoutController extends Controller
         }
 
         $subtotal = $this->cartService->getSubtotal();
-        $shippingFee = \App\Support\Delivery::lagosFee(); // Default: Lagos flat rate
-
         $boxFee = self::BOX_FEE;
+        $zones = \App\Support\Delivery::zones();
+        $user = auth()->user();
+        // Prefill the state (and so the delivery zone) from the customer's saved address.
+        $selectedState = old('state', $user->state ?? '');
+        $stateZones = $selectedState ? \App\Support\Delivery::zonesForState($selectedState) : [];
+        $shippingFee = $stateZones ? $stateZones[0]['fee'] : 0;
 
-        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'boxFee'));
+        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'boxFee', 'zones', 'user', 'selectedState'));
     }
 
     public function process(Request $request)
@@ -70,17 +74,27 @@ class CheckoutController extends Controller
             'customer_phone' => 'required|string|max:20',
             'shipping_address' => 'required|string',
             'city' => 'required|string|max:100',
-            'state' => 'required|string|max:100',
-            'shipping_method' => 'required|in:lagos_flat,nationwide_courier',
+            'state' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Support\NigerianStates::names())],
+            'delivery_zone' => 'required|string|max:40',
+            'save_address' => 'nullable|boolean',
             'special_instructions' => 'nullable|string|max:1000',
             'add_box' => 'nullable|boolean',
             'payment_method' => 'required|in:paystack,card,bank_transfer',
             'receipt' => 'nullable|required_if:payment_method,bank_transfer|file|mimes:jpeg,png,jpg,pdf|max:4096'
         ]);
 
+        // The delivery zone must be one that serves the chosen state; its fee is what we charge.
+        $zone = collect(\App\Support\Delivery::zonesForState($validated['state']))->firstWhere('id', $validated['delivery_zone']);
+        if (!$zone) {
+            $options = \App\Support\Delivery::zonesForState($validated['state']);
+            return back()->withInput()->withErrors(['delivery_zone' => $options
+                ? 'Please choose a delivery option for ' . $validated['state'] . '.'
+                : 'Sorry, we do not deliver to ' . $validated['state'] . ' yet. Please message us on WhatsApp and we will help.']);
+        }
+
         $addBox = $request->boolean('add_box');
         $subtotal = $this->cartService->getSubtotal() + ($addBox ? self::BOX_FEE : 0);
-        $shippingFee = \App\Support\Delivery::feeFor($validated['shipping_method']);
+        $shippingFee = $zone['fee'];
         $total = $subtotal + $shippingFee;
 
         $orderNumber = '800-ORD-' . strtoupper(Str::random(6));
@@ -100,7 +114,8 @@ class CheckoutController extends Controller
             'shipping_address' => $validated['shipping_address'],
             'city' => $validated['city'],
             'state' => $validated['state'],
-            'shipping_method' => $validated['shipping_method'],
+            'shipping_method' => 'zone:' . $zone['id'],
+            'delivery_zone' => $zone['name'],
             'special_instructions' => $validated['special_instructions'] ?? null,
             'subtotal' => $subtotal,
             'shipping_fee' => $shippingFee,
@@ -114,6 +129,20 @@ class CheckoutController extends Controller
             'preorder_processing_days' => \App\Support\Preorder::enabled() ? \App\Support\Preorder::days() : null,
             'is_test' => \App\Support\Analytics::isTestPayment($validated['payment_method']),
         ]);
+
+        // Remember the delivery address (and phone, if missing) on the customer's account for next time.
+        if (auth()->check() && $request->boolean('save_address')) {
+            $user = auth()->user();
+            $user->fill([
+                'address' => $validated['shipping_address'],
+                'city' => $validated['city'],
+                'state' => $validated['state'],
+            ]);
+            if (empty($user->phone)) {
+                $user->phone = $validated['customer_phone'];
+            }
+            $user->save();
+        }
 
         foreach ($cart as $item) {
             $isBundle = isset($item['type']) && $item['type'] === 'bundle';
@@ -227,7 +256,7 @@ class CheckoutController extends Controller
                         'order_number' => $order->order_number,
                         'customer_name' => $order->customer_name,
                         'customer_phone' => $order->customer_phone,
-                        'shipping_method' => $order->shipping_method,
+                        'delivery' => $order->delivery_zone ?: $order->shipping_method,
                     ]
                 ]);
 

@@ -138,6 +138,16 @@
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Search books, audios..." class="flex-1 min-w-0 bg-transparent text-[13px] outline-none placeholder:text-slate-400">
                 </form>
                 <a href="{{ route('catalog.index') }}" class="hidden lg:flex 2xl:hidden w-11 h-11 rounded-full items-center justify-center text-ink hover:bg-lilac transition" aria-label="Search products"><i class="bi bi-search text-lg"></i></a>
+                @if(\App\Support\Currency::enabled())
+                <label class="hidden lg:flex items-center h-11 px-2 rounded-full hover:bg-lilac transition text-[13px]" title="Show approximate prices in another currency">
+                    <span class="sr-only">Currency</span>
+                    <select id="currencySelector" onchange="changeCurrency(this.value)" class="currency-select bg-transparent font-bold text-ink outline-none cursor-pointer">
+                        @foreach(\App\Support\Currency::NAMES as $code => $label)
+                            <option value="{{ $code }}">{{ \App\Support\Currency::SYMBOLS[$code] }} {{ $code }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                @endif
 
                 @auth
                     <div class="relative group hidden sm:block flex-shrink-0">
@@ -200,6 +210,17 @@
                 <i class="bi bi-search text-ink/50 text-sm"></i>
                 <input type="text" name="search" placeholder="Search books, audios..." class="flex-1 bg-transparent text-sm outline-none">
             </form>
+            @if(\App\Support\Currency::enabled())
+            <div class="flex items-center justify-between bg-white border border-ink/10 rounded-2xl px-4 h-12 text-[14px]">
+                <span class="font-bold text-ink"><i class="bi bi-currency-exchange text-grape mr-2"></i>Show prices in</span>
+                <select id="currencySelectorMobile" onchange="changeCurrency(this.value)" class="currency-select bg-transparent font-bold text-ink outline-none cursor-pointer text-right">
+                    @foreach(\App\Support\Currency::NAMES as $code => $label)
+                        <option value="{{ $code }}">{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <p class="currency-note hidden -mt-3 px-1 text-[11px] text-slate-500">Approximate prices. You always pay in naira (₦).</p>
+            @endif
 
             <nav class="flex flex-col gap-1 text-[15px] font-bold text-ink">
                 <a href="{{ route('home') }}" class="px-3 py-3 rounded-2xl hover:bg-lilac transition flex items-center justify-between">Home <i class="bi bi-chevron-right text-xs text-slate-400"></i></a>
@@ -402,7 +423,7 @@
                     <div class="flex items-end justify-between">
                         <div>
                             <span class="text-[11px] text-slate-400 uppercase font-black tracking-wider block">Estimated Subtotal</span>
-                            <span class="text-[12px] text-slate-500">Plus delivery: {{ \App\Support\Delivery::naira(\App\Support\Delivery::lagosFee()) }} Lagos, {{ \App\Support\Delivery::naira(\App\Support\Delivery::nationwideFee()) }} elsewhere</span>
+                            <span class="text-[12px] text-slate-500">Plus delivery: {!! trim(view('storefront.partials.delivery-fees')->render()) !!}</span>
                         </div>
                         <span id="sidebarSubtotal" class="font-fun font-semibold text-2xl text-ink price-convertible" data-price-ngn="{{ $cartSubtotalVal }}">₦{{ number_format($cartSubtotalVal, 2) }}</span>
                     </div>
@@ -566,19 +587,30 @@
 
     <!-- Currency Conversion & Quick Add Modal Script -->
     <script>
-        const exchangeRates = { NGN: 1, USD: 0.00065, GBP: 0.00051, EUR: 0.00060 };
-        const currencySymbols = { NGN: '₦', USD: '$', GBP: '£', EUR: '€' };
-        const currencyNames = { NGN: 'Naira (₦)', USD: 'US Dollars ($)', GBP: 'British Pounds (£)', EUR: 'Euros (€)' };
+        // Approximate prices in other currencies; rates are set in Admin > Checkout Settings. Customers always pay in naira.
+        const exchangeRates = @json(\App\Support\Currency::multipliers());
+        const currencySymbols = @json(\App\Support\Currency::SYMBOLS);
+        const currencyNames = @json(\App\Support\Currency::NAMES);
+        const currencyEnabled = @json(\App\Support\Currency::enabled());
+
+        function currentCurrency() {
+            let c = 'NGN';
+            try { c = localStorage.getItem('selected_currency') || 'NGN'; } catch (e) {}
+            return (currencyEnabled && exchangeRates[c]) ? c : 'NGN';
+        }
 
         function changeCurrency(curr) {
-            sessionStorage.setItem('selected_currency', curr);
+            if (!currencyEnabled || !exchangeRates[curr]) curr = 'NGN';
+            try { localStorage.setItem('selected_currency', curr); } catch (e) {}
+            document.querySelectorAll('.currency-select').forEach(el => { el.value = curr; });
+            document.querySelectorAll('.currency-note').forEach(el => el.classList.toggle('hidden', curr === 'NGN'));
 
             document.querySelectorAll('.price-convertible').forEach(el => {
                 const baseNaira = parseFloat(el.getAttribute('data-price-ngn'));
                 if (!isNaN(baseNaira)) {
-                    const converted = (baseNaira * exchangeRates[curr]).toFixed(2);
-                    const formatted = parseFloat(converted).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                    el.textContent = currencySymbols[curr] + formatted;
+                    const converted = baseNaira * exchangeRates[curr];
+                    const formatted = converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    el.textContent = (curr === 'NGN' ? '' : '≈ ') + currencySymbols[curr] + formatted;
                 }
             });
 
@@ -836,7 +868,7 @@
             }
 
             // 6. Update Currency
-            const curr = sessionStorage.getItem('selected_currency') || 'NGN';
+            const curr = currentCurrency();
             changeCurrency(curr);
         };
 
@@ -937,7 +969,7 @@
                         }
                     }
 
-                    const curr = sessionStorage.getItem('selected_currency') || 'NGN';
+                    const curr = currentCurrency();
                     changeCurrency(curr);
                 } else {
                     bar.classList.add('hidden');
@@ -1017,7 +1049,7 @@
             const btnPriceEl = document.getElementById('quickAddBtnPriceDisplay');
             btnPriceEl.setAttribute('data-price-ngn', totalPrice);
             
-            const curr = sessionStorage.getItem('selected_currency') || 'NGN';
+            const curr = currentCurrency();
             changeCurrency(curr);
         }
 
@@ -1068,10 +1100,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const saved = sessionStorage.getItem('selected_currency') || 'NGN';
-            const currencySelector = document.getElementById('currencySelector');
-            if (currencySelector) currencySelector.value = saved;
-            changeCurrency(saved);
+            changeCurrency(currentCurrency());
         });
     </script>
 </body>

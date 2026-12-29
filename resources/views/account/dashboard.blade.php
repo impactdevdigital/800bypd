@@ -52,6 +52,36 @@
             <div><p class="text-slate-500">Full Name</p><p class="font-bold text-ink text-[15px]">{{ $user->name }}</p></div>
             <div><p class="text-slate-500">Email Address</p><p class="font-bold text-ink break-all">{{ $user->email }}</p></div>
             <div><p class="text-slate-500">Phone Number</p><p class="font-bold text-ink">{{ $user->phone ?? 'Not provided' }}</p></div>
+            <div>
+                <p class="text-slate-500">Saved Delivery Address</p>
+                @if($user->address)
+                    <p class="font-bold text-ink leading-snug">{{ $user->address }}<br>{{ $user->city }}{{ $user->city && $user->state ? ', ' : '' }}{{ $user->state }}</p>
+                @else
+                    <p class="font-semibold text-slate-400">None yet. It's saved when you place an order, or add it below.</p>
+                @endif
+            </div>
+            <details class="group" {{ $errors->hasAny(['phone', 'address', 'city', 'state']) ? 'open' : '' }}>
+                <summary class="cursor-pointer text-grape font-bold text-[13px] list-none flex items-center gap-1.5"><i class="bi bi-pencil-square"></i> Edit phone and address</summary>
+                <form action="{{ route('account.details.update') }}" method="POST" class="mt-3 space-y-2.5">
+                    @csrf
+                    @method('PUT')
+                    <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Phone number" maxlength="20" class="w-full border border-ink/15 rounded-xl px-3 py-2.5 text-[13px] outline-none focus:border-grape">
+                    <textarea name="address" rows="2" placeholder="House number, street name, landmark" maxlength="500" class="w-full border border-ink/15 rounded-xl px-3 py-2.5 text-[13px] outline-none focus:border-grape">{{ old('address', $user->address) }}</textarea>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="text" name="city" value="{{ old('city', $user->city) }}" placeholder="City / Town" maxlength="100" class="w-full border border-ink/15 rounded-xl px-3 py-2.5 text-[13px] outline-none focus:border-grape">
+                        <select name="state" class="w-full border border-ink/15 rounded-xl px-3 py-2.5 text-[13px] outline-none focus:border-grape bg-white">
+                            <option value="">State</option>
+                            @foreach(\App\Support\NigerianStates::names() as $stateName)
+                                <option value="{{ $stateName }}" {{ old('state', $user->state) === $stateName ? 'selected' : '' }}>{{ $stateName }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    @foreach(['phone', 'address', 'city', 'state'] as $f)
+                        @error($f)<p class="text-rose-600 text-[12px] font-bold">{{ $message }}</p>@enderror
+                    @endforeach
+                    <button type="submit" class="h-10 px-5 bg-ink hover:bg-inkdeep text-white font-bold rounded-full text-[13px]">Save details</button>
+                </form>
+            </details>
         </div>
 
         <div class="bg-peach p-6 rounded-[24px] flex flex-col">

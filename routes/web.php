@@ -74,6 +74,7 @@ Route::middleware('auth')->prefix('account')->name('account.')->group(function()
     Route::get('/', [AccountController::class, 'index'])->name('dashboard');
     Route::get('/orders', [AccountController::class, 'orders'])->name('orders');
     Route::get('/orders/{orderNumber}', [AccountController::class, 'showOrder'])->name('orders.show');
+    Route::put('/details', [AccountController::class, 'updateDetails'])->name('details.update');
     Route::post('/logout', [CustomerAuthController::class, 'logout'])->name('logout');
 });
 

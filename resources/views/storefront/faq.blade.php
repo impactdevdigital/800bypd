@@ -9,8 +9,11 @@
 
     $link = fn (string $url, string $text, bool $external = false) => '<a href="' . e($url) . '" class="text-grape font-bold hover:underline"' . ($external ? ' target="_blank" rel="noopener"' : '') . '>' . e($text) . '</a>';
     $min = Delivery::minItems();
-    $lagos = Delivery::naira(Delivery::lagosFee());
-    $nationwide = Delivery::naira(Delivery::nationwideFee());
+    $zoneLines = collect(Delivery::zones())->map(function ($z) {
+        $days = Delivery::daysLabel($z);
+        return '<strong>' . e(Delivery::naira($z['fee'])) . '</strong> for ' . e($z['name']) . ($days ? ' (usually ' . e($days) . ')' : '');
+    })->all();
+    $deliveryAnswer = 'Delivery costs ' . (count($zoneLines) > 1 ? implode(', ', array_slice($zoneLines, 0, -1)) . ' and ' . end($zoneLines) : ($zoneLines[0] ?? 'a small fee')) . '. The fee depends on your state, and you choose your delivery option at checkout.';
     $whatsapp = $link('https://wa.me/2348164254442', 'WhatsApp (+234 816 425 4442)', true);
     $email = $link('mailto:800bypd@gmail.com', '800bypd@gmail.com');
 
@@ -31,7 +34,7 @@
         ],
         'Delivery' => [
             ['Where do you deliver?', 'We deliver within Lagos and to other states across Nigeria.'],
-            ['How much is delivery?', 'Delivery is <strong>' . $lagos . '</strong> within Lagos and <strong>' . $nationwide . '</strong> to other states. You choose your delivery option at checkout.'],
+            ['How much is delivery?', $deliveryAnswer],
             ['How will I know when my order is on its way?', 'We email you when your payment is confirmed and again when your order is dispatched. The courier may call you to arrange delivery, so please use a phone number you can be reached on.'],
         ],
         'Payment' => [

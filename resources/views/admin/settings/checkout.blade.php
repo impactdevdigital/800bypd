@@ -101,25 +101,23 @@
                 <div class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-100 space-y-4">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md mb-2 inline-block">Delivery</span>
-                        <h3 class="font-whimsical text-lg font-bold text-[#312E81] mb-1">Delivery fees</h3>
-                        <p class="text-xs text-slate-500 leading-relaxed">Shown on product pages, in the cart, at checkout and in the FAQ, and charged at checkout. Orders already placed keep the fee they were charged.</p>
+                        <h3 class="font-whimsical text-lg font-bold text-[#312E81] mb-1">Delivery zones and fees</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">At checkout, the customer picks their state and sees the zones that cover it, with the fee and delivery time. If two zones cover the same state (for example Lagos Mainland and Lagos Island), the customer chooses one. Fees also show on product pages, in the cart, in the FAQ and to Google. Orders already placed keep the fee they were charged.</p>
                     </div>
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="deliveryFeeLagos" class="block text-slate-800 text-xs font-bold mb-2">Within Lagos (₦):</label>
-                            <input type="number" id="deliveryFeeLagos" name="delivery_fee_lagos" value="{{ old('delivery_fee_lagos', $lagosFee) }}" min="0" max="1000000" step="1" required class="w-40 border border-slate-300 px-4 py-3 rounded-xl font-extrabold text-base text-center text-[#312E81] focus:ring-2 focus:ring-[#7C3AED] focus:outline-none bg-white shadow-sm">
-                            @error('delivery_fee_lagos')
-                                <p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>
-                            @enderror
+                    @if($errors->has('zones') || $errors->has('zones.*'))
+                        <div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-4 py-3 text-[12px] font-bold space-y-1">
+                            @foreach(array_unique(array_merge($errors->get('zones'), \Illuminate\Support\Arr::flatten($errors->get('zones.*')))) as $msg)
+                                <p>{{ $msg }}</p>
+                            @endforeach
                         </div>
-                        <div>
-                            <label for="deliveryFeeNationwide" class="block text-slate-800 text-xs font-bold mb-2">Outside Lagos, nationwide (₦):</label>
-                            <input type="number" id="deliveryFeeNationwide" name="delivery_fee_nationwide" value="{{ old('delivery_fee_nationwide', $nationwideFee) }}" min="0" max="1000000" step="1" required class="w-40 border border-slate-300 px-4 py-3 rounded-xl font-extrabold text-base text-center text-[#312E81] focus:ring-2 focus:ring-[#7C3AED] focus:outline-none bg-white shadow-sm">
-                            @error('delivery_fee_nationwide')
-                                <p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>
-                            @enderror
-                        </div>
+                    @endif
+                    <div id="zoneRows" class="space-y-3">
+                        @foreach(array_values(old('zones', $zones)) as $i => $zone)
+                            @include('admin.settings.partials.zone-row', ['i' => $i, 'zone' => \App\Support\Delivery::normalize((array) $zone)])
+                        @endforeach
                     </div>
+                    <button type="button" onclick="addZoneRow()" class="bg-white border border-emerald-300 hover:bg-emerald-50 text-emerald-800 font-bold px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5"><i class="bi bi-plus-lg"></i> Add a delivery zone</button>
+                    <template id="zoneRowTemplate">@include('admin.settings.partials.zone-row', ['i' => '__I__', 'zone' => null])</template>
                 </div>
 
                 <div class="p-5 bg-amber-50/60 rounded-2xl border border-amber-100 space-y-4">
@@ -139,6 +137,28 @@
                         @error('preorder_processing_days')
                             <p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>
                         @enderror
+                    </div>
+                </div>
+
+                <div class="p-5 bg-sky-50/60 rounded-2xl border border-sky-100 space-y-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 bg-sky-100 px-2.5 py-1 rounded-md mb-2 inline-block">Currencies</span>
+                        <h3 class="font-whimsical text-lg font-bold text-[#312E81] mb-1">Show prices in other currencies</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Visitors abroad can switch the site to US Dollars, British Pounds or Euros to see approximate prices. Customers always pay in naira; their bank converts the amount. Update the rates from time to time so the estimates stay close.</p>
+                    </div>
+                    <label class="flex items-center gap-3 text-xs font-bold text-slate-800 cursor-pointer">
+                        <input type="hidden" name="currency_display_enabled" value="0">
+                        <input type="checkbox" name="currency_display_enabled" value="1" {{ old('currency_display_enabled', $currencyEnabled) ? 'checked' : '' }} class="w-4 h-4 accent-[#7C3AED]">
+                        Show the currency switcher on the site
+                    </label>
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        @foreach(\App\Support\Currency::DEFAULT_RATES as $code => $default)
+                            <div>
+                                <label class="block text-slate-800 text-xs font-bold mb-2">₦ per 1 {{ \App\Support\Currency::SYMBOLS[$code] }} ({{ $code }}):</label>
+                                <input type="number" name="currency_rates[{{ $code }}]" value="{{ old('currency_rates.' . $code, (int) round($currencyRates[$code])) }}" min="1" max="100000" step="1" required class="w-36 border border-slate-300 px-4 py-3 rounded-xl font-extrabold text-base text-center text-[#312E81] focus:ring-2 focus:ring-[#7C3AED] focus:outline-none bg-white shadow-sm">
+                                @error('currency_rates.' . $code)<p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>@enderror
+                            </div>
+                        @endforeach
                     </div>
                 </div>
 
@@ -235,5 +255,24 @@ function updateLivePreview(minVal) {
     document.getElementById('previewProgressBar').style.width = percent + '%';
     document.getElementById('previewPromptMessage').innerHTML = `Add <strong>${remaining}</strong> more item${remaining > 1 ? 's' : ''} to complete your box.`;
 }
+</script>
+<script>
+    let zoneCounter = {{ count(old('zones', $zones)) + 1 }};
+    function addZoneRow() {
+        const html = document.getElementById('zoneRowTemplate').innerHTML.replaceAll('__I__', 'n' + (zoneCounter++));
+        document.getElementById('zoneRows').insertAdjacentHTML('beforeend', html);
+    }
+    function removeZoneRow(btn) {
+        if (document.querySelectorAll('#zoneRows .zone-row').length <= 1) { alert('You need at least one delivery zone.'); return; }
+        if (confirm('Remove this delivery zone? It is only removed when you save.')) btn.closest('.zone-row').remove();
+    }
+    function toggleZoneStates(box) {
+        box.closest('.zone-row').querySelector('.zone-states').classList.toggle('hidden', box.checked);
+    }
+    function countZoneStates(box) {
+        const row = box.closest('.zone-row');
+        const names = [...row.querySelectorAll('.zone-states input:checked')].map((i) => i.value);
+        row.querySelector('.zone-state-count').textContent = names.length ? names.join(', ') : 'none chosen yet';
+    }
 </script>
 @endsection

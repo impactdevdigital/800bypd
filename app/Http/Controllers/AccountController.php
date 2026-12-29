@@ -24,6 +24,21 @@ class AccountController extends Controller
         return view('account.orders', compact('user', 'orders'));
     }
 
+    /** Save the customer's phone number and delivery address (used to fill in checkout). */
+    public function updateDetails(Request $request)
+    {
+        $validated = $request->validate([
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:500',
+            'city' => 'nullable|string|max:100',
+            'state' => ['nullable', 'string', \Illuminate\Validation\Rule::in(\App\Support\NigerianStates::names())],
+        ]);
+
+        Auth::user()->update($validated);
+
+        return redirect()->route('account.dashboard')->with('success', 'Your details have been saved. They will be filled in for you at checkout.');
+    }
+
     public function showOrder($orderNumber)
     {
         $user = Auth::user();

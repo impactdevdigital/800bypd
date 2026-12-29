@@ -19,9 +19,12 @@ class CartController extends Controller
         $cart = $this->cartService->getCart();
         $subtotal = $this->cartService->getSubtotal();
         $box = $this->cartService->getBoxMetrics();
-        $shippingFee = \App\Support\Delivery::lagosFee();
+        // The total shows the cheapest delivery option (usually Lagos); the customer picks theirs at checkout.
+        $cheapest = \App\Support\Delivery::cheapestZone();
+        $shippingFee = (float) ($cheapest['fee'] ?? 0);
+        $shippingZoneName = $cheapest['name'] ?? 'standard';
 
-        return view('storefront.cart', compact('cart', 'subtotal', 'box', 'shippingFee'));
+        return view('storefront.cart', compact('cart', 'subtotal', 'box', 'shippingFee', 'shippingZoneName'));
     }
 
     public function sidebarData(Request $request)

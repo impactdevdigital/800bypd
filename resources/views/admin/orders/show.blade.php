@@ -8,7 +8,7 @@
     $deliveryLabel = [
         'lagos_flat' => 'Lagos delivery',
         'nationwide_courier' => 'Nationwide courier (outside Lagos)',
-    ][$order->shipping_method] ?? str_replace('_', ' ', (string) $order->shipping_method);
+    ][$order->shipping_method] ?? ($order->delivery_zone ?: str_replace('_', ' ', (string) $order->shipping_method));
     $paymentLabel = [
         'unpaid' => 'Not paid',
         'pending_verification' => 'Transfer receipt waiting for check',

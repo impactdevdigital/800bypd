@@ -158,19 +158,26 @@
                             <span>Subtotal</span>
                             <span class="font-bold text-ink price-convertible" data-price-ngn="{{ $subtotal }}">₦{{ number_format($subtotal, 2) }}</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span>Delivery in Lagos</span>
-                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::lagosFee() }}">₦{{ number_format(\App\Support\Delivery::lagosFee(), 2) }}</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span>Delivery outside Lagos</span>
-                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::nationwideFee() }}">₦{{ number_format(\App\Support\Delivery::nationwideFee(), 2) }}</span>
-                        </div>
-                        <p class="text-[12px] text-slate-500 -mt-1">You choose your delivery option at checkout.</p>
+                        @php $cartZones = \App\Support\Delivery::zones(); @endphp
+                        @if(count($cartZones) <= 4)
+                            @foreach($cartZones as $z)
+                                <div class="flex justify-between gap-3">
+                                    <span>Delivery: {{ $z['name'] }}</span>
+                                    <span class="font-bold text-ink price-convertible whitespace-nowrap" data-price-ngn="{{ $z['fee'] }}">₦{{ number_format($z['fee'], 2) }}</span>
+                                </div>
+                            @endforeach
+                        @else
+                            <div class="flex justify-between gap-3">
+                                <span>Delivery</span>
+                                <span class="font-bold text-ink whitespace-nowrap">from <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::minFee() }}">₦{{ number_format(\App\Support\Delivery::minFee(), 2) }}</span></span>
+                            </div>
+                        @endif
+                        <p class="text-[12px] text-slate-500 -mt-1">The fee depends on your state. You choose your delivery option at checkout.</p>
                         <div class="flex justify-between items-baseline text-ink border-t border-ink/10 pt-4">
-                            <span class="font-bold leading-tight">Total<span class="block text-[11px] font-semibold text-slate-500">with Lagos delivery</span></span>
+                            <span class="font-bold leading-tight">Total<span class="block text-[11px] font-semibold text-slate-500">with {{ $shippingZoneName }} delivery</span></span>
                             <span class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + $shippingFee }}">₦{{ number_format($subtotal + $shippingFee, 2) }}</span>
                         </div>
+                        <p class="currency-note hidden text-[11px] text-slate-500 text-right -mt-2">Approximate amount. You pay in naira (₦).</p>
                     </div>
 
                     @if($box['is_box_full'])

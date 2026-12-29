@@ -166,6 +166,7 @@
                 <span class="text-base text-slate-400 line-through price-convertible" data-price-ngn="{{ $product->price }}">{{ $product->formatted_original_price }}</span>
                 <span class="bg-sun text-ink text-[12px] font-bold px-3 py-1 rounded-full">Special Offer</span>
             @endif
+            <span class="currency-note hidden basis-full text-[12px] text-slate-500">Approximate price. You pay in naira (₦) at checkout.</span>
         </div>
 
         <form id="productAddToCartForm" action="{{ route('cart.add', $product->id) }}" method="POST" onsubmit="handleProductDetailAddToCart(event)" class="space-y-5 mb-6">
@@ -198,7 +199,7 @@
                                     </span>
                                     <span class="font-bold text-[14px] text-ink leading-tight">{{ $variant->name }}</span>
                                 </div>
-                                <span class="text-[13px] font-extrabold text-grape whitespace-nowrap">₦{{ number_format($variant->price, 2) }}</span>
+                                <span class="text-[13px] font-extrabold text-grape whitespace-nowrap price-convertible" data-price-ngn="{{ $variant->price }}">₦{{ number_format($variant->price, 2) }}</span>
                             </label>
                         @endforeach
                     </div>
@@ -238,7 +239,7 @@
         </div>
 
         <div class="mt-3 bg-white rounded-2xl shadow-soft p-4 text-[13px] text-slate-600 space-y-1.5">
-            <p class="flex items-start gap-2"><i class="bi bi-geo-alt-fill text-grape mt-0.5"></i><span><strong class="text-ink">Delivery:</strong> <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::lagosFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::lagosFee()) }}</span> within Lagos, <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::nationwideFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::nationwideFee()) }}</span> to other states.</span></p>
+            <p class="flex items-start gap-2"><i class="bi bi-geo-alt-fill text-grape mt-0.5"></i><span><strong class="text-ink">Delivery:</strong> {!! trim(view('storefront.partials.delivery-fees')->render()) !!}.</span></p>
             @if((int) ($product->set_size ?? 1) > 1)
             <p class="flex items-start gap-2"><i class="bi bi-box2-heart-fill text-grape mt-0.5"></i><span>This set counts as <strong class="text-ink">{{ (int) $product->set_size }} items</strong> toward your box.</span></p>
             @endif
@@ -290,7 +291,7 @@
                             @elseif(!empty($variant->attributes['size']))
                                 Format: {{ $variant->attributes['size'] }} cards.
                             @else
-                                Price: ₦{{ number_format($variant->price, 2) }}
+                                Price: <span class="price-convertible" data-price-ngn="{{ $variant->price }}">₦{{ number_format($variant->price, 2) }}</span>
                             @endif
                         </span>
                     </div>
@@ -415,7 +416,7 @@ function handleVariantSelection(input) {
         }
     }
 
-    const curr = sessionStorage.getItem('selected_currency') || 'NGN';
+    const curr = currentCurrency();
     if (typeof changeCurrency === 'function') changeCurrency(curr);
 }
 

@@ -50,20 +50,33 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="field-label">Delivery Address *</label>
-                            <textarea name="shipping_address" rows="2" required placeholder="House number, street name, landmark..." class="field">{{ old('shipping_address') }}</textarea>
+                            <textarea name="shipping_address" rows="2" required placeholder="House number, street name, landmark..." class="field">{{ old('shipping_address', $user->address ?? '') }}</textarea>
                         </div>
                         <div>
                             <label class="field-label">City / Town *</label>
-                            <input type="text" name="city" required value="{{ old('city') }}" placeholder="e.g. Ikeja, Lekki" class="field">
+                            <input type="text" name="city" required value="{{ old('city', $user->city ?? '') }}" placeholder="e.g. Ikeja, Lekki" class="field">
                         </div>
                         <div>
                             <label class="field-label">State *</label>
-                            <input type="text" name="state" required value="{{ old('state') }}" placeholder="e.g. Lagos, Rivers" class="field">
+                            <select name="state" id="stateSelect" required onchange="showZonesForState(this.value)" class="field">
+                                <option value="">Choose your state</option>
+                                @foreach(\App\Support\NigerianStates::names() as $stateName)
+                                    <option value="{{ $stateName }}" {{ $selectedState === $stateName ? 'selected' : '' }}>{{ $stateName }}</option>
+                                @endforeach
+                            </select>
+                            @error('state')<p class="text-rose-600 text-[12px] mt-1 font-bold">Please choose your state from the list.</p>@enderror
                         </div>
                         <div class="md:col-span-2">
                             <label class="field-label">Special Delivery Instructions / Notes (Optional)</label>
                             <textarea name="special_instructions" rows="2" placeholder="e.g. Please deliver after 2 PM or leave with security gate..." class="field">{{ old('special_instructions') }}</textarea>
                         </div>
+                        @auth
+                            <label class="md:col-span-2 flex items-center gap-2.5 text-[13px] font-semibold text-slate-700 cursor-pointer">
+                                <input type="hidden" name="save_address" value="0">
+                                <input type="checkbox" name="save_address" value="1" {{ old('save_address', '1') ? 'checked' : '' }} class="w-4 h-4 accent-[#7C3AED]">
+                                Save this address to my account for next time
+                            </label>
+                        @endauth
                     </div>
                 </div>
 
@@ -73,28 +86,25 @@
                         <span class="w-8 h-8 bg-ink text-sun rounded-full text-[13px] flex items-center justify-center font-sans font-bold">2</span>
                         Shipping & Delivery Option
                     </h3>
-                    <div class="grid sm:grid-cols-2 gap-3 text-[13px]">
-                        <label class="flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
-                            <div class="flex items-start gap-3">
-                                <input type="radio" name="shipping_method" value="lagos_flat" checked onchange="updateShippingFee({{ (int) \App\Support\Delivery::lagosFee() }})" class="mt-1 accent-[#7C3AED]">
-                                <div>
-                                    <p class="font-bold text-ink text-[14px]">Lagos Flat Rate Standard Delivery</p>
-                                    <p class="text-[12px] text-slate-500 mt-0.5">Delivery within Lagos{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
+                    <p id="zonePrompt" class="{{ $selectedState ? 'hidden' : '' }} text-[13px] text-slate-500 bg-lilac/60 rounded-2xl px-4 py-3"><i class="bi bi-geo-alt-fill text-grape mr-1"></i> Choose your state above to see the delivery options and fee.</p>
+                    <p id="zoneNone" class="hidden text-[13px] text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3"><i class="bi bi-info-circle-fill mr-1"></i> Sorry, we don't deliver to this state online yet. Please <a href="https://wa.me/2348164254442" target="_blank" rel="noopener" class="font-bold underline">message us on WhatsApp</a> and we'll help.</p>
+                    <div id="zoneOptions" class="grid sm:grid-cols-2 gap-3 text-[13px]">
+                        @foreach($zones as $zone)
+                            @php $zoneStates = \App\Support\Delivery::statesServedBy($zone); $days = \App\Support\Delivery::daysLabel($zone); @endphp
+                            <label data-zone-states='@json($zoneStates)' class="zone-option hidden flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
+                                <div class="flex items-start gap-3">
+                                    <input type="radio" name="delivery_zone" value="{{ $zone['id'] }}" data-fee="{{ (int) $zone['fee'] }}" {{ old('delivery_zone') === $zone['id'] ? 'checked' : '' }} onchange="updateShippingFee({{ (int) $zone['fee'] }})" class="mt-1 accent-[#7C3AED]">
+                                    <div>
+                                        <p class="font-bold text-ink text-[14px]">{{ $zone['name'] }}</p>
+                                        @if($zone['note'])<p class="text-[12px] text-slate-500 mt-0.5">{{ $zone['note'] }}</p>@endif
+                                        <p class="text-[12px] text-slate-500 mt-0.5">{{ $days ? 'Delivery in ' . $days : '' }}{{ $days && \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : (\App\Support\Preorder::enabled() ? 'Delivered after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '') }}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::lagosFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::lagosFee()) }}</span>
-                        </label>
-                        <label class="flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
-                            <div class="flex items-start gap-3">
-                                <input type="radio" name="shipping_method" value="nationwide_courier" onchange="updateShippingFee({{ (int) \App\Support\Delivery::nationwideFee() }})" class="mt-1 accent-[#7C3AED]">
-                                <div>
-                                    <p class="font-bold text-ink text-[14px]">Nationwide Delivery (Outside Lagos)</p>
-                                    <p class="text-[12px] text-slate-500 mt-0.5">Delivery by courier{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
-                                </div>
-                            </div>
-                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::nationwideFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::nationwideFee()) }}</span>
-                        </label>
+                                <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ $zone['fee'] }}">{{ \App\Support\Delivery::naira($zone['fee']) }}</span>
+                            </label>
+                        @endforeach
                     </div>
+                    @error('delivery_zone')<p class="text-rose-600 text-[12px] mt-2 font-bold">{{ $message }}</p>@enderror
                     <label class="mt-4 flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac text-[13px]">
                         <div class="flex items-start gap-3">
                             <input type="checkbox" name="add_box" value="1" {{ old('add_box') ? 'checked' : '' }} onchange="updateBoxFee(this.checked)" class="mt-1 accent-[#7C3AED]">
@@ -193,7 +203,7 @@
                                     @endif
                                     <span class="text-slate-400 text-[11px]">Qty: {{ $item['quantity'] }}</span>
                                 </div>
-                                <span class="font-extrabold text-ink text-[13px] flex-shrink-0">₦{{ number_format($item['price'] * $item['quantity'], 2) }}</span>
+                                <span class="font-extrabold text-ink text-[13px] flex-shrink-0 price-convertible" data-price-ngn="{{ $item['price'] * $item['quantity'] }}">₦{{ number_format($item['price'] * $item['quantity'], 2) }}</span>
                             </div>
                         @endforeach
                     </div>
@@ -204,8 +214,9 @@
                             <span class="font-bold text-ink price-convertible" data-price-ngn="{{ $subtotal }}">₦{{ number_format($subtotal, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-slate-600">
-                            <span>Shipping Delivery Fee</span>
-                            <span id="shippingFeeDisplay" class="font-bold text-ink price-convertible" data-price-ngn="{{ $shippingFee }}">₦{{ number_format($shippingFee) }}</span>
+                            <span>Delivery Fee</span>
+                            <span id="shippingFeePending" class="{{ $selectedState ? 'hidden' : '' }} text-[12px] font-semibold text-slate-400">Choose your state</span>
+                            <span id="shippingFeeDisplay" class="{{ $selectedState ? '' : 'hidden' }} font-bold text-ink price-convertible" data-price-ngn="{{ $shippingFee }}">₦{{ number_format($shippingFee) }}</span>
                         </div>
                         <div id="boxFeeRow" class="{{ old('add_box') ? '' : 'hidden' }} flex justify-between text-slate-600">
                             <span>Box</span>
@@ -215,6 +226,7 @@
                             <span class="font-bold">Total Payable</span>
                             <span id="totalPayableDisplay" class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + $shippingFee }}">₦{{ number_format($subtotal + $shippingFee, 2) }}</span>
                         </div>
+                        <p class="currency-note hidden text-[11px] text-slate-500 text-right">Approximate amount. You pay in naira (₦).</p>
                     </div>
 
                     <button type="submit" class="w-full bg-ink hover:bg-inkdeep text-white font-bold h-[52px] rounded-full text-[14px] flex items-center justify-center gap-2 shadow-lift transition">
@@ -236,7 +248,7 @@
 <script>
     let currentSubtotal = {{ $subtotal }};
     let currentShipping = {{ (int) $shippingFee }};
-    let currentBoxFee = 0;
+    let currentBoxFee = {{ old('add_box') ? (float) $boxFee : 0 }};
     const BOX_FEE = {{ $boxFee }};
     function toggleBankTransferUpload(show) {
         document.getElementById('bank_transfer_section').classList.toggle('hidden', !show);
@@ -248,6 +260,30 @@
         refreshTotal();
     }
 
+    // Show only the delivery zones that serve the chosen state, and pick one.
+    function showZonesForState(state) {
+        const options = [...document.querySelectorAll('.zone-option')];
+        let visible = [];
+        options.forEach((opt) => {
+            const show = !!state && JSON.parse(opt.dataset.zoneStates).includes(state);
+            opt.classList.toggle('hidden', !show);
+            const radio = opt.querySelector('input');
+            radio.disabled = !show;
+            if (!show) radio.checked = false;
+            if (show) visible.push(radio);
+        });
+        document.getElementById('zonePrompt').classList.toggle('hidden', !!state);
+        document.getElementById('zoneNone').classList.toggle('hidden', !state || visible.length > 0);
+        const chosen = visible.find((r) => r.checked) || visible[0];
+        const hasFee = !!chosen;
+        if (chosen) { chosen.checked = true; currentShipping = parseInt(chosen.dataset.fee, 10); } else { currentShipping = 0; }
+        document.getElementById('shippingFeeDisplay').classList.toggle('hidden', !hasFee);
+        document.getElementById('shippingFeePending').classList.toggle('hidden', hasFee);
+        document.getElementById('shippingFeeDisplay').setAttribute('data-price-ngn', currentShipping);
+        refreshTotal();
+    }
+    document.addEventListener('DOMContentLoaded', () => showZonesForState(document.getElementById('stateSelect').value));
+
     function updateBoxFee(checked) {
         currentBoxFee = checked ? BOX_FEE : 0;
         document.getElementById('boxFeeRow').classList.toggle('hidden', !checked);
@@ -257,8 +293,7 @@
     function refreshTotal() {
         document.getElementById('totalPayableDisplay').setAttribute('data-price-ngn', currentSubtotal + currentShipping + currentBoxFee);
 
-        const curr = sessionStorage.getItem('selected_currency') || 'NGN';
-        changeCurrency(curr);
+        changeCurrency(currentCurrency());
     }
 </script>
 @endsection
