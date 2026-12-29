@@ -49,7 +49,7 @@
         <h2 id="refunds" class="{{ $h2 }} scroll-mt-28">5. Cancellations, returns and refunds</h2>
 
         <h3 class="{{ $h3 }}">Cancelling an order</h3>
-        <p>Because our items are made to order, you can cancel within <strong class="text-ink">24 hours</strong> of paying and get a refund of the price of the items. After that, your order will already be in preparation and cannot be cancelled.</p>
+        <p>Because our items are made to order, you can cancel within <strong class="text-ink">24 hours</strong> of paying and get a <strong class="text-ink">full refund</strong>, including the delivery fee and the box add-on. After that, your order will already be in preparation and cannot be cancelled.</p>
         <p>If we do not send your order within the {{ \App\Support\Preorder::enabled() ? 'pre-order window we gave you' : 'time we gave you' }}, you can cancel at any time before it is sent and get a refund of the price of the items.</p>
 
         <h3 class="{{ $h3 }}">Damaged, missing or incorrect items</h3>
@@ -65,8 +65,7 @@
 
         <h3 class="{{ $h3 }}">What we cannot refund</h3>
         <ul class="{{ $ul }}">
-            <li>Delivery fees</li>
-            <li>The 800BYPD box add-on</li>
+            <li>Delivery fees and the 800BYPD box add-on (except when you cancel within 24 hours of paying)</li>
             <li>Items damaged after delivery or through misuse</li>
             <li>Problems reported more than 48 hours after delivery</li>
         </ul>
