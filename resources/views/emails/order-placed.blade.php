@@ -17,7 +17,24 @@
     <tr>
         <td style="padding:24px;">
             @if($forAdmin)
-                <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">{{ $paymentConfirmed ? 'Payment received: ready to process' : 'New order received' }}</p>
+                @php
+                    $isPaid = $paymentConfirmed || $order->payment_status === 'paid';
+                    $awaitingCheck = !$isPaid && $order->payment_status === 'pending_verification';
+                @endphp
+                @if($isPaid)
+                    <p style="margin:0 0 16px;padding:14px 16px;background:#dcfce7;border:2px solid #16a34a;border-radius:12px;font-size:15px;line-height:1.5;color:#14532d;">
+                        <strong style="font-size:17px;">PAID</strong><br>Payment has been received. This order is ready to process.
+                    </p>
+                @elseif($awaitingCheck)
+                    <p style="margin:0 0 16px;padding:14px 16px;background:#fef3c7;border:2px solid #d97706;border-radius:12px;font-size:15px;line-height:1.5;color:#78350f;">
+                        <strong style="font-size:17px;">PAYMENT NOT CONFIRMED YET</strong><br>The customer chose bank transfer and uploaded a receipt. Check the receipt against your bank account and approve the payment in the admin before processing this order.
+                    </p>
+                @else
+                    <p style="margin:0 0 16px;padding:14px 16px;background:#fee2e2;border:2px solid #dc2626;border-radius:12px;font-size:15px;line-height:1.5;color:#7f1d1d;">
+                        <strong style="font-size:17px;">NOT PAID YET: DO NOT PROCESS</strong><br>This order has been placed but the customer has not paid yet. You will get a separate "Payment received" email if they complete the payment.
+                    </p>
+                @endif
+                <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">{{ $isPaid ? 'Payment received: ready to process' : ($awaitingCheck ? 'New order: transfer receipt to check' : 'New order placed, awaiting payment') }}</p>
                 <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
                     {{ $order->customer_name }} ({{ $order->customer_email }}, {{ $order->customer_phone }})<br>
                     {{ $order->shipping_address }}, {{ $order->city }}, {{ $order->state }}<br>
@@ -27,6 +44,7 @@
                 @if($order->special_instructions)
                     <p style="margin:0 0 16px;font-size:14px;"><strong>Notes:</strong> {{ $order->special_instructions }}</p>
                 @endif
+                @include('emails.partials.button', ['url' => route('admin.orders.show', $order->id), 'label' => 'View order in admin'])
             @else
                 @if($paymentConfirmed)
                     <p style="margin:0 0 12px;font-size:16px;font-weight:bold;">Payment confirmed, thank you {{ $order->customer_name }}!</p>

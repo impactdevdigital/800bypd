@@ -23,9 +23,13 @@ class OrderPlaced extends Mailable
 
     public function envelope(): Envelope
     {
-        $subject = $this->forAdmin
-            ? "New order {$this->order->order_number} (₦" . number_format($this->order->total_amount) . ')'
-            : "Your 800byPD order {$this->order->order_number}";
+        $amount = '(₦' . number_format($this->order->total_amount) . ')';
+        $subject = match (true) {
+            !$this->forAdmin => "Your 800byPD order {$this->order->order_number}",
+            $this->order->payment_status === 'paid' => "New order {$this->order->order_number} {$amount}: paid",
+            $this->order->payment_status === 'pending_verification' => "Check transfer receipt: new order {$this->order->order_number} {$amount}",
+            default => "Awaiting payment: new order {$this->order->order_number} {$amount}",
+        };
 
         return new Envelope(subject: $subject);
     }
