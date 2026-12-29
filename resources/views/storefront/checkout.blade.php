@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Checkout')
+
 @section('content')
 <div class="max-w-6xl mx-auto">
     <div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
@@ -74,23 +76,23 @@
                     <div class="grid sm:grid-cols-2 gap-3 text-[13px]">
                         <label class="flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
                             <div class="flex items-start gap-3">
-                                <input type="radio" name="shipping_method" value="lagos_flat" checked onchange="updateShippingFee({{ (int) \App\Support\Delivery::LAGOS_FEE }})" class="mt-1 accent-[#7C3AED]">
+                                <input type="radio" name="shipping_method" value="lagos_flat" checked onchange="updateShippingFee({{ (int) \App\Support\Delivery::lagosFee() }})" class="mt-1 accent-[#7C3AED]">
                                 <div>
                                     <p class="font-bold text-ink text-[14px]">Lagos Flat Rate Standard Delivery</p>
                                     <p class="text-[12px] text-slate-500 mt-0.5">Delivery within Lagos{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
                                 </div>
                             </div>
-                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::LAGOS_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::LAGOS_FEE) }}</span>
+                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::lagosFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::lagosFee()) }}</span>
                         </label>
                         <label class="flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
                             <div class="flex items-start gap-3">
-                                <input type="radio" name="shipping_method" value="nationwide_courier" onchange="updateShippingFee({{ (int) \App\Support\Delivery::NATIONWIDE_FEE }})" class="mt-1 accent-[#7C3AED]">
+                                <input type="radio" name="shipping_method" value="nationwide_courier" onchange="updateShippingFee({{ (int) \App\Support\Delivery::nationwideFee() }})" class="mt-1 accent-[#7C3AED]">
                                 <div>
                                     <p class="font-bold text-ink text-[14px]">Nationwide Delivery (Outside Lagos)</p>
                                     <p class="text-[12px] text-slate-500 mt-0.5">Delivery by courier{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
                                 </div>
                             </div>
-                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::NATIONWIDE_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::NATIONWIDE_FEE) }}</span>
+                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::nationwideFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::nationwideFee()) }}</span>
                         </label>
                     </div>
                     <label class="mt-4 flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac text-[13px]">

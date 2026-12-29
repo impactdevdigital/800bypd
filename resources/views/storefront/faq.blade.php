@@ -9,8 +9,8 @@
 
     $link = fn (string $url, string $text, bool $external = false) => '<a href="' . e($url) . '" class="text-grape font-bold hover:underline"' . ($external ? ' target="_blank" rel="noopener"' : '') . '>' . e($text) . '</a>';
     $min = Delivery::minItems();
-    $lagos = Delivery::naira(Delivery::LAGOS_FEE);
-    $nationwide = Delivery::naira(Delivery::NATIONWIDE_FEE);
+    $lagos = Delivery::naira(Delivery::lagosFee());
+    $nationwide = Delivery::naira(Delivery::nationwideFee());
     $whatsapp = $link('https://wa.me/2348164254442', 'WhatsApp (+234 816 425 4442)', true);
     $email = $link('mailto:800bypd@gmail.com', '800bypd@gmail.com');
 
@@ -19,7 +19,7 @@
             Preorder::enabled()
                 ? ['How long will my order take?', 'Our items are currently sold as <strong>pre-orders</strong>. Your order is processed within <strong>' . e(Preorder::window()) . '</strong> after your payment is confirmed, and then sent for delivery.']
                 : ['How long will my order take?', 'Your order is processed after your payment is confirmed, and then sent for delivery.'],
-            ['Is there a minimum order?', 'Yes. Each order needs at least <strong>' . $min . ' items</strong> (we call it filling your box). Each product counts as one item, and a bundle counts as all the items inside it, so a bundle fills your box on its own.'],
+            ['Is there a minimum order?', 'Yes. Each order needs at least <strong>' . $min . ' items</strong> (we call it filling your box). Each product counts as one item, a set counts as the number of items in it (for example, a 3-puzzle set counts as 3), and a bundle counts as all the items inside it, so a bundle fills your box on its own.'],
             ['Do I need an account to order?', 'No, you can check out as a guest. If you create an account, you can see your orders and their status in one place.'],
             ['Can my order come in a box?', 'Yes. At checkout you can choose to have your order packed in an 800BYPD box for ' . Delivery::naira(Delivery::BOX_FEE) . '.'],
         ],

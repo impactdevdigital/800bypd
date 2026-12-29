@@ -229,7 +229,10 @@
         </div>
 
         <div class="mt-3 bg-white rounded-2xl shadow-soft p-4 text-[13px] text-slate-600 space-y-1.5">
-            <p class="flex items-start gap-2"><i class="bi bi-geo-alt-fill text-grape mt-0.5"></i><span><strong class="text-ink">Delivery:</strong> <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::LAGOS_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::LAGOS_FEE) }}</span> within Lagos, <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::NATIONWIDE_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::NATIONWIDE_FEE) }}</span> to other states.</span></p>
+            <p class="flex items-start gap-2"><i class="bi bi-geo-alt-fill text-grape mt-0.5"></i><span><strong class="text-ink">Delivery:</strong> <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::lagosFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::lagosFee()) }}</span> within Lagos, <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::nationwideFee() }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::nationwideFee()) }}</span> to other states.</span></p>
+            @if((int) ($product->set_size ?? 1) > 1)
+            <p class="flex items-start gap-2"><i class="bi bi-box2-heart-fill text-grape mt-0.5"></i><span>This set counts as <strong class="text-ink">{{ (int) $product->set_size }} items</strong> toward your box.</span></p>
+            @endif
             <p class="flex items-start gap-2"><i class="bi bi-question-circle-fill text-grape mt-0.5"></i><span>Questions about pre-orders, delivery or refunds? <a href="{{ route('faq') }}" class="text-grape font-bold hover:underline">Read our FAQ</a></span></p>
         </div>
     </div>

@@ -40,7 +40,7 @@ class CheckoutController extends Controller
         }
 
         $subtotal = $this->cartService->getSubtotal();
-        $shippingFee = \App\Support\Delivery::LAGOS_FEE; // Default: Lagos flat rate
+        $shippingFee = \App\Support\Delivery::lagosFee(); // Default: Lagos flat rate
 
         $boxFee = self::BOX_FEE;
 

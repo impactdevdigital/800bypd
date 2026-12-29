@@ -90,9 +90,12 @@ class CartService
         $price = $variant && $variant->price ? (float) $variant->price : (float) ($product->sale_price ?? $product->price);
         $displayName = $variant && $variant->name ? "{$product->name} ({$variant->name})" : $product->name;
         $imagePath = $product->card_image_url;
+        // A set counts as the number of items in it (a 3-puzzle set fills 3 places in the box).
+        $unitsPerItem = max(1, (int) ($product->set_size ?? 1));
 
         if (isset($cart[$key])) {
             $cart[$key]['quantity'] += $quantity;
+            $cart[$key]['box_units_per_item'] = $unitsPerItem;
         } else {
             $cart[$key] = [
                 'key' => $key,
@@ -106,7 +109,7 @@ class CartService
                 'sku' => $variant ? $variant->sku : $product->sku,
                 'price' => $price,
                 'quantity' => $quantity,
-                'box_units_per_item' => 1,
+                'box_units_per_item' => $unitsPerItem,
                 'image' => $imagePath,
             ];
         }

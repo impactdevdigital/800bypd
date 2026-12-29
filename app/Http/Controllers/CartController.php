@@ -19,7 +19,7 @@ class CartController extends Controller
         $cart = $this->cartService->getCart();
         $subtotal = $this->cartService->getSubtotal();
         $box = $this->cartService->getBoxMetrics();
-        $shippingFee = \App\Support\Delivery::LAGOS_FEE;
+        $shippingFee = \App\Support\Delivery::lagosFee();
 
         return view('storefront.cart', compact('cart', 'subtotal', 'box', 'shippingFee'));
     }

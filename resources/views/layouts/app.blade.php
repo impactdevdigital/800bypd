@@ -402,7 +402,7 @@
                     <div class="flex items-end justify-between">
                         <div>
                             <span class="text-[11px] text-slate-400 uppercase font-black tracking-wider block">Estimated Subtotal</span>
-                            <span class="text-[12px] text-slate-500">Plus delivery: {{ \App\Support\Delivery::naira(\App\Support\Delivery::LAGOS_FEE) }} Lagos, {{ \App\Support\Delivery::naira(\App\Support\Delivery::NATIONWIDE_FEE) }} elsewhere</span>
+                            <span class="text-[12px] text-slate-500">Plus delivery: {{ \App\Support\Delivery::naira(\App\Support\Delivery::lagosFee()) }} Lagos, {{ \App\Support\Delivery::naira(\App\Support\Delivery::nationwideFee()) }} elsewhere</span>
                         </div>
                         <span id="sidebarSubtotal" class="font-fun font-semibold text-2xl text-ink price-convertible" data-price-ngn="{{ $cartSubtotalVal }}">₦{{ number_format($cartSubtotalVal, 2) }}</span>
                     </div>
@@ -769,8 +769,8 @@
                             ? `<span class="bg-sun text-ink text-[10px] font-black px-2 py-0.5 rounded-full uppercase">${escapeHtml(item.badge || 'Bundle')}</span>`
                             : (item.variation_name ? `<span class="bg-lilac text-grape text-[10px] font-bold px-2 py-0.5 rounded-full">${escapeHtml(item.variation_name)}</span>` : '');
 
-                        const unitAddNotice = (item.type === 'bundle' && item.box_units_per_item > 1)
-                            ? `<span class="text-[11px] text-grape font-semibold block">Adds ${item.box_units_per_item} items to box</span>`
+                        const unitAddNotice = (item.box_units_per_item > 1)
+                            ? `<span class="text-[11px] text-grape font-semibold block">${item.type === 'bundle' ? 'Adds' : 'Counts as'} ${item.box_units_per_item} items${item.type === 'bundle' ? ' to box' : ''}</span>`
                             : '';
 
                         html += `

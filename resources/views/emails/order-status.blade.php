@@ -19,6 +19,10 @@
                     Your order <strong>{{ $order->order_number }}</strong> has been delivered. We hope your little ones enjoy it!
                 </p>
                 <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
+                    <strong>We would love to hear what you and your children think!</strong> Tap below to share your feedback with us on WhatsApp, or simply reply to this email. With your permission, we may share your kind words on our website.
+                </p>
+                @include('emails.partials.button', ['url' => 'https://wa.me/2348164254442?text=' . rawurlencode('Hello 800byPD! Here is my feedback on order ' . $order->order_number . ': '), 'label' => 'Share your feedback'])
+                <p style="margin:0 0 16px;font-size:14px;line-height:1.5;">
                     If anything is damaged or missing, please contact us within 48 hours of delivery with your order number and photos, and we will put it right.
                 </p>
             @elseif($status === 'transfer_rejected')
@@ -41,7 +45,11 @@
                 </p>
             @endif
 
-            @include('emails.partials.button', ['url' => route('checkout.success', $order->order_number), 'label' => 'View your order'])
+            @if($status === 'delivered')
+                <p style="margin:0 0 16px;font-size:13px;"><a href="{{ route('checkout.success', $order->order_number) }}" style="color:#6d28d9;font-weight:bold;">View your order</a></p>
+            @else
+                @include('emails.partials.button', ['url' => route('checkout.success', $order->order_number), 'label' => 'View your order'])
+            @endif
 
             @include('emails.partials.items')
 

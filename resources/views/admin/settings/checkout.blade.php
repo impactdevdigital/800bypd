@@ -10,7 +10,7 @@
                 <span class="text-xs text-slate-500 font-mono">/admin/settings/checkout</span>
             </div>
             <h1 class="font-whimsical font-bold text-2xl sm:text-3xl text-slate-900">Checkout Settings</h1>
-            <p class="text-xs text-slate-500">Configure minimum order requirements and the "Fill Your Box" shopping experience.</p>
+            <p class="text-xs text-slate-500">Set the minimum order ("Fill Your Box"), delivery fees and pre-order mode.</p>
         </div>
 
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
@@ -94,7 +94,31 @@
 
                     <div class="text-[11px] text-slate-500 space-y-1">
                         <p class="flex items-center gap-1.5 font-medium"><i class="bi bi-info-circle text-[#7C3AED]"></i> Applies to the <strong>total number of eligible items</strong> in the cart, not the total monetary value.</p>
-                        <p class="flex items-center gap-1.5 font-medium"><i class="bi bi-check-all text-emerald-600"></i> Individual products inside a bundle automatically count toward this minimum (e.g., a 5-item bundle counts as 5 items).</p>
+                        <p class="flex items-center gap-1.5 font-medium"><i class="bi bi-check-all text-emerald-600"></i> Individual products inside a bundle automatically count toward this minimum (e.g., a 5-item bundle counts as 5 items), and so do the items in a set (e.g., a 3-puzzle set counts as 3).</p>
+                    </div>
+                </div>
+
+                <div class="p-5 bg-emerald-50/60 rounded-2xl border border-emerald-100 space-y-4">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md mb-2 inline-block">Delivery</span>
+                        <h3 class="font-whimsical text-lg font-bold text-[#312E81] mb-1">Delivery fees</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">Shown on product pages, in the cart, at checkout and in the FAQ, and charged at checkout. Orders already placed keep the fee they were charged.</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="deliveryFeeLagos" class="block text-slate-800 text-xs font-bold mb-2">Within Lagos (₦):</label>
+                            <input type="number" id="deliveryFeeLagos" name="delivery_fee_lagos" value="{{ old('delivery_fee_lagos', $lagosFee) }}" min="0" max="1000000" step="1" required class="w-40 border border-slate-300 px-4 py-3 rounded-xl font-extrabold text-base text-center text-[#312E81] focus:ring-2 focus:ring-[#7C3AED] focus:outline-none bg-white shadow-sm">
+                            @error('delivery_fee_lagos')
+                                <p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label for="deliveryFeeNationwide" class="block text-slate-800 text-xs font-bold mb-2">Outside Lagos, nationwide (₦):</label>
+                            <input type="number" id="deliveryFeeNationwide" name="delivery_fee_nationwide" value="{{ old('delivery_fee_nationwide', $nationwideFee) }}" min="0" max="1000000" step="1" required class="w-40 border border-slate-300 px-4 py-3 rounded-xl font-extrabold text-base text-center text-[#312E81] focus:ring-2 focus:ring-[#7C3AED] focus:outline-none bg-white shadow-sm">
+                            @error('delivery_fee_nationwide')
+                                <p class="text-rose-600 text-[11px] mt-1.5 font-bold">{{ $message }}</p>
+                            @enderror
+                        </div>
                     </div>
                 </div>
 

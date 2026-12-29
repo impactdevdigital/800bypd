@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Your Box')
+
 @section('content')
 <div class="max-w-6xl mx-auto">
     <!-- Header -->
@@ -100,6 +102,9 @@
                                     @elseif(!empty($item['variation_name']))
                                         <span class="bg-lilac text-grape text-[11px] font-bold px-2 py-0.5 rounded-full">{{ $item['variation_name'] }}</span>
                                     @endif
+                                    @if(!$isBundle && (int) ($item['box_units_per_item'] ?? 1) > 1)
+                                        <span class="bg-lilac text-grape text-[10px] font-bold px-2 py-0.5 rounded-full">Counts as {{ $item['box_units_per_item'] }} items</span>
+                                    @endif
                                 </div>
                                 <h4 class="font-fun font-semibold text-ink text-[18px] leading-snug mb-1">{{ $item['name'] }}</h4>
                                 @if(!empty($item['items_breakdown']))
@@ -155,11 +160,11 @@
                         </div>
                         <div class="flex justify-between">
                             <span>Delivery in Lagos</span>
-                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::LAGOS_FEE }}">₦{{ number_format(\App\Support\Delivery::LAGOS_FEE, 2) }}</span>
+                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::lagosFee() }}">₦{{ number_format(\App\Support\Delivery::lagosFee(), 2) }}</span>
                         </div>
                         <div class="flex justify-between">
                             <span>Delivery outside Lagos</span>
-                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::NATIONWIDE_FEE }}">₦{{ number_format(\App\Support\Delivery::NATIONWIDE_FEE, 2) }}</span>
+                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::nationwideFee() }}">₦{{ number_format(\App\Support\Delivery::nationwideFee(), 2) }}</span>
                         </div>
                         <p class="text-[12px] text-slate-500 -mt-1">You choose your delivery option at checkout.</p>
                         <div class="flex justify-between items-baseline text-ink border-t border-ink/10 pt-4">
