@@ -466,10 +466,13 @@
                         <span id="quickAddQtyDisplay" class="w-8 text-center text-ink font-extrabold">1</span>
                         <button type="button" onclick="changeModalQty(1)" class="w-10 h-10 rounded-full text-ink hover:bg-lilac transition flex items-center justify-center" aria-label="Increase">+</button>
                     </div>
-                    <button type="button" onclick="submitQuickAddModal()" id="quickAddSubmitBtn" class="flex-1 bg-ink hover:bg-inkdeep text-white font-bold h-12 px-5 rounded-full transition flex items-center justify-center gap-2 text-[13px]">
+                    {{-- On phones the price sits under the label, so the text always fits inside the button. --}}
+                    <button type="button" onclick="submitQuickAddModal()" id="quickAddSubmitBtn" class="flex-1 min-w-0 bg-ink hover:bg-inkdeep text-white font-bold h-12 px-4 rounded-full transition flex items-center justify-center gap-2 text-[13px]">
                         <i class="bi bi-box-seam text-sun"></i>
-                        <span>Add to Box</span>
-                        <span id="quickAddBtnPriceDisplay" class="price-convertible text-sun" data-price-ngn="0">₦0.00</span>
+                        <span class="flex flex-col items-start leading-tight gap-x-2 sm:flex-row sm:items-center">
+                            <span class="whitespace-nowrap">Add to Box</span>
+                            <span id="quickAddBtnPriceDisplay" class="price-convertible text-sun whitespace-nowrap" data-price-ngn="0">₦0.00</span>
+                        </span>
                     </button>
                 </div>
             </div>
