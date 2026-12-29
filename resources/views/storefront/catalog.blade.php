@@ -2,7 +2,7 @@
 
 @php $seoCat = request('category') ? \App\Models\Category::active()->where('slug', request('category'))->first() : null; @endphp
 @section('title', $seoCat ? $seoCat->name . ' for Children' : 'Shop All Faith-Based Kids Products')
-@section('meta_description', $seoCat && $seoCat->description ? $seoCat->description : 'Browse 800BYPD scripture jigsaw puzzles, Bible colouring books, affirmation flashcards and storybooks for children aged 3 and up. Delivered across Nigeria.')
+@section('meta_description', $seoCat && $seoCat->description ? $seoCat->description : 'Browse 800BYPD scripture jigsaw puzzles, Bible colouring books, affirmation flashcards and storybooks for children aged 3 and up. ' . ucfirst(\App\Support\Delivery::deliveredPhrase()) . '.')
 
 @section('content')
 @php

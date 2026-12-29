@@ -42,7 +42,7 @@
     $seoCrumbs[] = ['@type' => 'ListItem', 'position' => 3, 'name' => $product->name, 'item' => route('catalog.show', $product->slug)];
 @endphp
 @section('title', $product->name)
-@section('meta_description', $seoDesc !== '' ? $seoDesc : $product->name . ' from 800BYPD: faith-based learning for children, delivered across Nigeria.')
+@section('meta_description', $seoDesc !== '' ? $seoDesc : $product->name . ' from 800BYPD: faith-based learning for children, ' . \App\Support\Delivery::deliveredPhrase() . '.')
 @section('og_image', \App\Support\Img::jpg($product->image_url))
 @section('og_type', 'product')
 @if(! $product->is_active)
@@ -224,7 +224,7 @@
             <div class="bg-white rounded-2xl p-3 shadow-soft">
                 <i class="bi bi-truck text-grape text-lg mb-1 block"></i>
                 <span class="font-bold block text-ink">{{ \App\Support\Preorder::enabled() ? 'Pre-order' : 'Delivery' }}</span>
-                <span class="text-[11px] text-slate-400">{{ \App\Support\Preorder::enabled() ? 'Processed in ' . \App\Support\Preorder::window() : 'Lagos & Nationwide' }}</span>
+                <span class="text-[11px] text-slate-400">{{ \App\Support\Preorder::enabled() ? 'Processed in ' . \App\Support\Preorder::window() : (\App\Support\Delivery::nationwide() ? 'Lagos & Nationwide' : \App\Support\Delivery::areaNames() . ', other states on request') }}</span>
             </div>
             <div class="bg-white rounded-2xl p-3 shadow-soft">
                 <i class="bi bi-shield-check text-grape text-lg mb-1 block"></i>

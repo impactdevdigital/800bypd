@@ -6,7 +6,7 @@
     @php
         $seoSiteName = '800BYPD';
         $seoDefaultTitle = "800BYPD - Faith-Based Children's Books, Scripture Puzzles & Learning by PD";
-        $seoDefaultDescription = "Faith-based learning resources for children in Nigeria: scripture jigsaw puzzles, Bible colouring books, affirmation flashcards and storybooks. Shop single items or bundles, delivered nationwide.";
+        $seoDefaultDescription = "Faith-based learning resources for children in Nigeria: scripture jigsaw puzzles, Bible colouring books, affirmation flashcards and storybooks. Shop single items or bundles, " . \App\Support\Delivery::deliveredPhrase() . ".";
         $seoPageTitle = trim(html_entity_decode($__env->yieldContent('title'), ENT_QUOTES | ENT_HTML5));
         $seoTitle = $seoPageTitle !== '' ? $seoPageTitle . ' | ' . $seoSiteName : $seoDefaultTitle;
         $seoDescription = trim(html_entity_decode($__env->yieldContent('meta_description'), ENT_QUOTES | ENT_HTML5)) ?: $seoDefaultDescription;
@@ -71,7 +71,7 @@
     <div class="bg-inkdeep text-white/90 text-[12px] font-semibold">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-9 flex items-center justify-center md:justify-between gap-6">
             <span class="hidden md:flex items-center gap-2"><i class="bi bi-shield-check text-sun"></i> Secure Paystack Checkout</span>
-            <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }}, then delivered @else Lagos &amp; Nationwide Delivery @endif</span>
+            <span class="flex items-center gap-2"><i class="bi bi-truck text-sun"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }}, then delivered @else {{ \App\Support\Delivery::areaLabel(true) }} @endif</span>
             <span class="hidden md:flex items-center gap-2"><i class="bi bi-heart-fill text-sun"></i> Created by PD</span>
         </div>
     </div>
@@ -558,7 +558,7 @@
                     <li><a href="https://wa.me/2348164254442" target="_blank" class="hover:text-sun transition flex items-center gap-2"><i class="bi bi-whatsapp text-emerald-400"></i> +234 816 425 4442</a></li>
                     <li><a href="mailto:800bypd@gmail.com" class="hover:text-sun transition flex items-center gap-2"><i class="bi bi-envelope-fill text-[#A78BFA]"></i> 800bypd@gmail.com</a></li>
                     <li class="flex items-center gap-2"><i class="bi bi-hourglass-split text-amber-300"></i> @if(\App\Support\Preorder::enabled()) Pre-order: processed in {{ \App\Support\Preorder::window() }} @else Orders processed after payment @endif</li>
-                    <li class="flex items-center gap-2"><i class="bi bi-truck text-purple-300"></i> Lagos &amp; nationwide delivery</li>
+                    <li class="flex items-center gap-2"><i class="bi bi-truck text-purple-300"></i> {{ \App\Support\Delivery::areaLabel() }}</li>
                 </ul>
             </div>
 
@@ -579,7 +579,7 @@
                 <p>&copy; {{ date('Y') }} <strong class="text-white">800BYPD</strong>. All rights reserved. <span class="whitespace-nowrap"><a href="{{ route('legal.privacy') }}" class="hover:text-sun underline underline-offset-2 ml-2">Privacy Policy</a> <a href="{{ route('legal.terms') }}" class="hover:text-sun underline underline-offset-2 ml-2">Terms &amp; Conditions</a></span></p>
                 <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                     <span><i class="bi bi-shield-check text-sun"></i> Secure Paystack Checkout</span>
-                    <span><i class="bi bi-truck text-sun"></i> Lagos &amp; Nationwide Delivery</span>
+                    <span><i class="bi bi-truck text-sun"></i> {{ \App\Support\Delivery::areaLabel(true) }}</span>
                 </p>
             </div>
         </div>

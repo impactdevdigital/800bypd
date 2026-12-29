@@ -89,7 +89,7 @@ class CheckoutController extends Controller
             $options = \App\Support\Delivery::zonesForState($validated['state']);
             return back()->withInput()->withErrors(['delivery_zone' => $options
                 ? 'Please choose a delivery option for ' . $validated['state'] . '.'
-                : 'Sorry, we do not deliver to ' . $validated['state'] . ' yet. Please message us on WhatsApp and we will help.']);
+                : 'Ordering from ' . $validated['state'] . '? Please message us on WhatsApp and we will help you place your order.']);
         }
 
         $addBox = $request->boolean('add_box');

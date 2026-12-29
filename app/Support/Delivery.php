@@ -64,6 +64,55 @@ class Delivery
         return array_values(array_diff(NigerianStates::names(), $covered));
     }
 
+    /** True when one zone covers "everywhere else", so the shop delivers to every state. */
+    public static function nationwide(): bool
+    {
+        return (bool) array_filter(static::zones(), fn ($z) => $z['everywhere_else']);
+    }
+
+    /** The states named in the zones, joined for text: "Lagos", "Lagos and Ogun", "Lagos, Ogun and Oyo". */
+    public static function areaNames(): string
+    {
+        $states = array_values(array_unique(array_merge(...array_map(fn ($z) => $z['states'], static::zones()) ?: [[]]))) ?: ['Lagos'];
+
+        return static::joinList($states);
+    }
+
+    /** Short label: "Lagos & nationwide delivery" or "Lagos delivery, other states on request" (title case for top bars). */
+    public static function areaLabel(bool $title = false): string
+    {
+        if (static::nationwide()) {
+            return $title ? 'Lagos & Nationwide Delivery' : 'Lagos & nationwide delivery';
+        }
+
+        return static::areaNames() . ($title ? ' Delivery · Other States on Request' : ' delivery, other states on request');
+    }
+
+    /** For page descriptions (kept short, Google cuts them at about 160 characters): "delivered across Nigeria" or "delivered across Lagos". */
+    public static function deliveredPhrase(): string
+    {
+        return 'delivered across ' . (static::nationwide() ? 'Nigeria' : static::areaNames());
+    }
+
+    /** One sentence on where the shop delivers, for the FAQ and terms. */
+    public static function areaSentence(): string
+    {
+        if (static::nationwide()) {
+            return 'We deliver within Lagos and to other states across Nigeria.';
+        }
+        $area = static::areaNames();
+        $names = array_column(static::zones(), 'name');
+        $detail = $names === [$area] ? '' : ' (' . static::joinList($names) . ')';
+
+        return "We deliver within {$area}{$detail}. Ordering from outside {$area}? Message us on WhatsApp and we'll help you place your order.";
+    }
+
+    /** "a", "a and b", "a, b and c" */
+    public static function joinList(array $items): string
+    {
+        return count($items) > 1 ? implode(', ', array_slice($items, 0, -1)) . ' and ' . end($items) : (string) ($items[0] ?? '');
+    }
+
     public static function cheapestZone(): ?array
     {
         $zones = static::zones();

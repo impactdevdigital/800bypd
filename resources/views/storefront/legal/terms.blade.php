@@ -40,7 +40,7 @@
 
         <h2 class="{{ $h2 }}">4. Delivery</h2>
         <ul class="{{ $ul }}">
-            <li>We deliver within Lagos and to other states across Nigeria.</li>
+            <li>{{ \App\Support\Delivery::areaSentence() }}</li>
             <li>Please give a complete delivery address and a phone number we can reach, as the courier may call you.</li>
             <li>Delivery times are estimates and can be affected by the courier, weather, public holidays and other things outside our control.</li>
             <li>If a delivery fails because the address or phone number is wrong, or nobody is available to receive it, an extra delivery fee may apply to send it again.</li>

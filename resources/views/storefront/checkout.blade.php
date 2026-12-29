@@ -87,7 +87,7 @@
                         Shipping & Delivery Option
                     </h3>
                     <p id="zonePrompt" class="{{ $selectedState ? 'hidden' : '' }} text-[13px] text-slate-500 bg-lilac/60 rounded-2xl px-4 py-3"><i class="bi bi-geo-alt-fill text-grape mr-1"></i> Choose your state above to see the delivery options and fee.</p>
-                    <p id="zoneNone" class="hidden text-[13px] text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3"><i class="bi bi-info-circle-fill mr-1"></i> Sorry, we don't deliver to this state online yet. Please <a href="https://wa.me/2348164254442" target="_blank" rel="noopener" class="font-bold underline">message us on WhatsApp</a> and we'll help.</p>
+                    <p id="zoneNone" class="hidden text-[13px] text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3"><i class="bi bi-info-circle-fill mr-1"></i> Ordering from outside our delivery areas? Please <a href="https://wa.me/2348164254442" target="_blank" rel="noopener" class="font-bold underline">message us on WhatsApp</a> and we'll help you place your order.</p>
                     <div id="zoneOptions" class="grid sm:grid-cols-2 gap-3 text-[13px]">
                         @foreach($zones as $zone)
                             @php $zoneStates = \App\Support\Delivery::statesServedBy($zone); $days = \App\Support\Delivery::daysLabel($zone); @endphp

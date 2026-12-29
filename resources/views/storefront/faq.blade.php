@@ -33,7 +33,7 @@
             ['Where can I listen to the affirmation audios?', 'PD\'s affirmation audios for children, "Roars, Scribbles, Bows &amp; Laces", are on Spotify. You can listen on our ' . $link(route('audios.index'), 'Audios page') . '.'],
         ],
         'Delivery' => [
-            ['Where do you deliver?', 'We deliver within Lagos and to other states across Nigeria.'],
+            ['Where do you deliver?', str_replace('WhatsApp', $whatsapp, e(Delivery::areaSentence()))],
             ['How much is delivery?', $deliveryAnswer],
             ['How will I know when my order is on its way?', 'We email you when your payment is confirmed and again when your order is dispatched. The courier may call you to arrange delivery, so please use a phone number you can be reached on.'],
         ],
