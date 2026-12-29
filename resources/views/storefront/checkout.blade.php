@@ -92,14 +92,14 @@
                         <span class="w-8 h-8 bg-ink text-sun rounded-full text-[13px] flex items-center justify-center font-sans font-bold">2</span>
                         Shipping & Delivery Option
                     </h3>
-                    <p id="zonePrompt" class="{{ $selectedState ? 'hidden' : '' }} text-[13px] text-slate-500 bg-lilac/60 rounded-2xl px-4 py-3"><i class="bi bi-geo-alt-fill text-grape mr-1"></i> Choose your state above to see the delivery options and fee.</p>
+                    <p id="zonePrompt" class="{{ $zoneChosen ? 'hidden' : '' }} text-[13px] text-slate-500 bg-lilac/60 rounded-2xl px-4 py-3 mb-3"><i class="bi bi-geo-alt-fill text-grape mr-1"></i> <span id="zonePromptText">{{ $selectedState ? 'Choose your delivery area below to see your delivery fee.' : 'Choose your state above to see the delivery options and fee.' }}</span></p>
                     <p id="zoneNone" class="hidden text-[13px] text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3"><i class="bi bi-info-circle-fill mr-1"></i> Ordering from outside our delivery areas? Please <a href="https://wa.me/2348164254442" target="_blank" rel="noopener" class="font-bold underline">message us on WhatsApp</a> and we'll help you place your order.</p>
                     <div id="zoneOptions" class="grid sm:grid-cols-2 gap-3 text-[13px]">
                         @foreach($zones as $zone)
                             @php $zoneStates = \App\Support\Delivery::statesServedBy($zone); $days = \App\Support\Delivery::daysLabel($zone); @endphp
                             <label data-zone-states='@json($zoneStates)' class="zone-option hidden flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
                                 <div class="flex items-start gap-3">
-                                    <input type="radio" name="delivery_zone" value="{{ $zone['id'] }}" data-fee="{{ (int) $zone['fee'] }}" {{ old('delivery_zone') === $zone['id'] ? 'checked' : '' }} onchange="updateShippingFee({{ (int) $zone['fee'] }})" class="mt-1 accent-[#7C3AED]">
+                                    <input type="radio" name="delivery_zone" value="{{ $zone['id'] }}" data-fee="{{ (int) $zone['fee'] }}" {{ old('delivery_zone') === $zone['id'] ? 'checked' : '' }} required onchange="updateShippingFee({{ (int) $zone['fee'] }})" class="mt-1 accent-[#7C3AED]">
                                     <div>
                                         <p class="font-bold text-ink text-[14px]">{{ $zone['name'] }}</p>
                                         @if($zone['note'])<p class="text-[12px] text-slate-500 mt-0.5">{{ $zone['note'] }}</p>@endif
@@ -223,8 +223,8 @@
                         </div>
                         <div class="flex justify-between text-slate-600">
                             <span>Delivery Fee</span>
-                            <span id="shippingFeePending" class="{{ $selectedState ? 'hidden' : '' }} text-[12px] font-semibold text-slate-400">Choose your state</span>
-                            <span id="shippingFeeDisplay" class="{{ $selectedState ? '' : 'hidden' }} font-bold text-ink price-convertible" data-price-ngn="{{ $shippingFee }}">₦{{ number_format($shippingFee) }}</span>
+                            <span id="shippingFeePending" class="{{ $zoneChosen ? 'hidden' : '' }} text-[12px] font-semibold text-slate-400">{{ $selectedState ? 'Choose your delivery area' : 'Choose your state' }}</span>
+                            <span id="shippingFeeDisplay" class="{{ $zoneChosen ? '' : 'hidden' }} font-bold text-ink price-convertible" data-price-ngn="{{ $shippingFee }}">₦{{ number_format($shippingFee) }}</span>
                         </div>
                         <div id="boxFeeRow" class="{{ old('add_box') ? '' : 'hidden' }} flex justify-between text-slate-600">
                             <span>Box</span>
@@ -266,10 +266,13 @@
     function updateShippingFee(fee) {
         currentShipping = fee;
         document.getElementById('shippingFeeDisplay').setAttribute('data-price-ngn', fee);
+        document.getElementById('shippingFeeDisplay').classList.remove('hidden');
+        document.getElementById('shippingFeePending').classList.add('hidden');
+        document.getElementById('zonePrompt').classList.add('hidden');
         refreshTotal();
     }
 
-    // Show only the delivery zones that serve the chosen state, and pick one.
+    // Show only the delivery zones that serve the chosen state. The customer picks one (unless there's only one).
     function showZonesForState(state) {
         const options = [...document.querySelectorAll('.zone-option')];
         let visible = [];
@@ -281,10 +284,12 @@
             if (!show) radio.checked = false;
             if (show) visible.push(radio);
         });
-        document.getElementById('zonePrompt').classList.toggle('hidden', !!state);
         document.getElementById('zoneNone').classList.toggle('hidden', !state || visible.length > 0);
-        const chosen = visible.find((r) => r.checked) || visible[0];
+        const chosen = visible.find((r) => r.checked) || (visible.length === 1 ? visible[0] : null);
         const hasFee = !!chosen;
+        document.getElementById('zonePrompt').classList.toggle('hidden', hasFee || (!!state && !visible.length));
+        document.getElementById('zonePromptText').textContent = state ? 'Choose your delivery area below to see your delivery fee.' : 'Choose your state above to see the delivery options and fee.';
+        document.getElementById('shippingFeePending').textContent = state ? 'Choose your delivery area' : 'Choose your state';
         if (chosen) { chosen.checked = true; currentShipping = parseInt(chosen.dataset.fee, 10); } else { currentShipping = 0; }
         document.getElementById('shippingFeeDisplay').classList.toggle('hidden', !hasFee);
         document.getElementById('shippingFeePending').classList.toggle('hidden', hasFee);

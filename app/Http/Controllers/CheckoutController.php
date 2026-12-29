@@ -49,10 +49,13 @@ class CheckoutController extends Controller
         if (!in_array($selectedState, $states, true)) {
             $selectedState = count($states) === 1 ? $states[0] : '';
         }
+        // No delivery area is picked for the customer unless there's only one to choose from.
         $stateZones = $selectedState ? \App\Support\Delivery::zonesForState($selectedState) : [];
-        $shippingFee = $stateZones ? $stateZones[0]['fee'] : 0;
+        $chosenZone = collect($stateZones)->firstWhere('id', old('delivery_zone')) ?? (count($stateZones) === 1 ? $stateZones[0] : null);
+        $zoneChosen = $chosenZone !== null;
+        $shippingFee = $chosenZone['fee'] ?? 0;
 
-        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'boxFee', 'zones', 'user', 'selectedState', 'states'));
+        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'zoneChosen', 'boxFee', 'zones', 'user', 'selectedState', 'states'));
     }
 
     public function process(Request $request)
@@ -85,6 +88,8 @@ class CheckoutController extends Controller
             'add_box' => 'nullable|boolean',
             'payment_method' => 'required|in:paystack,card,bank_transfer',
             'receipt' => 'nullable|required_if:payment_method,bank_transfer|file|mimes:jpeg,png,jpg,pdf|max:4096'
+        ], [
+            'delivery_zone.required' => 'Please choose your delivery area.',
         ]);
 
         // The delivery zone must be one that serves the chosen state; its fee is what we charge.
