@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 class CheckoutController extends Controller
 {
     /** Optional box packaging, charged once per order. */
-    public const BOX_FEE = 5000.00;
+    public const BOX_FEE = \App\Support\Delivery::BOX_FEE;
 
     protected CartService $cartService;
 
@@ -40,7 +40,7 @@ class CheckoutController extends Controller
         }
 
         $subtotal = $this->cartService->getSubtotal();
-        $shippingFee = 2500.00; // Default Lagos Flat Rate
+        $shippingFee = \App\Support\Delivery::LAGOS_FEE; // Default: Lagos flat rate
 
         $boxFee = self::BOX_FEE;
 
@@ -80,7 +80,7 @@ class CheckoutController extends Controller
 
         $addBox = $request->boolean('add_box');
         $subtotal = $this->cartService->getSubtotal() + ($addBox ? self::BOX_FEE : 0);
-        $shippingFee = $validated['shipping_method'] === 'nationwide_courier' ? 4500.00 : 2500.00;
+        $shippingFee = \App\Support\Delivery::feeFor($validated['shipping_method']);
         $total = $subtotal + $shippingFee;
 
         $orderNumber = '800-ORD-' . strtoupper(Str::random(6));
@@ -178,6 +178,16 @@ class CheckoutController extends Controller
                 ->with('success', 'This order has already been paid and confirmed.');
         }
 
+        if ($order->order_status === 'cancelled') {
+            return redirect()->route('checkout.success', $order->order_number)
+                ->with('error', 'This order was cancelled. Please place a new order or message us on WhatsApp.');
+        }
+
+        if ($order->payment_status === 'pending_verification') {
+            return redirect()->route('checkout.success', $order->order_number)
+                ->with('success', 'We are checking your bank transfer receipt and will email you once it is confirmed.');
+        }
+
         return $this->initializePaystack($order);
     }
 
@@ -191,9 +201,14 @@ class CheckoutController extends Controller
 
         if (empty($secretKey) || str_contains($secretKey, 'sample_key')) {
             Log::critical("Paystack Secret Key is missing or invalid in environment configuration.");
-            return redirect()->route('checkout.show')
-                ->with('error', 'Online payment gateway is temporarily unconfigured. Please select Bank Transfer or contact support.');
+            return $this->paymentProblemRedirect($order, 'Online payment is temporarily unavailable. Please contact us on WhatsApp to complete your order.');
         }
+
+        // Paystack will not accept the same reference twice, so every new attempt
+        // after the first one gets its own reference (order number + "-R" + time).
+        $reference = empty($order->payment_reference)
+            ? $order->order_number
+            : $order->order_number . '-R' . now()->format('U');
 
         // Convert total to Kobo (Paystack requires minor units for NGN)
         $amountInKobo = (int) round($order->total_amount * 100);
@@ -204,7 +219,7 @@ class CheckoutController extends Controller
                 ->post("{$paymentUrl}/transaction/initialize", [
                     'email' => $order->customer_email,
                     'amount' => $amountInKobo,
-                    'reference' => $order->order_number,
+                    'reference' => $reference,
                     'currency' => 'NGN',
                     'callback_url' => route('paystack.callback'),
                     'metadata' => [
@@ -220,7 +235,7 @@ class CheckoutController extends Controller
                 $authUrl = $response->json('data.authorization_url');
                 if (!empty($authUrl)) {
                     $order->update([
-                        'payment_reference' => $order->order_number,
+                        'payment_reference' => $reference,
                     ]);
 
                     return redirect()->away($authUrl);
@@ -233,14 +248,38 @@ class CheckoutController extends Controller
             ]);
 
             $gatewayError = $response->json('message') ?? 'Unable to connect to Paystack payment gateway.';
-            return redirect()->route('checkout.show')
-                ->with('error', 'Online payment initialization failed: ' . $gatewayError . ' Please try again or use Bank Transfer.');
+            return $this->paymentProblemRedirect($order, 'Online payment could not be started: ' . $gatewayError . ' Please try again.');
 
         } catch (\Exception $e) {
             Log::error("Paystack Connection Exception for Order #{$order->order_number}: " . $e->getMessage());
-            return redirect()->route('checkout.show')
-                ->with('error', 'Network error connecting to payment gateway. Please check your internet connection and try again.');
+            return $this->paymentProblemRedirect($order, 'Network error connecting to the payment gateway. Please check your internet connection and try again.');
         }
+    }
+
+    /**
+     * Where to send a customer whose payment did not go through. If their cart
+     * still holds the order they can go back to checkout; otherwise (for example
+     * after following a payment link from an email) they go to the order page,
+     * which has a "Pay now" button.
+     */
+    private function paymentProblemRedirect(Order $order, string $message)
+    {
+        if ($this->cartService->getBoxMetrics()['is_box_full']) {
+            return redirect()->route('checkout.show')->with('error', $message);
+        }
+
+        return redirect()->route('checkout.success', $order->order_number)->with('error', $message);
+    }
+
+    /** Finds the order for a Paystack reference, including retry references ("-R..."). */
+    private function orderForReference(string $reference): ?Order
+    {
+        $base = preg_replace('/-R\d+$/', '', $reference);
+
+        return Order::where('order_number', $reference)
+            ->orWhere('payment_reference', $reference)
+            ->orWhere('order_number', $base)
+            ->first();
     }
 
     /**
@@ -258,9 +297,7 @@ class CheckoutController extends Controller
         // Sanitize reference
         $reference = preg_replace('/[^a-zA-Z0-9_\-]/', '', $reference);
 
-        $order = Order::where('order_number', $reference)
-            ->orWhere('payment_reference', $reference)
-            ->first();
+        $order = $this->orderForReference($reference);
 
         if (!$order) {
             Log::warning("Paystack callback: Order not found for reference '{$reference}'");
@@ -309,8 +346,7 @@ class CheckoutController extends Controller
                 $order->update(['payment_status' => 'failed']);
                 $failureReason = $data['gateway_response'] ?? 'Payment was cancelled or was not completed.';
                 Log::info("Paystack Payment Unsuccessful for Order #{$order->order_number}: {$failureReason}");
-                return redirect()->route('checkout.show')
-                    ->with('error', "Payment was not completed: {$failureReason}. Please try again.");
+                return $this->paymentProblemRedirect($order, "Payment was not completed: {$failureReason}. Please try again.");
             }
 
             // 2. Strict Security Measure: Verify Amount Paid in Kobo against Order Total
@@ -408,9 +444,7 @@ class CheckoutController extends Controller
             $reference = $data['reference'] ?? null;
 
             if ($reference) {
-                $order = Order::where('order_number', $reference)
-                    ->orWhere('payment_reference', $reference)
-                    ->first();
+                $order = $this->orderForReference($reference);
 
                 if ($order && $order->payment_status !== 'paid') {
                     $paidAmountKobo = (int) ($data['amount'] ?? 0);

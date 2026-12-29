@@ -74,23 +74,23 @@
                     <div class="grid sm:grid-cols-2 gap-3 text-[13px]">
                         <label class="flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
                             <div class="flex items-start gap-3">
-                                <input type="radio" name="shipping_method" value="lagos_flat" checked onchange="updateShippingFee(2500)" class="mt-1 accent-[#7C3AED]">
+                                <input type="radio" name="shipping_method" value="lagos_flat" checked onchange="updateShippingFee({{ (int) \App\Support\Delivery::LAGOS_FEE }})" class="mt-1 accent-[#7C3AED]">
                                 <div>
                                     <p class="font-bold text-ink text-[14px]">Lagos Flat Rate Standard Delivery</p>
                                     <p class="text-[12px] text-slate-500 mt-0.5">Delivery within Lagos{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
                                 </div>
                             </div>
-                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="2500">₦2,500</span>
+                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::LAGOS_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::LAGOS_FEE) }}</span>
                         </label>
                         <label class="flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac">
                             <div class="flex items-start gap-3">
-                                <input type="radio" name="shipping_method" value="nationwide_courier" onchange="updateShippingFee(4500)" class="mt-1 accent-[#7C3AED]">
+                                <input type="radio" name="shipping_method" value="nationwide_courier" onchange="updateShippingFee({{ (int) \App\Support\Delivery::NATIONWIDE_FEE }})" class="mt-1 accent-[#7C3AED]">
                                 <div>
                                     <p class="font-bold text-ink text-[14px]">Nationwide Delivery (Outside Lagos)</p>
                                     <p class="text-[12px] text-slate-500 mt-0.5">Delivery by courier{{ \App\Support\Preorder::enabled() ? ', after the ' . \App\Support\Preorder::window() . ' pre-order processing' : '' }}</p>
                                 </div>
                             </div>
-                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="4500">₦4,500</span>
+                            <span class="font-bold text-ink price-convertible flex-shrink-0" data-price-ngn="{{ \App\Support\Delivery::NATIONWIDE_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::NATIONWIDE_FEE) }}</span>
                         </label>
                     </div>
                     <label class="mt-4 flex items-start justify-between gap-3 p-4 border-2 border-ink/10 rounded-2xl cursor-pointer hover:border-grape/50 transition has-[:checked]:border-grape has-[:checked]:bg-lilac text-[13px]">
@@ -203,7 +203,7 @@
                         </div>
                         <div class="flex justify-between text-slate-600">
                             <span>Shipping Delivery Fee</span>
-                            <span id="shippingFeeDisplay" class="font-bold text-ink price-convertible" data-price-ngn="2500">₦2,500</span>
+                            <span id="shippingFeeDisplay" class="font-bold text-ink price-convertible" data-price-ngn="{{ $shippingFee }}">₦{{ number_format($shippingFee) }}</span>
                         </div>
                         <div id="boxFeeRow" class="{{ old('add_box') ? '' : 'hidden' }} flex justify-between text-slate-600">
                             <span>Box</span>
@@ -211,7 +211,7 @@
                         </div>
                         <div class="flex justify-between items-baseline text-ink border-t border-ink/10 pt-3">
                             <span class="font-bold">Total Payable</span>
-                            <span id="totalPayableDisplay" class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + 2500 }}">₦{{ number_format($subtotal + 2500, 2) }}</span>
+                            <span id="totalPayableDisplay" class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + $shippingFee }}">₦{{ number_format($subtotal + $shippingFee, 2) }}</span>
                         </div>
                     </div>
 
@@ -233,7 +233,7 @@
 
 <script>
     let currentSubtotal = {{ $subtotal }};
-    let currentShipping = 2500;
+    let currentShipping = {{ (int) $shippingFee }};
     let currentBoxFee = 0;
     const BOX_FEE = {{ $boxFee }};
     function toggleBankTransferUpload(show) {

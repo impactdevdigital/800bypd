@@ -37,19 +37,30 @@ class OrderVerificationController extends Controller
             'order_status' => 'cancelled',
         ]);
 
-        return back()->with('error', "Order {$order->order_number} bank transfer rejected.");
+        \App\Services\OrderNotifier::statusChanged($order, 'transfer_rejected');
+
+        return back()->with('error', "Order {$order->order_number} bank transfer rejected. The customer has been emailed.");
     }
 
     public function updateStatus(Request $request, $id) {
         $request->validate([
             'order_status' => 'required|in:pending,processing,dispatched,delivered,cancelled',
+            'note' => 'nullable|string|max:500',
         ]);
 
         $order = Order::findOrFail($id);
+        $previous = $order->order_status;
         $order->update([
             'order_status' => $request->order_status,
         ]);
 
-        return back()->with('success', "Order {$order->order_number} status updated to " . ucfirst($request->order_status) . "!");
+        // Customers are emailed when their order is dispatched, delivered or cancelled.
+        $emailed = false;
+        if ($previous !== $request->order_status && in_array($request->order_status, ['dispatched', 'delivered', 'cancelled'], true)) {
+            \App\Services\OrderNotifier::statusChanged($order, $request->order_status, $request->input('note'));
+            $emailed = true;
+        }
+
+        return back()->with('success', "Order {$order->order_number} status updated to " . ucfirst($request->order_status) . '.' . ($emailed ? ' The customer has been emailed.' : ''));
     }
 }

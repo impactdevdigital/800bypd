@@ -26,6 +26,7 @@ class SeoController extends Controller
                 ['loc' => route('catalog.index'), 'lastmod' => $lastmod, 'changefreq' => 'weekly', 'priority' => '0.9'],
                 ['loc' => route('bundles.index'), 'lastmod' => $lastmod, 'changefreq' => 'weekly', 'priority' => '0.9'],
                 ['loc' => route('audios.index'), 'lastmod' => null, 'changefreq' => 'monthly', 'priority' => '0.6'],
+                ['loc' => route('faq'), 'lastmod' => null, 'changefreq' => 'monthly', 'priority' => '0.5'],
                 ['loc' => route('legal.privacy'), 'lastmod' => null, 'changefreq' => 'yearly', 'priority' => '0.3'],
                 ['loc' => route('legal.terms'), 'lastmod' => null, 'changefreq' => 'yearly', 'priority' => '0.3'],
             ];

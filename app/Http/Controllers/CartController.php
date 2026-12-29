@@ -19,7 +19,7 @@ class CartController extends Controller
         $cart = $this->cartService->getCart();
         $subtotal = $this->cartService->getSubtotal();
         $box = $this->cartService->getBoxMetrics();
-        $shippingFee = 2500.00; // Flat Delivery Fee in NGN Naira
+        $shippingFee = \App\Support\Delivery::LAGOS_FEE;
 
         return view('storefront.cart', compact('cart', 'subtotal', 'box', 'shippingFee'));
     }

@@ -223,9 +223,14 @@
             </div>
             <div class="bg-white rounded-2xl p-3 shadow-soft">
                 <i class="bi bi-box2-heart text-grape text-lg mb-1 block"></i>
-                <span class="font-bold block text-ink">Fills Your Box</span>
-                <span class="text-[11px] text-slate-400">Counts Toward Minimum</span>
+                <span class="font-bold block text-ink">Minimum Order</span>
+                <span class="text-[11px] text-slate-400">{{ \App\Support\Delivery::minItems() }} items per order</span>
             </div>
+        </div>
+
+        <div class="mt-3 bg-white rounded-2xl shadow-soft p-4 text-[13px] text-slate-600 space-y-1.5">
+            <p class="flex items-start gap-2"><i class="bi bi-geo-alt-fill text-grape mt-0.5"></i><span><strong class="text-ink">Delivery:</strong> <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::LAGOS_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::LAGOS_FEE) }}</span> within Lagos, <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::NATIONWIDE_FEE }}">{{ \App\Support\Delivery::naira(\App\Support\Delivery::NATIONWIDE_FEE) }}</span> to other states.</span></p>
+            <p class="flex items-start gap-2"><i class="bi bi-question-circle-fill text-grape mt-0.5"></i><span>Questions about pre-orders, delivery or refunds? <a href="{{ route('faq') }}" class="text-grape font-bold hover:underline">Read our FAQ</a></span></p>
         </div>
     </div>
 </div>
@@ -305,7 +310,62 @@
 </section>
 @endif
 
+<!-- Phone/tablet: add button that stays on screen once the main one scrolls away -->
+<div id="stickyAddBar" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur border-t border-ink/10 shadow-[0_-12px_24px_-16px_rgba(49,46,129,.35)] px-4 py-3 translate-y-full transition-transform duration-300" aria-hidden="true">
+    <div class="max-w-[640px] mx-auto flex items-center gap-3">
+        <div class="min-w-0 flex-1">
+            <p class="text-[12px] text-slate-500 font-semibold truncate">{{ $product->name }}</p>
+            <p id="stickyAddPrice" class="font-fun font-semibold text-ink text-[19px] leading-tight"></p>
+        </div>
+        <button type="button" id="stickyAddBtn" tabindex="-1" onclick="document.getElementById('productAddToCartForm').requestSubmit()" class="flex-shrink-0 bg-ink hover:bg-inkdeep text-white font-bold h-12 px-5 rounded-full text-[14px] flex items-center gap-2 shadow-lift transition">
+            <i class="bi bi-box-seam-fill text-sun"></i> Add to My Box
+        </button>
+    </div>
+</div>
+
 <script>
+(function () {
+    const bar = document.getElementById('stickyAddBar');
+    const mainBtn = document.getElementById('productDetailAddBtn');
+    const priceEl = document.getElementById('priceDisplay');
+    const stickyPrice = document.getElementById('stickyAddPrice');
+    const stickyBtn = document.getElementById('stickyAddBtn');
+    if (!bar || !mainBtn) return;
+    let shown = false;
+
+    function setVisible(show) {
+        if (show === shown) return;
+        shown = show;
+        if (show) {
+            stickyPrice.textContent = priceEl ? priceEl.textContent.trim() : '';
+            stickyBtn.disabled = mainBtn.disabled;
+            stickyBtn.classList.toggle('opacity-50', mainBtn.disabled);
+        }
+        bar.classList.toggle('translate-y-full', !show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        stickyBtn.tabIndex = show ? 0 : -1;
+        // Lift the WhatsApp button and the "Your Box" bar above it (both rendered later in the page).
+        ['whatsappFloat', 'floatingCartBar'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.transform = show ? 'translateY(-76px)' : '';
+        });
+    }
+
+    // Show only once the main button has scrolled up out of view. (A scroll check
+    // rather than an observer, so a fast flick past the button still counts.)
+    let ticking = false;
+    function check() {
+        ticking = false;
+        setVisible(window.innerWidth < 1024 && mainBtn.getBoundingClientRect().bottom < 0);
+    }
+    function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(check); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    check();
+})();
+
 function handleVariantSelection(input) {
     document.querySelectorAll('.variant-pill-label').forEach(label => {
         label.classList.remove('border-grape');

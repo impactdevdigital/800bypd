@@ -14,11 +14,13 @@ class Order extends Model
         'payment_method', 'payment_status', 'payment_reference',
         'bank_transfer_receipt', 'order_status',
         'is_preorder', 'preorder_processing_days', 'is_test',
+        'payment_reminders_sent', 'last_payment_reminder_at',
     ];
 
     protected $casts = [
         'is_preorder' => 'boolean',
         'is_test' => 'boolean',
+        'last_payment_reminder_at' => 'datetime',
     ];
 
     public function items() {

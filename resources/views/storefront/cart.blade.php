@@ -154,11 +154,16 @@
                             <span class="font-bold text-ink price-convertible" data-price-ngn="{{ $subtotal }}">₦{{ number_format($subtotal, 2) }}</span>
                         </div>
                         <div class="flex justify-between">
-                            <span>Estimated Shipping (Lagos)</span>
-                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ $shippingFee }}">₦{{ number_format($shippingFee, 2) }}</span>
+                            <span>Delivery in Lagos</span>
+                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::LAGOS_FEE }}">₦{{ number_format(\App\Support\Delivery::LAGOS_FEE, 2) }}</span>
                         </div>
+                        <div class="flex justify-between">
+                            <span>Delivery outside Lagos</span>
+                            <span class="font-bold text-ink price-convertible" data-price-ngn="{{ \App\Support\Delivery::NATIONWIDE_FEE }}">₦{{ number_format(\App\Support\Delivery::NATIONWIDE_FEE, 2) }}</span>
+                        </div>
+                        <p class="text-[12px] text-slate-500 -mt-1">You choose your delivery option at checkout.</p>
                         <div class="flex justify-between items-baseline text-ink border-t border-ink/10 pt-4">
-                            <span class="font-bold">Total Payable</span>
+                            <span class="font-bold leading-tight">Total<span class="block text-[11px] font-semibold text-slate-500">with Lagos delivery</span></span>
                             <span class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + $shippingFee }}">₦{{ number_format($subtotal + $shippingFee, 2) }}</span>
                         </div>
                     </div>

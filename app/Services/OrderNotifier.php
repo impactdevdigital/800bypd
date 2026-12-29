@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Mail\OrderPlaced;
+use App\Mail\OrderStatusUpdated;
 use App\Mail\PaymentConfirmed;
+use App\Mail\PaymentReminder;
 use App\Models\Order;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
@@ -47,6 +49,20 @@ class OrderNotifier
         }
 
         return false;
+    }
+
+    /** Customer email when an order is dispatched, delivered or cancelled. */
+    public static function statusChanged(Order $order, string $status, ?string $note = null): void
+    {
+        $order->loadMissing('items');
+        static::send([$order->customer_email], new OrderStatusUpdated($order, $status, $note ?: null), $order);
+    }
+
+    /** Customer reminder for an online order that was never paid. */
+    public static function paymentReminder(Order $order, int $reminderNumber): void
+    {
+        $order->loadMissing('items');
+        static::send([$order->customer_email], new PaymentReminder($order, $reminderNumber), $order);
     }
 
     protected static function sendBoth(Order $order, \Closure $make): void

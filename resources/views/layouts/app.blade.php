@@ -402,7 +402,7 @@
                     <div class="flex items-end justify-between">
                         <div>
                             <span class="text-[11px] text-slate-400 uppercase font-black tracking-wider block">Estimated Subtotal</span>
-                            <span class="text-[12px] text-slate-500">Excludes delivery (added at checkout)</span>
+                            <span class="text-[12px] text-slate-500">Plus delivery: {{ \App\Support\Delivery::naira(\App\Support\Delivery::LAGOS_FEE) }} Lagos, {{ \App\Support\Delivery::naira(\App\Support\Delivery::NATIONWIDE_FEE) }} elsewhere</span>
                         </div>
                         <span id="sidebarSubtotal" class="font-fun font-semibold text-2xl text-ink price-convertible" data-price-ngn="{{ $cartSubtotalVal }}">₦{{ number_format($cartSubtotalVal, 2) }}</span>
                     </div>
@@ -433,7 +433,7 @@
     @endif
 
     <!-- Floating WhatsApp Support Button -->
-    <a href="https://wa.me/2348164254442?text=Hello%20800byPD!%20I%20have%20a%20question%20about%20your%20children%27s%20books%20and%20puzzles." target="_blank" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-[#25D366] hover:bg-emerald-600 text-white rounded-full w-12 h-12 sm:w-14 sm:h-14 shadow-lift flex items-center justify-center group transition hover:-translate-y-0.5" aria-label="Chat with 800byPD">
+    <a id="whatsappFloat" href="https://wa.me/2348164254442?text=Hello%20800byPD!%20I%20have%20a%20question%20about%20your%20children%27s%20books%20and%20puzzles." target="_blank" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-[#25D366] hover:bg-emerald-600 text-white rounded-full w-12 h-12 sm:w-14 sm:h-14 shadow-lift flex items-center justify-center group transition hover:-translate-y-0.5" aria-label="Chat with 800byPD">
         <i class="bi bi-whatsapp text-2xl sm:text-[26px]"></i>
         <span class="absolute right-full mr-3 whitespace-nowrap bg-ink text-white text-[12px] font-bold px-3 py-1.5 rounded-full opacity-0 group-hover:opacity-100 transition pointer-events-none">Chat with 800byPD</span>
     </a>
@@ -505,7 +505,6 @@
         </div>
     </div>
 
-    @if(!request()->routeIs('catalog.show'))
     <!-- Footer -->
     <footer class="bg-ink text-indigo-200 mt-16 sm:mt-24">
         <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-12 gap-10 text-[13px]">
@@ -524,6 +523,7 @@
                     <li><a href="{{ route('catalog.index') }}" class="hover:text-sun transition">Explore All Products</a></li>
                     <li><a href="{{ route('bundles.index') }}" class="hover:text-sun transition">Curated Value Bundles</a></li>
                     <li><a href="{{ route('audios.index') }}" class="hover:text-sun transition">Spotify Affirmation Audios</a></li>
+                    <li><a href="{{ route('faq') }}" class="hover:text-sun transition">FAQ</a></li>
                     <li><a href="{{ auth()->check() ? (in_array(auth()->user()->role, ['admin', 'staff']) ? route('admin.dashboard') : route('account.dashboard')) : route('login') }}" class="hover:text-sun transition">Customer Account</a></li>
                 </ul>
             </div>
@@ -551,7 +551,7 @@
         </div>
 
         <div class="border-t border-white/10">
-            <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-5 text-[12px] flex flex-col md:flex-row justify-between items-center gap-2 text-center">
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-5 {{ request()->routeIs('catalog.show') ? 'pb-24 lg:pb-5' : '' }} text-[12px] flex flex-col md:flex-row justify-between items-center gap-2 text-center">
                 <p>&copy; {{ date('Y') }} <strong class="text-white">800BYPD</strong>. All rights reserved. <span class="whitespace-nowrap"><a href="{{ route('legal.privacy') }}" class="hover:text-sun underline underline-offset-2 ml-2">Privacy Policy</a> <a href="{{ route('legal.terms') }}" class="hover:text-sun underline underline-offset-2 ml-2">Terms &amp; Conditions</a></span></p>
                 <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                     <span><i class="bi bi-shield-check text-sun"></i> Secure Paystack Checkout</span>
@@ -560,7 +560,6 @@
             </div>
         </div>
     </footer>
-    @endif
 
     <!-- Currency Conversion & Quick Add Modal Script -->
     <script>

@@ -152,7 +152,7 @@
                                             <i class="bi bi-check-lg"></i> Approve
                                         </button>
                                     </form>
-                                    <form action="{{ route('admin.verifications.reject', $order->id) }}" method="POST" class="inline">
+                                    <form action="{{ route('admin.verifications.reject', $order->id) }}" method="POST" class="inline" onsubmit="return confirm('Reject this bank transfer? The order will be cancelled and the customer emailed.')">
                                         @csrf
                                         <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-3 py-1.5 rounded-xl text-xs shadow transition flex items-center gap-1">
                                             <i class="bi bi-x-lg"></i> Reject
@@ -219,7 +219,8 @@
                             <td class="p-3.5 whitespace-nowrap">
                                 <form action="{{ route('admin.orders.updateStatus', $order->id) }}" method="POST" class="inline-flex items-center gap-2">
                                     @csrf
-                                    <select name="order_status" onchange="this.form.submit()" class="border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-amber-400 focus:outline-none">
+                                    <input type="hidden" name="note" value="">
+                                    <select name="order_status" data-current="{{ $order->order_status }}" onchange="adminChangeOrderStatus(this)" class="border border-slate-300 rounded-xl px-2.5 py-1 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-amber-400 focus:outline-none">
                                         <option value="pending" {{ $order->order_status === 'pending' ? 'selected' : '' }}>Pending</option>
                                         <option value="processing" {{ $order->order_status === 'processing' ? 'selected' : '' }}>Processing</option>
                                         <option value="dispatched" {{ $order->order_status === 'dispatched' ? 'selected' : '' }}>Dispatched</option>
@@ -240,4 +241,30 @@
         </div>
     </div>
 </div>
+
+<script>
+// Dispatched, Delivered and Cancelled email the customer, so ask first.
+function adminChangeOrderStatus(select) {
+    const value = select.value;
+    const label = select.options[select.selectedIndex].text;
+    const emails = ['dispatched', 'delivered', 'cancelled'];
+    if (emails.includes(value)) {
+        if (!confirm('Mark this order as ' + label + ' and email the customer?')) {
+            select.value = select.dataset.current;
+            return;
+        }
+        if (value === 'dispatched' || value === 'cancelled') {
+            const note = prompt(value === 'dispatched'
+                ? 'Optional: delivery details to include in the email (for example courier name, tracking number or expected day). Leave blank to skip.'
+                : 'Optional: reason for cancelling, to include in the email. Leave blank to skip.', '');
+            if (note === null) {
+                select.value = select.dataset.current;
+                return;
+            }
+            select.form.querySelector('[name=note]').value = note;
+        }
+    }
+    select.form.submit();
+}
+</script>
 @endsection

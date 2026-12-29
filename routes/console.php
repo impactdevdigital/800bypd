@@ -14,3 +14,11 @@ Artisan::command('analytics:prune', function () {
 })->purpose('Delete old analytics records');
 
 \Illuminate\Support\Facades\Schedule::command('analytics:prune')->dailyAt('03:30');
+
+// Email customers whose online payment was not completed (see App\Services\PaymentReminders).
+Artisan::command('orders:remind-unpaid', function () {
+    $r = \App\Services\PaymentReminders::run();
+    $this->info("Reminders sent: {$r['sent']}, found paid at Paystack: {$r['recovered']}, skipped (newer order): {$r['skipped']}.");
+})->purpose('Send payment reminders for unpaid online orders');
+
+\Illuminate\Support\Facades\Schedule::command('orders:remind-unpaid')->everyFifteenMinutes()->withoutOverlapping();
