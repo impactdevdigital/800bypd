@@ -12,6 +12,7 @@
         $seoOffer = array_merge($seoOffer, ['@type' => 'AggregateOffer', 'lowPrice' => number_format($seoPrices->min(), 2, '.', ''), 'highPrice' => number_format($seoPrices->max(), 2, '.', ''), 'offerCount' => $seoPrices->unique()->count()]);
         unset($seoOffer['price'], $seoOffer['url']);
     }
+    $seoOffer = array_merge($seoOffer, \App\Support\SeoShipping::offerProperties());
     $seoProduct = [
         '@context' => 'https://schema.org',
         '@type' => 'Product',
@@ -25,6 +26,14 @@
     if ($product->category) { $seoProduct['category'] = $product->category->name; }
     if ($product->reviews->count() > 0) {
         $seoProduct['aggregateRating'] = ['@type' => 'AggregateRating', 'ratingValue' => round($product->reviews->avg('rating'), 1), 'reviewCount' => $product->reviews->count(), 'bestRating' => 5, 'worstRating' => 1];
+        // Only real, approved reviews are ever marked up (Google's "review" field).
+        $seoProduct['review'] = $product->reviews->sortByDesc('created_at')->take(5)->map(fn ($r) => array_filter([
+            '@type' => 'Review',
+            'author' => ['@type' => 'Person', 'name' => $r->customer_name ?: 'Verified customer'],
+            'datePublished' => optional($r->created_at)->toDateString(),
+            'reviewBody' => $r->comment,
+            'reviewRating' => ['@type' => 'Rating', 'ratingValue' => (int) $r->rating, 'bestRating' => 5, 'worstRating' => 1],
+        ]))->values()->all();
     }
     $seoCrumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')]];
     $seoCrumbs[] = $product->category
