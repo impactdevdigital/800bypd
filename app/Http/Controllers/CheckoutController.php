@@ -43,12 +43,16 @@ class CheckoutController extends Controller
         $boxFee = self::BOX_FEE;
         $zones = \App\Support\Delivery::zones();
         $user = auth()->user();
-        // Prefill the state (and so the delivery zone) from the customer's saved address.
+        // Only states we deliver to are listed. Prefill from the saved address, or pick the only one.
+        $states = \App\Support\Delivery::checkoutStates();
         $selectedState = old('state', $user->state ?? '');
+        if (!in_array($selectedState, $states, true)) {
+            $selectedState = count($states) === 1 ? $states[0] : '';
+        }
         $stateZones = $selectedState ? \App\Support\Delivery::zonesForState($selectedState) : [];
         $shippingFee = $stateZones ? $stateZones[0]['fee'] : 0;
 
-        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'boxFee', 'zones', 'user', 'selectedState'));
+        return view('storefront.checkout', compact('cart', 'subtotal', 'box', 'shippingFee', 'boxFee', 'zones', 'user', 'selectedState', 'states'));
     }
 
     public function process(Request $request)
@@ -74,7 +78,7 @@ class CheckoutController extends Controller
             'customer_phone' => 'required|string|max:20',
             'shipping_address' => 'required|string',
             'city' => 'required|string|max:100',
-            'state' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Support\NigerianStates::names())],
+            'state' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Support\Delivery::checkoutStates())],
             'delivery_zone' => 'required|string|max:40',
             'save_address' => 'nullable|boolean',
             'special_instructions' => 'nullable|string|max:1000',

@@ -60,12 +60,18 @@
                             <label class="field-label">State *</label>
                             <select name="state" id="stateSelect" required onchange="showZonesForState(this.value)" class="field">
                                 <option value="">Choose your state</option>
-                                @foreach(\App\Support\NigerianStates::names() as $stateName)
+                                @foreach($states as $stateName)
                                     <option value="{{ $stateName }}" {{ $selectedState === $stateName ? 'selected' : '' }}>{{ $stateName }}</option>
                                 @endforeach
                             </select>
                             @error('state')<p class="text-rose-600 text-[12px] mt-1 font-bold">Please choose your state from the list.</p>@enderror
                         </div>
+                        @unless(\App\Support\Delivery::nationwide())
+                            <div class="md:col-span-2 flex items-start gap-3 text-[13px] text-slate-700 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3">
+                                <i class="bi bi-whatsapp text-[#25D366] text-[18px] leading-none mt-0.5"></i>
+                                <p>We deliver within {{ \App\Support\Delivery::areaNames() }} at the moment. <strong class="text-ink">Ordering from outside {{ \App\Support\Delivery::areaNames() }}?</strong> We'd still love to help: <a href="{{ \App\Support\Delivery::outsideAreaWhatsApp() }}" target="_blank" rel="noopener" class="font-bold text-emerald-700 underline">message us on WhatsApp</a> and we'll help you place your order.</p>
+                            </div>
+                        @endunless
                         <div class="md:col-span-2">
                             <label class="field-label">Special Delivery Instructions / Notes (Optional)</label>
                             <textarea name="special_instructions" rows="2" placeholder="e.g. Please deliver after 2 PM or leave with security gate..." class="field">{{ old('special_instructions') }}</textarea>

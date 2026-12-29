@@ -172,7 +172,11 @@
                                 <span class="font-bold text-ink whitespace-nowrap">from <span class="price-convertible" data-price-ngn="{{ \App\Support\Delivery::minFee() }}">₦{{ number_format(\App\Support\Delivery::minFee(), 2) }}</span></span>
                             </div>
                         @endif
-                        <p class="text-[12px] text-slate-500 -mt-1">The fee depends on your state. You choose your delivery option at checkout.</p>
+                        @if(\App\Support\Delivery::nationwide())
+                            <p class="text-[12px] text-slate-500 -mt-1">The fee depends on your state. You choose your delivery option at checkout.</p>
+                        @else
+                            <p class="text-[12px] text-slate-500 -mt-1">You choose your delivery area at checkout. Outside {{ \App\Support\Delivery::areaNames() }}? <a href="{{ \App\Support\Delivery::outsideAreaWhatsApp() }}" target="_blank" rel="noopener" class="font-bold text-emerald-700 underline">Message us on WhatsApp</a> and we'll help you order.</p>
+                        @endif
                         <div class="flex justify-between items-baseline text-ink border-t border-ink/10 pt-4">
                             <span class="font-bold leading-tight">Total<span class="block text-[11px] font-semibold text-slate-500">with {{ $shippingZoneName }} delivery</span></span>
                             <span class="price-convertible font-fun font-semibold text-[26px]" data-price-ngn="{{ $subtotal + $shippingFee }}">₦{{ number_format($subtotal + $shippingFee, 2) }}</span>

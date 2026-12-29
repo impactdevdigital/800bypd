@@ -64,6 +64,23 @@ class Delivery
         return array_values(array_diff(NigerianStates::names(), $covered));
     }
 
+    /** States a customer can pick at checkout: every state when a zone covers "everywhere else", otherwise only the states the zones name. */
+    public static function checkoutStates(): array
+    {
+        if (static::nationwide()) {
+            return NigerianStates::names();
+        }
+        $named = array_merge(...array_map(fn ($z) => $z['states'], static::zones()) ?: [[]]);
+
+        return array_values(array_intersect(NigerianStates::names(), $named)) ?: NigerianStates::names();
+    }
+
+    /** WhatsApp link for customers outside the delivery areas, with a greeting already typed. */
+    public static function outsideAreaWhatsApp(): string
+    {
+        return 'https://wa.me/2348164254442?text=' . rawurlencode("Hello 800byPD! I'd like to order from outside " . static::areaNames() . '.');
+    }
+
     /** True when one zone covers "everywhere else", so the shop delivers to every state. */
     public static function nationwide(): bool
     {
