@@ -109,7 +109,7 @@
                         <div class="flex items-start gap-3">
                             <input type="checkbox" name="add_box" value="1" {{ old('add_box') ? 'checked' : '' }} onchange="updateBoxFee(this.checked)" class="mt-1 accent-[#7C3AED]">
                             <div>
-                                <p class="font-bold text-ink text-[14px]"><i class="bi bi-box2-heart-fill text-amber-500"></i> Add a Box</p>
+                                <p class="font-bold text-ink text-[14px]"><i class="bi bi-box2-heart-fill text-amber-500"></i> Add a Box <span class="font-semibold text-slate-400 text-[12px]">(Optional)</span></p>
                                 <p class="text-[12px] text-slate-500 mt-0.5">Have your order packed in an 800byPD box</p>
                             </div>
                         </div>
