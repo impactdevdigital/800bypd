@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>800byPD website launch flyer (simple)</title>
+<!--
+  Calmer version of the 800byPD launch flyer: one headline, three covers,
+  one line of products, one call to action. No prices.
+  Open with ?format=social (1080 x 1350) or ?format=a4 (A4 portrait, print).
+-->
+<style>
+  @font-face { font-family: 'Fredoka'; src: url('../../public/fonts/fredoka-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; }
+  @font-face { font-family: 'Plus Jakarta Sans'; src: url('../../public/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+  :root {
+    --ink: #312E81; --inkdeep: #1E1B4B; --grape: #7C3AED; --sun: #FACC15; --cream: #FFFDF9;
+    --h: 1350px; --hero: 810px; --art-top: 462px; --cta: 170px; --mid: 82px;
+  }
+  html.a4 { --h: 1527px; --hero: 900px; --art-top: 508px; --cta: 190px; --mid: 96px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d6ee; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink); }
+  .fun { font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; }
+
+  .flyer { width: 1080px; height: var(--h); position: relative; overflow: hidden; background: var(--cream); }
+
+  /* Top: indigo */
+  .hero { position: absolute; left: 0; right: 0; top: 0; height: var(--hero); background: var(--ink); color: #fff; overflow: hidden; text-align: center; }
+  .hero::before { content: ""; position: absolute; right: -170px; top: -190px; width: 620px; height: 620px; border-radius: 50%; background: var(--grape); opacity: .5; }
+  .hero::after { content: ""; position: absolute; left: -150px; bottom: -230px; width: 460px; height: 460px; border-radius: 50%; background: #A78BFA; opacity: .16; }
+
+  .brand { position: absolute; z-index: 2; left: 60px; top: 50px; display: flex; align-items: center; gap: 14px; text-align: left; }
+  .brand .tile { width: 56px; height: 56px; border-radius: 17px; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-size: 33px; font-weight: 700; transform: rotate(4deg); }
+  .brand .name { font-size: 32px; font-weight: 700; line-height: 1; }
+  .brand .name span { color: var(--sun); }
+  .brand .tag { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 700; color: #C7C3F5; margin-top: 6px; }
+
+  .copy { position: relative; z-index: 2; padding-top: 158px; }
+  html.a4 .copy { padding-top: 178px; }
+  .eyebrow { color: var(--sun); font-weight: 800; font-size: 16px; letter-spacing: .22em; text-transform: uppercase; }
+  h1 { font-size: 80px; line-height: 1; font-weight: 600; margin-top: 18px; letter-spacing: -.5px; }
+  html.a4 h1 { font-size: 84px; }
+  h1 em { font-style: normal; color: var(--sun); }
+  .lead { font-size: 21px; line-height: 1.5; color: #DCD8FF; margin: 22px auto 0; font-weight: 500; max-width: 700px; }
+
+  /* Three covers, spilling over the edge of the indigo */
+  .art { position: absolute; z-index: 3; left: 50%; top: var(--art-top); width: 760px; height: 470px; transform: translateX(-50%) scale(1.08); transform-origin: top center; }
+  html.a4 .art { transform: translateX(-50%) scale(1.16); }
+  .art img { position: absolute; border-radius: 18px; border: 7px solid #fff; object-fit: cover; box-shadow: 0 30px 56px -22px rgba(30,27,75,.6); }
+  .a-cards { width: 230px; height: 300px; left: 40px; top: 70px; transform: rotate(-8deg); }
+  .a-book { width: 300px; height: 392px; left: 230px; top: 0; transform: rotate(2deg); z-index: 2; }
+  .a-puzzle { width: 290px; height: 197px; right: 0; top: 214px; transform: rotate(6deg); z-index: 3; }
+
+  /* Middle: what we sell, in one line */
+  .middle { position: absolute; left: 60px; right: 60px; bottom: calc(var(--cta) + var(--mid)); text-align: center; }
+  .range { font-size: 31px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  .range i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--sun); margin: 0 14px; vertical-align: middle; position: relative; top: -2px; }
+  .facts { margin-top: 14px; font-size: 18px; font-weight: 600; color: #64748b; }
+  .facts b { color: var(--grape); font-weight: 800; margin: 0 10px; }
+  .spotify { margin-top: 18px; display: inline-flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 700; color: #15803d; }
+  .spotify .ico { width: 26px; height: 26px; border-radius: 50%; background: #1DB954; display: grid; place-items: center; }
+
+  /* Bottom: call to action */
+  .cta { position: absolute; left: 0; right: 0; bottom: 0; height: var(--cta); background: var(--inkdeep); color: #fff; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .cta .shop { font-size: 16px; font-weight: 700; color: #C7C3F5; letter-spacing: .16em; text-transform: uppercase; }
+  .url { display: block; margin-top: 6px; font-size: 52px; font-weight: 700; color: var(--sun); line-height: 1; }
+  .cta .contact { text-align: right; font-size: 16px; font-weight: 600; color: #DCD8FF; line-height: 1.55; }
+  .cta .contact b { color: #fff; font-size: 22px; }
+
+  @page { size: A4; margin: 0; }
+  @media print { html.a4 { zoom: 0.7351; } body { background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="flyer" id="flyer">
+  <section class="hero">
+    <div class="brand">
+      <div class="tile fun">8</div>
+      <div>
+        <div class="name fun">800BY<span>PD</span></div>
+        <div class="tag">Shaping Culture For Kids</div>
+      </div>
+    </div>
+    <div class="copy">
+      <div class="eyebrow">Our website is officially open</div>
+      <h1 class="fun">Faith-filled fun,<br>now <em>one click</em> away!</h1>
+      <p class="lead">Books, puzzles and activities by PD (Pelumi Dada) that help children know God and grow in wisdom.</p>
+    </div>
+  </section>
+
+  <div class="art">
+    <img class="a-cards" src="../../public/images/products/lg/affirmations_flashcards_cover.jpg" alt="Affirmations flashcards">
+    <img class="a-book" src="../../public/images/products/lg/kiki_labi_thank_you_cover.jpg" alt="Kiki and Labi Learn to Say Thank You">
+    <img class="a-puzzle" src="../../public/images/products/lg/easy_puzzle_1_cover.jpg" alt="Give Thanks jigsaw puzzle">
+  </div>
+
+  <section class="middle">
+    <div class="range fun">Jigsaw puzzles<i></i>Colouring books<i></i>Affirmation cards<i></i>Story books</div>
+    <div class="facts">For ages 3 and up<b>·</b>Delivery across Lagos</div>
+    <div class="spotify">
+      <span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M5 9.5c4.6-1.5 9.6-1.1 14 1.2"/><path d="M6 13.3c3.8-1.1 7.8-.8 11.3 1"/><path d="M7 16.8c2.9-.8 5.9-.6 8.5.7"/></svg></span>
+      Listen along: Affirmation Audios on Spotify
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <div class="shop">Shop now at</div>
+      <div class="url fun">800bypd.com</div>
+    </div>
+    <div class="contact">
+      Questions? Chat with us on WhatsApp<br>
+      <b>+234 816 425 4442</b>
+    </div>
+  </section>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get('format') === 'a4') document.documentElement.classList.add('a4');
+</script>
+</body>
+</html>

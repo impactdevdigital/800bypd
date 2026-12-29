@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>800byPD Admin Guide</title>
+<!-- Source for 800byPD-Admin-Guide.pdf. Build with: node build-guide.mjs (injects shots/shots.json, prints to PDF). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#312E81; --inkdeep:#1E1B4B; --grape:#7C3AED; --sun:#FACC15; --cream:#FFFDF9; --lilac:#F4F1FF; --peach:#FFF5E6; --blush:#FFF0F5; --mint:#ECFDF5; --slate:#475569; }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1f2937; background: #cfcbe6; font-size: 10.4pt; line-height: 1.5; }
+  .fun { font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; }
+
+  .page { width: 210mm; height: 297mm; background: var(--cream); position: relative; overflow: hidden; page-break-after: always; margin: 0 auto; padding: 22mm 16mm 18mm; }
+  @media screen { .page { margin: 10mm auto; box-shadow: 0 10px 40px rgba(0,0,0,.18); } }
+  .page:last-child { page-break-after: auto; }
+
+  /* running header / footer */
+  .ph { position: absolute; top: 0; left: 0; right: 0; height: 14mm; display: flex; align-items: center; justify-content: space-between; padding: 0 16mm; border-bottom: 1px solid #ece8fb; background: #fff; }
+  .ph .mini { display: flex; align-items: center; gap: 7px; font-family: 'Fredoka'; font-weight: 700; color: var(--ink); font-size: 12pt; }
+  .ph .mini i { width: 22px; height: 22px; border-radius: 7px; background: var(--sun); display: grid; place-items: center; font-style: normal; font-size: 12pt; transform: rotate(4deg); }
+  .ph .mini b { color: #F59E0B; font-weight: 700; }
+  .ph .sec { font-size: 8pt; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--grape); }
+  .pf { position: absolute; bottom: 0; left: 0; right: 0; height: 11mm; display: flex; align-items: center; justify-content: space-between; padding: 0 16mm; font-size: 8pt; color: #94a3b8; font-weight: 600; }
+  .pf .n { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 8.5pt; }
+
+  h1 { font-family: 'Fredoka'; font-weight: 600; color: var(--ink); font-size: 25pt; line-height: 1.05; letter-spacing: -.3px; }
+  h1 .num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--sun); color: var(--ink); font-size: 18pt; margin-right: 10px; transform: rotate(-4deg); vertical-align: 3px; }
+  h2 { font-family: 'Fredoka'; font-weight: 600; color: var(--ink); font-size: 14.5pt; margin: 5mm 0 2mm; }
+  .lead { font-size: 11.2pt; color: var(--slate); margin-top: 2.5mm; max-width: 165mm; }
+  p { margin-top: 2mm; }
+  strong, b { color: var(--inkdeep); font-weight: 700; }
+  .muted { color: #64748b; }
+
+  /* screenshot with numbered markers */
+  .fig { text-align: center; margin: 4mm 0 2mm; }
+  .shot { position: relative; display: inline-block; max-width: 100%; }
+  .shot img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #e6e1f7; box-shadow: 0 6px 18px -8px rgba(49,46,129,.35); background: #fff; }
+  .shot .mk.left { margin: -11px 0 0 -23px; } .shot .mk.right { margin: -11px 0 0 1px; } .shot .mk.top { margin: -23px 0 0 -11px; }
+  .shot .mk { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--grape); color: #fff; font-weight: 800; font-size: 9pt; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff, 0 4px 10px rgba(0,0,0,.25); }
+  .cap { font-size: 8.5pt; color: #94a3b8; font-weight: 600; margin-top: 1.5mm; }
+
+  ol.legend { list-style: none; counter-reset: lg; display: grid; gap: 2.2mm; margin-top: 3mm; }
+  ol.legend.cols { grid-template-columns: 1fr 1fr; column-gap: 7mm; }
+  ol.legend li { counter-increment: lg; position: relative; padding-left: 31px; }
+  ol.legend li::before { content: counter(lg); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--grape); color: #fff; font-weight: 800; font-size: 9pt; display: grid; place-items: center; }
+
+  ol.steps { list-style: none; counter-reset: st; display: grid; gap: 2.4mm; margin-top: 3mm; }
+  ol.steps li { counter-increment: st; position: relative; padding-left: 34px; }
+  ol.steps li::before { content: counter(st); position: absolute; left: 0; top: -1px; width: 24px; height: 24px; border-radius: 8px; background: var(--sun); color: var(--ink); font-family: 'Fredoka'; font-weight: 700; font-size: 11pt; display: grid; place-items: center; }
+
+  ul.dots { list-style: none; display: grid; gap: 1.6mm; margin-top: 2mm; }
+  ul.dots li { position: relative; padding-left: 16px; }
+  ul.dots li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--grape); }
+
+  .box { border-radius: 14px; padding: 4mm 5mm; margin-top: 4mm; }
+  .box h3 { font-family: 'Fredoka'; font-weight: 600; font-size: 12pt; color: var(--ink); margin-bottom: 1mm; display: flex; align-items: center; gap: 8px; }
+  .box h3 .ic { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-size: 11pt; flex: none; }
+  .tip { background: var(--lilac); border: 1.5px solid #e2d9fd; } .tip .ic { background: var(--grape); }
+  .warn { background: #FFF7ED; border: 1.5px solid #fed7aa; } .warn .ic { background: #EA580C; }
+  .good { background: var(--mint); border: 1.5px solid #bbf7d0; } .good .ic { background: #16A34A; }
+  .sunbox { background: #FEF9C3; border: 1.5px solid #fde68a; } .sunbox .ic { background: #CA8A04; }
+  code, .url { font-family: ui-monospace, Consolas, monospace; font-size: 9pt; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1px 6px; color: var(--grape); font-weight: 600; }
+
+  table.t { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 3mm; font-size: 9.6pt; border: 1px solid #e6e1f7; border-radius: 12px; overflow: hidden; background: #fff; }
+  table.t th { background: var(--ink); color: #fff; text-align: left; font-weight: 700; padding: 2.4mm 3mm; font-size: 8.6pt; letter-spacing: .04em; }
+  table.t td { padding: 2.3mm 3mm; border-top: 1px solid #eef0f5; vertical-align: top; }
+  table.t tr:nth-child(even) td { background: #FBFAFF; }
+  .pill { display: inline-block; font-size: 7.6pt; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .p-amber { background: #FEF3C7; color: #92400E; } .p-green { background: #DCFCE7; color: #166534; } .p-red { background: #FEE2E2; color: #991B1B; }
+  .p-grey { background: #F1F5F9; color: #334155; } .p-purple { background: #EDE9FE; color: #5B21B6; } .p-blue { background: #DBEAFE; color: #1E40AF; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 7mm; align-items: start; }
+
+  /* order journey */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 4mm; }
+  .flow .st { flex: 1; background: #fff; border: 1.5px solid #e6e1f7; border-radius: 14px; padding: 3mm 2.5mm; text-align: center; position: relative; }
+  .flow .st .pill { margin-bottom: 1.5mm; }
+  .flow .st small { display: block; font-size: 8.2pt; color: #64748b; line-height: 1.35; }
+  .flow .ar { width: 7mm; display: grid; place-items: center; color: var(--grape); font-weight: 800; font-size: 14pt; }
+  .flow .st .mail { position: absolute; top: -9px; right: -6px; background: var(--sun); color: var(--ink); font-size: 7pt; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+
+  /* cover */
+  .cover { background: var(--ink); color: #fff; padding: 0; }
+  .cover .c1 { position: absolute; right: -60mm; top: -50mm; width: 170mm; height: 170mm; border-radius: 50%; background: var(--grape); opacity: .6; }
+  .cover .c2 { position: absolute; left: -40mm; bottom: -60mm; width: 130mm; height: 130mm; border-radius: 50%; background: var(--sun); opacity: .14; }
+  .cover .dots { position: absolute; inset: 0; opacity: .14; background-image: radial-gradient(#FACC15 1.4px, transparent 1.6px); background-size: 9mm 9mm; }
+  .cover .in { position: relative; z-index: 2; padding: 22mm 18mm; height: 100%; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .tile { width: 54px; height: 54px; border-radius: 17px; background: var(--sun); color: var(--ink); display: grid; place-items: center; font-family: 'Fredoka'; font-size: 30pt; font-weight: 700; transform: rotate(4deg); }
+  .brand .name { font-family: 'Fredoka'; font-size: 27pt; font-weight: 700; line-height: 1; }
+  .brand .name span { color: var(--sun); }
+  .brand .tag { font-size: 7.5pt; letter-spacing: .26em; text-transform: uppercase; font-weight: 700; color: #C7C3F5; margin-top: 5px; }
+  .cover .kick { margin-top: 30mm; color: var(--sun); font-weight: 800; letter-spacing: .22em; text-transform: uppercase; font-size: 10pt; }
+  .cover h1 { color: #fff; font-size: 58pt; line-height: .95; margin-top: 4mm; font-weight: 600; }
+  .cover h1 em { font-style: normal; color: var(--sun); }
+  .cover .sub { font-size: 13.5pt; color: #DCD8FF; margin-top: 7mm; max-width: 108mm; line-height: 1.5; }
+  .cover .collage { position: absolute; right: 14mm; bottom: 58mm; width: 120mm; height: 105mm; z-index: 2; }
+  .cover .collage img { position: absolute; border-radius: 12px; border: 5px solid #fff; box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); object-fit: cover; }
+  .cover .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; color: #C7C3F5; font-weight: 600; }
+  .cover .bottom b { color: #fff; }
+  .credit { display:flex; align-items:center; gap:3mm; margin-top:6mm; padding-top:4mm; border-top:1px solid rgba(214,169,61,.45); font-size:8.6pt; color:#C7C3F5; letter-spacing:.04em; }
+  .credit .crown { width:7mm; height:7mm; border-radius:50%; background:#2f2468; border:1px solid #d6a93d; display:grid; place-items:center; color:#d6a93d; font-size:9pt; }
+  .credit b { color:#d6a93d; letter-spacing:.14em; }
+  .built { display:flex; gap:4mm; align-items:center; margin-top:5mm; background:#2f2468; color:#fff; border-radius:4mm; padding:4.5mm 6mm; border-left:2mm solid #d6a93d; }
+  .built .crown { font-size:16pt; color:#d6a93d; }
+  .built b { color:#d6a93d; }
+
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 8mm; margin-top: 4mm; }
+  .toc a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--inkdeep); font-weight: 700; background: #fff; border: 1px solid #ece8fb; border-radius: 12px; padding: 2.4mm 3.5mm; font-size: 10pt; }
+  .toc a .n { width: 24px; height: 24px; border-radius: 8px; background: var(--lilac); color: var(--grape); display: grid; place-items: center; font-family: 'Fredoka'; font-size: 10.5pt; flex: none; }
+  .toc a .pg { margin-left: auto; color: #94a3b8; font-size: 9pt; }
+
+  .qa { display: grid; gap: 3mm; margin-top: 4mm; }
+  .qa div { background: #fff; border: 1px solid #ece8fb; border-radius: 12px; padding: 3mm 4mm; }
+  .qa div b { display: block; color: var(--ink); font-size: 10.4pt; margin-bottom: .6mm; }
+  .qa div span { color: #475569; font-size: 9.8pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<section class="page cover">
+  <div class="c1"></div><div class="c2"></div><div class="dots"></div>
+  <div class="in">
+    <div class="brand">
+      <div class="tile">8</div>
+      <div><div class="name">800BY<span>PD</span></div><div class="tag">Shaping Culture For Kids</div></div>
+    </div>
+    <div class="kick">For admins and staff</div>
+    <h1 class="fun">Admin<br><em>Guide</em></h1>
+    <p class="sub">Everything you need to run the 800byPD online shop, explained step by step with pictures: orders, payments, products, bundles and settings.</p>
+    <div class="collage">
+      <img src="../../public/images/products/lg/kiki_labi_thank_you_cover.jpg" style="width:56mm;height:74mm;right:4mm;top:0;transform:rotate(6deg);z-index:3">
+      <img src="../../public/images/products/sm/affirmations_flashcards_cover.jpg" style="width:44mm;height:58mm;left:6mm;top:12mm;transform:rotate(-8deg);z-index:2">
+      <img src="../../public/images/products/sm/easy_puzzle_1_cover.jpg" style="width:66mm;height:44mm;left:16mm;top:58mm;transform:rotate(-3deg);z-index:4">
+      <img src="../../public/images/products/sm/psalm_23_colouring_book_cover.jpg" style="width:38mm;height:50mm;right:0;top:56mm;transform:rotate(9deg);z-index:1">
+    </div>
+    <div class="bottom">
+      <div><b>800bypd.com/admin</b><br>Version 1, December 2026</div>
+      <div style="text-align:right">Questions about the shop?<br><b>WhatsApp +234 816 425 4442</b></div>
+    </div>
+    <div class="credit"><span class="crown">&#9813;</span><span>Prepared by <b>IMPACTDEV</b> · Digital Solutions for Business Kings</span></div>
+  </div>
+</section>
+
+<!-- ================= WELCOME ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">Welcome</div></div>
+  <h1 class="fun">Welcome to your shop's control room</h1>
+  <p class="lead">The admin area is where you see your sales, approve bank transfers, pack and dispatch orders, and keep products, bundles and prices up to date. You don't need any technical knowledge: if you can use WhatsApp, you can use this.</p>
+
+  <div class="box sunbox">
+    <h3><span class="ic">&#9733;</span>Your 5-minute daily routine</h3>
+    <ol class="steps">
+      <li><b>Open Orders &amp; Payment Receipts.</b> Approve any bank transfers that you can see in your bank account (page 10).</li>
+      <li><b>Pack the paid orders</b> marked <span class="pill p-blue">Processing</span>. Print the packing slip to help (page 12).</li>
+      <li><b>Mark sent orders as Dispatched</b> and add the courier or tracking details for the customer (page 13).</li>
+      <li><b>Mark orders as Delivered</b> once they arrive. The customer gets an email each time.</li>
+      <li><b>Glance at the Dashboard</b> and send a friendly WhatsApp to anyone who started checkout but didn't pay (page 8).</li>
+    </ol>
+  </div>
+
+  <h2>What's inside</h2>
+  <div class="toc">
+    <a><span class="n">1</span>Logging in<span class="pg">3</span></a>
+    <a><span class="n">2</span>Getting around<span class="pg">4</span></a>
+    <a><span class="n">3</span>The Dashboard<span class="pg">5</span></a>
+    <a><span class="n">4</span>How an order moves<span class="pg">9</span></a>
+    <a><span class="n">5</span>Approving bank transfers<span class="pg">10</span></a>
+    <a><span class="n">6</span>Order details and packing<span class="pg">11</span></a>
+    <a><span class="n">7</span>Updating delivery status<span class="pg">13</span></a>
+    <a><span class="n">8</span>Emails the shop sends for you<span class="pg">14</span></a>
+    <a><span class="n">9</span>Products<span class="pg">15</span></a>
+    <a><span class="n">10</span>Categories<span class="pg">18</span></a>
+    <a><span class="n">11</span>Bundles<span class="pg">19</span></a>
+    <a><span class="n">12</span>Checkout settings<span class="pg">21</span></a>
+    <a><span class="n">13</span>Staff logins<span class="pg">23</span></a>
+    <a><span class="n">14</span>Quick answers<span class="pg">24</span></a>
+  </div>
+
+  <div class="box tip">
+    <h3><span class="ic">i</span>About the pictures</h3>
+    The screenshots in this guide use sample orders and made-up customers (such as "Ada Example"), so the names and numbers will be different from what you see in your real shop. Purple numbered circles on each picture match the numbered notes underneath it.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">2</span></div>
+</section>
+
+<!-- ================= LOGGING IN ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">1 · Logging in</div></div>
+  <h1 class="fun"><span class="num">1</span>Logging in</h1>
+  <p class="lead">You log in on the shop's normal login page with your admin email and password. The website knows you're an admin and shows you the admin menu.</p>
+  <div class="fig"><figure class="shot" data-shot="login" style="width:78%"></figure></div>
+  <ol class="legend">
+    <li>Go to <span class="url">800bypd.com</span>, tap <b>Log In</b> at the top right and type your <b>admin email address</b>.</li>
+    <li>Type your <b>password</b>. Tick "Remember me" only on your own phone or computer.</li>
+    <li>Tap <b>Log In</b>. You'll now see your name at the top of the shop instead of "Log In".</li>
+  </ol>
+  <div class="split" style="margin-top:4mm">
+    <div>
+      <h2 style="margin-top:0">Opening the admin</h2>
+      <ol class="legend" style="counter-reset: lg 3">
+        <li>Hover over (or tap) <b>your name</b> at the top right.</li>
+        <li>Choose <b>Overview Dashboard</b>. You can also type <span class="url">800bypd.com/admin</span> straight into your browser.</li>
+      </ol>
+      <p class="muted" style="font-size:9.4pt;margin-top:3mm">On a phone, tap the menu button (three lines) and choose <b>Admin Overview Dashboard</b>. To log out, use <b>Log Out</b> in the same menu.</p>
+    </div>
+    <div class="fig" style="margin:0"><figure class="shot" data-shot="menu" data-start="4"></figure></div>
+  </div>
+  <div class="box warn">
+    <h3><span class="ic">!</span>Keep the admin safe</h3>
+    Never share your password, even with staff: give each person their own login instead (page 23). Always log out when you use a shared or borrowed device.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">3</span></div>
+</section>
+
+<!-- ================= GETTING AROUND ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">2 · Getting around</div></div>
+  <h1 class="fun"><span class="num">2</span>Getting around</h1>
+  <p class="lead">Every admin page has the same top area: quick buttons on the right and a row of tabs underneath to move between sections.</p>
+  <div class="fig"><figure class="shot" data-shot="admin-top"></figure></div>
+  <ol class="legend cols">
+    <li><b>Add New Product</b>: a shortcut to add a product.</li>
+    <li><b>Orders &amp; Receipts</b>: the red number shows how many payments are waiting for you.</li>
+    <li><b>Public Storefront</b>: see the shop exactly as customers see it.</li>
+    <li><b>The tabs</b>: tap one to open that section.</li>
+  </ol>
+  <h2>What each tab is for</h2>
+  <table class="t">
+    <tr><th style="width:34%">Tab</th><th>Use it to</th><th style="width:10%">Page</th></tr>
+    <tr><td><b>Dashboard Overview</b></td><td>See sales, visitors, best sellers and who needs a follow-up.</td><td>5</td></tr>
+    <tr><td><b>Orders &amp; Payment Receipts</b></td><td>See every order, approve bank transfers and update delivery status.</td><td>9 to 14</td></tr>
+    <tr><td><b>Product Catalog Management</b></td><td>Add, edit or hide products, and change prices and stock.</td><td>15</td></tr>
+    <tr><td><b>Category Management</b></td><td>Manage the shop's sections, such as Jigsaw Puzzles or Colouring Books.</td><td>18</td></tr>
+    <tr><td><b>Product Bundles</b></td><td>Manage ready-made boxes such as The 800 Bundle and The Adventure Bundle.</td><td>19</td></tr>
+    <tr><td><b>Checkout Settings</b></td><td>Set the minimum box size, delivery zones and fees, pre-order mode and currencies.</td><td>21</td></tr>
+    <tr><td><b>Admin &amp; Staff Logins</b></td><td>Create and remove logins for your team (Main Admin only).</td><td>23</td></tr>
+  </table>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Works on your phone too</h3>
+    The admin works in any phone browser. On a small screen the tabs scroll sideways: swipe the tab row left to see them all.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">4</span></div>
+</section>
+
+<!-- ================= DASHBOARD 1 ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">3 · The Dashboard</div></div>
+  <h1 class="fun"><span class="num">3</span>The Dashboard</h1>
+  <p class="lead">The Dashboard is the first page you see. It answers three questions: how are sales going, where do visitors come from, and who needs your attention?</p>
+  <h2>The headline numbers</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-kpis"></figure></div>
+  <ol class="legend">
+    <li><b>Date range</b>: switch between the last 7 days, 30 days, 90 days or 12 months. Every number and chart on the page follows this choice.</li>
+    <li><b>Revenue (paid)</b>: money from paid orders in that period. Underneath, it compares with the period before (for example "up 20%").</li>
+    <li><b>Awaiting your approval</b>: bank transfers waiting for you to check. Clear this every day.</li>
+    <li><b>Abandoned carts</b>: shoppers who put items in their box but left without ordering.</li>
+    <li><b>Unpaid checkouts</b>: customers who filled in checkout but didn't finish paying by card. These are worth a friendly follow-up.</li>
+  </ol>
+  <table class="t" style="margin-top:4mm">
+    <tr><th style="width:30%">Other cards</th><th>What they mean</th></tr>
+    <tr><td><b>Paid orders</b></td><td>How many orders were paid in the period.</td></tr>
+    <tr><td><b>Average order value</b></td><td>The average amount a customer spends per order.</td></tr>
+    <tr><td><b>All-time revenue</b></td><td>Everything the shop has taken since it opened, with the number of products currently live.</td></tr>
+    <tr><td><b>Shopping right now</b></td><td>Carts that were active in the last hour.</td></tr>
+  </table>
+  <p class="muted" style="font-size:9.2pt;margin-top:3mm">Money figures only count <b>paid</b> orders, so unpaid or cancelled orders never inflate your sales. All times are Lagos time.</p>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">5</span></div>
+</section>
+
+<!-- ================= DASHBOARD 2 ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">3 · The Dashboard</div></div>
+  <h2 style="margin-top:0">Sales charts</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-charts"></figure></div>
+  <p><b>Revenue per day</b> and <b>Paid orders per day</b> show your busy days at a glance. Look for spikes after an Instagram post, a WhatsApp broadcast or a flyer, so you know what works.</p>
+  <h2>Visitors</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-visitors" style="width:92%"></figure></div>
+  <table class="t">
+    <tr><th style="width:26%">Number</th><th>What it means</th></tr>
+    <tr><td><b>Visitors</b></td><td>Different people who visited the shop.</td></tr>
+    <tr><td><b>Page views</b></td><td>Total pages opened, and how many pages people look at per visit.</td></tr>
+    <tr><td><b>Visits</b></td><td>Browsing sessions. One person coming back tomorrow counts as a new visit.</td></tr>
+    <tr><td><b>Conversion rate</b></td><td>The share of visits that ended in a paid order. Small numbers are normal: 1% to 3% is healthy for most shops.</td></tr>
+  </table>
+  <div class="box good">
+    <h3><span class="ic">&#10003;</span>Private by design</h3>
+    Visitors are counted by the website itself, without cookies and without storing anyone's IP address. Search engine robots and logged-in staff are left out, so your own visits never inflate the numbers.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">6</span></div>
+</section>
+
+<!-- ================= DASHBOARD 3 ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">3 · The Dashboard</div></div>
+  <h2 style="margin-top:0">Where shoppers come from, and where they stop</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-funnel"></figure></div>
+  <ol class="legend">
+    <li><b>Shopping funnel</b>: how far visits get, step by step, from visiting the shop to paying. A big drop between two steps shows where people give up.</li>
+    <li><b>Where visitors come from</b>: Instagram, WhatsApp, Google, Facebook and so on, plus the split between phones and computers.</li>
+    <li><b>The tracking tip</b>: see the box below for how to track each post or flyer.</li>
+  </ol>
+  <div class="box sunbox">
+    <h3><span class="ic">&#9733;</span>Track every post, link and flyer</h3>
+    Add a short tag to the end of any link you share. The Dashboard will then show exactly how many visitors each one brought.
+    <table class="t" style="margin-top:2.5mm">
+      <tr><th style="width:50%">Where you share it</th><th>Link to use</th></tr>
+      <tr><td>Instagram bio or post</td><td><span class="url">800bypd.com/?utm_source=instagram</span></td></tr>
+      <tr><td>WhatsApp status or broadcast</td><td><span class="url">800bypd.com/?utm_source=whatsapp</span></td></tr>
+      <tr><td>Printed flyer or QR code</td><td><span class="url">800bypd.com/?utm_source=flyer</span></td></tr>
+    </table>
+  </div>
+  <h2>Popular pages and products</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-popular" style="width:74%"></figure></div>
+  <p>Compare <b>Views</b> with <b>Sold</b> in "Most viewed products". A product that many people look at but few buy may need a clearer photo, a better description or a price check.</p>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">7</span></div>
+</section>
+
+<!-- ================= DASHBOARD 4 ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">3 · The Dashboard</div></div>
+  <h2 style="margin-top:0">Who needs a follow-up</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-followup" data-fix='{"0":[3.4,12.5,"left"]}'></figure></div>
+  <ol class="legend">
+    <li><b>Abandoned carts</b>: items left in a box with no order and no activity for over an hour. Contact details only show if the shopper was logged in, which is one good reason to encourage customers to create an account.</li>
+    <li><b>Unpaid card checkouts</b>: these customers gave their phone and email at checkout, so you can reach them. A short, friendly WhatsApp ("Hi, did you have any trouble paying?") often saves the sale. The shop also emails them reminders automatically (page 14).</li>
+  </ol>
+  <h2>Best sellers and sales</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-sales"></figure></div>
+  <p>See your best-selling products and bundles, how many optional boxes were added, which states you sell to, and how customers pay (card through Paystack or bank transfer).</p>
+  <h2>Latest orders</h2>
+  <div class="fig"><figure class="shot" data-shot="dash-latest" data-fix='{"1":[96.8,36,"right"]}' style="width:90%"></figure></div>
+  <ol class="legend cols">
+    <li><b>Search</b> by order number or customer name.</li>
+    <li><b>Manage</b> opens the full order (page 11).</li>
+  </ol>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">8</span></div>
+</section>
+
+<!-- ================= ORDER JOURNEY ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">4 · How an order moves</div></div>
+  <h1 class="fun"><span class="num">4</span>How an order moves</h1>
+  <p class="lead">Every order has two labels: a <b>payment status</b> (has the money arrived?) and a <b>delivery status</b> (where is the parcel?). Here's the normal journey.</p>
+  <div class="flow">
+    <div class="st"><span class="pill p-grey">Pending</span><small>Customer places the order. Waiting for payment.</small><span class="mail">Email</span></div>
+    <div class="ar">&#8250;</div>
+    <div class="st"><span class="pill p-blue">Processing</span><small>Paid. Happens by itself for card payments, or when you approve a transfer.</small><span class="mail">Email</span></div>
+    <div class="ar">&#8250;</div>
+    <div class="st"><span class="pill p-purple">Dispatched</span><small>You've sent it. You set this yourself.</small><span class="mail">Email</span></div>
+    <div class="ar">&#8250;</div>
+    <div class="st"><span class="pill p-green">Delivered</span><small>The customer has it. You set this yourself.</small><span class="mail">Email</span></div>
+  </div>
+  <p class="muted" style="font-size:9pt;margin-top:2.5mm;text-align:center">A yellow "Email" tag means the customer is emailed automatically at that step. An order can be <span class="pill p-red">Cancelled</span> at any point, which also emails the customer.</p>
+
+  <h2>Delivery status</h2>
+  <table class="t">
+    <tr><th style="width:22%">Status</th><th>Meaning</th><th style="width:26%">Who sets it</th></tr>
+    <tr><td><span class="pill p-grey">Pending</span></td><td>New order, not paid or approved yet.</td><td>Automatic</td></tr>
+    <tr><td><span class="pill p-blue">Processing</span></td><td>Paid and ready for you to prepare and pack.</td><td>Automatic when paid</td></tr>
+    <tr><td><span class="pill p-purple">Dispatched</span></td><td>On its way to the customer.</td><td>You</td></tr>
+    <tr><td><span class="pill p-green">Delivered</span></td><td>Received by the customer.</td><td>You</td></tr>
+    <tr><td><span class="pill p-red">Cancelled</span></td><td>Will not be sent.</td><td>You, or rejecting a transfer</td></tr>
+  </table>
+  <h2>Payment status</h2>
+  <table class="t">
+    <tr><th style="width:32%">Status</th><th>Meaning</th></tr>
+    <tr><td><span class="pill p-amber">Unpaid</span></td><td>The customer chose card but hasn't finished paying. The shop sends reminders for you.</td></tr>
+    <tr><td><span class="pill p-amber">Pending verification</span></td><td>The customer paid by bank transfer and uploaded a receipt. <b>You need to check it.</b></td></tr>
+    <tr><td><span class="pill p-green">Paid</span></td><td>Money received. Go ahead and pack.</td></tr>
+    <tr><td><span class="pill p-red">Failed</span></td><td>You rejected the bank transfer, so the order was cancelled.</td></tr>
+  </table>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Pre-orders</h3>
+    While pre-order mode is on, every order is labelled <span class="pill p-amber">Pre-order</span> and the customer is told it will be processed within <b>10 working days</b> of payment, then delivered. You can change this in Checkout Settings (page 21).
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">9</span></div>
+</section>
+
+<!-- ================= BANK TRANSFERS ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">5 · Approving bank transfers</div></div>
+  <h1 class="fun"><span class="num">5</span>Approving bank transfers</h1>
+  <p class="lead">Card payments through Paystack are confirmed automatically. Bank transfers need a quick check from you, because only you can see your bank account.</p>
+  <div class="fig"><figure class="shot" data-shot="orders-queue" data-fix='{"3":[13.6,87.5,"right"]}'></figure></div>
+  <ol class="legend cols">
+    <li><b>View Receipt Proof</b>: the screenshot the customer uploaded.</li>
+    <li><b>Approve</b>: confirms the payment.</li>
+    <li><b>Reject</b>: cancels the order.</li>
+    <li><b>View full order</b>: all the details, plus WhatsApp.</li>
+  </ol>
+  <h2>Step by step</h2>
+  <ol class="steps">
+    <li>Open <b>Orders &amp; Payment Receipts</b>. Transfers waiting for you are listed at the top, in the <b>Bank Transfer Receipt Verification Queue</b>.</li>
+    <li>Tap <b>View Receipt Proof</b> to see the customer's receipt, and note the amount and the order number.</li>
+    <li>Open <b>your bank app</b> and check that the money has really arrived, for the right amount.</li>
+    <li>Tap <b>Approve</b>. The order becomes <span class="pill p-green">Paid</span> and <span class="pill p-blue">Processing</span>, the customer is emailed a payment confirmation and the shop gets a copy.</li>
+    <li>If the money hasn't arrived yet, wait, or message the customer from <b>View full order</b>. Only tap <b>Reject</b> when you're sure: the order is cancelled and the customer is emailed.</li>
+  </ol>
+  <div class="box warn">
+    <h3><span class="ic">!</span>A receipt picture is not proof of payment</h3>
+    Screenshots can be edited or sent before a transfer fails. Always approve based on what you see in your bank account, never on the receipt image alone.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">10</span></div>
+</section>
+
+<!-- ================= ORDER DETAILS ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">6 · Order details and packing</div></div>
+  <h1 class="fun"><span class="num">6</span>Order details and packing</h1>
+  <p class="lead">Tap <b>View full order</b> (or <b>Manage</b> on the Dashboard) to open everything about one order on a single page.</p>
+  <div class="fig"><figure class="shot" data-shot="order-detail" style="width:84%"></figure></div>
+  <ol class="legend cols">
+    <li><b>Print packing slip</b>: a clean printout of the order to pack from (next page).</li>
+    <li><b>Delivery status</b>: change it here or in the orders list (page 13).</li>
+    <li><b>What to pack</b>: every item and quantity. For bundles it shows the exact version chosen (such as "6-Piece Puzzles + Small Cards") and everything inside it.</li>
+    <li><b>WhatsApp customer</b>: opens a WhatsApp chat with the customer straight away. You can also tap the phone number or email.</li>
+    <li><b>Approve payment / Reject</b>: only appears for bank transfers waiting for a check, with the customer's receipt above it.</li>
+  </ol>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">11</span></div>
+</section>
+
+<!-- ================= PACKING ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">6 · Order details and packing</div></div>
+  <h2 style="margin-top:0">Packing an order</h2>
+  <div class="box tip" style="margin-top:2mm">
+    <h3><span class="ic">&#10003;</span>Packing checklist</h3>
+    <ul class="dots">
+      <li>Only pack orders that are <span class="pill p-green">Paid</span> (delivery status <span class="pill p-blue">Processing</span>).</li>
+      <li>Tick off each item from "What to pack". For bundles, check the version and every item inside it.</li>
+      <li>Check the delivery address and the delivery zone the customer chose (Lagos Island or Lagos Mainland).</li>
+      <li>Add the box if the customer chose box packaging.</li>
+      <li>Pre-orders: aim to send within the processing time shown on the order (currently 10 working days).</li>
+    </ul>
+  </div>
+  <h2>The packing slip</h2>
+  <p>Tap <b>Print packing slip</b> at the top of an order. Your phone or computer opens its normal print window: choose your printer, or choose <b>Save as PDF</b> to keep a copy. Buttons and menus are left out, so the printout is tidy enough to put inside the parcel.</p>
+  <div class="fig"><figure class="shot" style="width:88%"><img src="shots/packing-slip-crop.png" alt="Packing slip"></figure><div class="cap">A packing slip for a bundle order: items, quantities, customer and delivery address on one page.</div></div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">12</span></div>
+</section>
+
+<!-- ================= DELIVERY STATUS ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">7 · Updating delivery status</div></div>
+  <h1 class="fun"><span class="num">7</span>Updating delivery status</h1>
+  <p class="lead">Keep customers in the loop by updating each order as it moves. The shop writes and sends the emails for you.</p>
+  <div class="fig"><figure class="shot" data-shot="orders-all" style="width:94%"></figure></div>
+  <ol class="legend cols">
+    <li><b>Payment status</b>: has the money arrived?</li>
+    <li><b>Delivery status</b>: tap to change it.</li>
+  </ol>
+  <h2>Marking an order as Dispatched</h2>
+  <ol class="steps">
+    <li>In <b>All Store Customer Orders</b> (or on the order's own page), tap the delivery status box and choose <b>Dispatched</b>.</li>
+    <li>A box asks: <i>"Mark this order as Dispatched and email the customer?"</i> Tap <b>OK</b>.</li>
+    <li>A second box lets you add delivery details for the email, such as the <b>courier name, tracking number or expected day</b>. Type them, or leave it blank, and tap <b>OK</b>.</li>
+    <li>Done. The status is saved and the customer receives a "your order is on its way" email.</li>
+  </ol>
+  <table class="t" style="margin-top:4mm">
+    <tr><th style="width:24%">You choose</th><th>What happens</th></tr>
+    <tr><td><span class="pill p-green">Delivered</span></td><td>Asks you to confirm, then emails the customer that their order has arrived.</td></tr>
+    <tr><td><span class="pill p-red">Cancelled</span></td><td>Asks you to confirm, lets you add a reason for the email, then emails the customer.</td></tr>
+    <tr><td><span class="pill p-grey">Pending</span> or <span class="pill p-blue">Processing</span></td><td>Saves straight away. No email is sent.</td></tr>
+  </table>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Changed your mind?</h3>
+    Tap <b>Cancel</b> on any of the pop-up boxes and nothing changes: the order keeps its old status and no email is sent.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">12</span></div>
+</section>
+
+<!-- ================= EMAILS ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">8 · Emails</div></div>
+  <h1 class="fun"><span class="num">8</span>Emails the shop sends for you</h1>
+  <p class="lead">You never have to write order emails by hand. Here's every email the shop sends, who gets it and when.</p>
+  <table class="t">
+    <tr><th style="width:25%">Email</th><th style="width:22%">Sent to</th><th>When</th></tr>
+    <tr><td><b>Order received</b></td><td>Customer, and the shop as a new-order alert</td><td>As soon as an order is placed at checkout.</td></tr>
+    <tr><td><b>Payment confirmed</b></td><td>Customer, and a copy to the shop</td><td>When a card payment goes through, or when you approve a bank transfer.</td></tr>
+    <tr><td><b>Payment reminder</b></td><td>Customer</td><td>When a card checkout is still unpaid 1 hour later, and once more after 24 hours. At most two reminders, and none after 3 days.</td></tr>
+    <tr><td><b>On its way</b></td><td>Customer</td><td>When you mark the order Dispatched, including any delivery details you typed.</td></tr>
+    <tr><td><b>Delivered</b></td><td>Customer</td><td>When you mark the order Delivered.</td></tr>
+    <tr><td><b>Order cancelled</b></td><td>Customer</td><td>When you mark the order Cancelled, including any reason you typed.</td></tr>
+    <tr><td><b>Transfer not confirmed</b></td><td>Customer</td><td>When you reject a bank transfer.</td></tr>
+  </table>
+  <div class="box good">
+    <h3><span class="ic">&#10003;</span>Payments that "went missing" are caught for you</h3>
+    Sometimes a customer pays by card but closes the page before coming back to the shop. Before sending each reminder, the shop checks with Paystack. If the money did go through, the order is marked <span class="pill p-green">Paid</span> automatically and no reminder is sent.
+  </div>
+  <div class="box tip">
+    <h3><span class="ic">i</span>New-order alerts</h3>
+    The shop's copies of these emails go to the shop's order email address. If you'd like alerts to go to a different address, or to more than one person, ask your website team to change it.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">13</span></div>
+</section>
+
+<!-- ================= PRODUCTS 1 ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">9 · Products</div></div>
+  <h1 class="fun"><span class="num">9</span>Products</h1>
+  <p class="lead">The <b>Product Catalog Management</b> tab lists everything in the shop. You can find, hide, edit or add products from here.</p>
+  <div class="fig"><figure class="shot" data-shot="products-list"></figure></div>
+  <ol class="legend">
+    <li><b>Search</b> by product name or SKU (product code), or pick a category and tap <b>Filter</b>.</li>
+    <li><b>Status switch</b>: green means the product is live in the shop. Switch it off to hide it straight away, for example when it's sold out, without losing anything.</li>
+    <li><b>Featured</b>: featured products appear in the bestseller banner on the homepage. Turn this on or off in the product's edit page.</li>
+    <li><b>Edit</b>: change the name, price, stock, photo, description or options. The red bin next to it deletes the product.</li>
+  </ol>
+  <div class="box warn">
+    <h3><span class="ic">!</span>Hide rather than delete</h3>
+    Deleting a product is permanent and can't be undone (past orders keep the product's name, but the product itself is gone). If you might sell it again, switch it off instead.
+  </div>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Changing a price</h3>
+    Tap <b>Edit</b>, change the price, then <b>Save Changes</b>. The new price shows in the shop immediately. Remember that <b>bundle prices are set separately</b>, so check any bundle that contains the product too (page 19).
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">14</span></div>
+</section>
+
+<!-- ================= PRODUCTS 2 ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">9 · Products</div></div>
+  <h2 style="margin-top:0">Adding or editing a product</h2>
+  <p>Tap <b>Add New Product</b> to create one, or <b>Edit</b> on an existing product. Both use the same form. The top part holds the basics:</p>
+  <div class="fig"><figure class="shot" data-shot="product-form-top" style="width:92%"></figure></div>
+  <ol class="legend">
+    <li><b>Title and category</b>: the name customers see, and which shop section it sits in.</li>
+    <li><b>Price</b> in Naira. <b>Sale Price</b> is optional: fill it in only when the product is on offer.</li>
+    <li><b>Total stock quantity</b>: how many you have.</li>
+    <li><b>Items in this set</b>: 1 for a single item. For a set, how many items it holds (3 for a 3-puzzle set). This counts towards the customer's minimum box size and bundle item counts.</li>
+    <li><b>Image</b>: the cover photo (required when adding a product). A clear, bright, square-ish photo works best.</li>
+  </ol>
+  <div class="box sunbox">
+    <h3><span class="ic">&#9733;</span>Adding a new product in 4 steps</h3>
+    <ol class="steps">
+      <li>Tap <b>Add New Product</b> (top right of any admin page).</li>
+      <li>Fill in the title, category, price, stock and description, and choose a cover photo.</li>
+      <li>Add variations if it comes in sizes or levels (next page).</li>
+      <li>Tap <b>Save &amp; Publish Product</b>. It appears in the shop straight away.</li>
+    </ol>
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">16</span></div>
+</section>
+
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">9 · Products</div></div>
+  <h2 style="margin-top:0">Description, options and saving</h2>
+  <p>Further down the same form:</p>
+  <div class="fig"><figure class="shot" data-shot="product-form-bottom" data-start="6" style="width:90%"></figure></div>
+  <ol class="legend" style="counter-reset: lg 5">
+    <li><b>Description</b>: leave a blank line to start a new paragraph. Start a line with "- " (a dash and a space) to make a bullet point.</li>
+    <li><b>Variations</b>: for options like flashcard sizes or puzzle difficulty. Use the quick buttons (<b>Flashcard Sizes</b>, <b>Puzzle Difficulties</b>) or <b>Add Variation</b>. Each option has its own name, price and stock. The bin icon removes an option.</li>
+    <li><b>Feature on Homepage</b>: show it in the bestseller banner on the homepage.</li>
+    <li><b>Active in Storefront Catalog</b>: untick to hide the product from the shop.</li>
+    <li><b>Save Changes</b>: called <b>Save &amp; Publish Product</b> when you're adding a new one.</li>
+  </ol>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">17</span></div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">10 · Categories</div></div>
+  <h1 class="fun"><span class="num">10</span>Categories</h1>
+  <p class="lead">Categories are the sections of the shop, such as Jigsaw Puzzles, Colouring Books, Flashcards and Storybooks. Customers use them to browse.</p>
+  <div class="fig"><figure class="shot" data-shot="categories"></figure></div>
+  <ol class="legend">
+    <li><b>Add New Category</b>: type a name and tap <b>Save Category</b>. The web address part (URL slug) is filled in for you if you leave it empty.</li>
+    <li><b>Visible on Store</b>: switch a whole section off to hide it from the shop menus, for example while it's empty.</li>
+    <li><b>In Use</b>: a category that still has products can't be deleted. Move its products to another category first, or simply switch the category off.</li>
+  </ol>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Good to know</h3>
+    Renaming a category with <b>Edit</b> updates it everywhere in the shop at once. Keep names short and clear so they fit nicely in the menu on phones.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">16</span></div>
+</section>
+
+<!-- ================= BUNDLES ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">11 · Bundles</div></div>
+  <h1 class="fun"><span class="num">11</span>Bundles</h1>
+  <p class="lead">Bundles are ready-made boxes of several products at a special price, such as <b>The 800 Bundle</b> and <b>The Adventure Bundle</b>.</p>
+  <div class="fig"><figure class="shot" data-shot="bundles-list" style="width:84%"></figure></div>
+  <ol class="legend">
+    <li><b>Active on Store</b>: the bundle is live in the shop.</li>
+    <li><b>Price</b>: the bundle price, the normal price crossed out and the saving, all worked out for you.</li>
+    <li><b>Edit Bundle</b>: change what's inside, the price, the badge or the picture. The red bin deletes the bundle.</li>
+  </ol>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Bundles with versions</h3>
+    The Adventure Bundle comes in four versions. Each version is its own entry with the same name and a different <b>badge</b> (such as "6-Piece Puzzles + Large Cards"). Customers pick the version they want, and the order shows exactly which one to pack.
+  </div>
+  <div class="box sunbox">
+    <h3><span class="ic">&#9733;</span>Creating a new bundle</h3>
+    Tap <b>Create New Bundle</b> at the top of the Product Bundles tab, then fill in the same form shown on the next page.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">19</span></div>
+</section>
+
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">11 · Bundles</div></div>
+  <h2 style="margin-top:0">Editing a bundle</h2>
+  <div class="fig" style="margin-top:2mm"><figure class="shot" data-shot="bundle-form" data-start="4" style="width:62%"></figure></div>
+  <ol class="legend cols" style="counter-reset: lg 3">
+    <li><b>Badge</b>: a short label on the bundle, such as "Our Complete Set".</li>
+    <li><b>Original price</b> (optional): what the items would cost separately, so customers see the saving.</li>
+    <li><b>Products in the bundle</b>: choose each product, its option (such as Big Size) and the quantity. The bin removes a row.</li>
+    <li><b>Add Another Product</b>: adds a new row. Then tick <b>Publish on Website</b> and tap <b>Save Changes</b>.</li>
+  </ol>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">20</span></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">12 · Checkout settings</div></div>
+  <h1 class="fun"><span class="num">12</span>Checkout settings</h1>
+  <p class="lead">Four shop-wide settings live here: the minimum box size, delivery zones and fees (next page), pre-order mode and prices in other currencies. Nothing changes until you tap <b>Save Settings</b>.</p>
+  <div class="split" style="grid-template-columns: 1.1fr 1fr; margin-top:3mm">
+    <div class="fig" style="margin:0"><figure class="shot" data-shot="settings-min"></figure></div>
+    <div>
+      <ol class="legend">
+        <li><b>Minimum items per order ("Fill Your Box")</b>: customers can't check out until their box has at least this many items. Sets and bundles count by the items inside them, so a 3-puzzle set counts as 3.</li>
+      </ol>
+      <div class="box tip" style="margin-top:3mm">
+        <h3><span class="ic">i</span>Live preview</h3>
+        On the right of this page in the admin, a "Live Customer Preview" shows how the "Fill Your Box" bar looks to customers with your current minimum.
+      </div>
+    </div>
+  </div>
+  <div class="split" style="grid-template-columns: 1.1fr 1fr; margin-top:4mm">
+    <div class="fig" style="margin:0"><figure class="shot" data-shot="settings-more" data-start="2"></figure></div>
+    <ol class="legend" style="counter-reset: lg 1">
+      <li><b>Pre-order mode</b>: when ticked, every product shows a "Pre-order" label and new orders are marked as pre-orders.</li>
+      <li><b>Processing time</b>: the working days customers are told to expect before their order is sent. Untick pre-order mode once your stock is ready to send straight away.</li>
+      <li><b>Show the currency switcher</b>: lets visitors abroad see approximate prices in US Dollars, British Pounds or Euros. Customers always pay in naira.</li>
+      <li><b>Rates</b>: how many naira make 1 dollar, pound or euro. Update them from time to time so the estimates stay close.</li>
+      <li><b>Save Settings</b>: saves everything on this page, including the delivery zones.</li>
+    </ol>
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">21</span></div>
+</section>
+
+<!-- ================= DELIVERY ZONES ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">12 · Checkout settings</div></div>
+  <h2 style="margin-top:0">Delivery zones and fees</h2>
+  <p>Each zone is a delivery option with its own fee. At checkout the customer picks their state from a list and sees only the zones that deliver there. Today there are two, both in Lagos: <b>Lagos Island</b> (₦8,000) and <b>Lagos Mainland</b> (₦3,000). There is no zone for other states for now, so customers there are asked to message you on WhatsApp.</p>
+  <div class="split" style="grid-template-columns: 1.05fr 1fr; margin-top:3mm">
+    <div class="fig" style="margin:0"><figure class="shot" data-shot="settings-zones" data-fix='{"4":[72,43.6,"c"]}'></figure></div>
+    <ol class="legend">
+      <li><b>Zone name</b>: what customers see at checkout, such as "Lagos Mainland".</li>
+      <li><b>Fee (₦)</b>: the delivery charge for this zone.</li>
+      <li><b>Bin</b>: removes the zone (it asks you first). At least one zone must stay.</li>
+      <li><b>Short note</b> (optional): the areas it covers, such as "Ikeja, Yaba, Surulere".</li>
+      <li><b>Delivery time</b> (optional): working days, such as 1 to 3. Customers see it next to the fee.</li>
+      <li><b>"Everywhere else"</b>: tick this on one zone only. It covers every state no other zone lists.</li>
+      <li><b>States this zone covers</b>: tap to open the list and tick the states. Hidden when "everywhere else" is ticked.</li>
+      <li><b>Add a delivery zone</b>: adds a new, empty zone card.</li>
+    </ol>
+  </div>
+  <div class="box sunbox" style="margin-top:4mm">
+    <h3><span class="ic">&#9733;</span>When you're ready to deliver outside Lagos again</h3>
+    <ol class="steps">
+      <li>Tap <b>Add a delivery zone</b>, name it <b>Outside Lagos</b> and set its fee.</li>
+      <li>Tick <b>Covers every state that no other zone lists ("everywhere else")</b>.</li>
+      <li>Tap <b>Save Settings</b>. Customers in every other state can now order online.</li>
+    </ol>
+  </div>
+  <div class="box tip">
+    <h3><span class="ic">i</span>Good to know</h3>
+    Two zones can share a state, and the customer picks one. Every zone except "everywhere else" needs at least one state. New fees show straight away on product pages, in the cart, at checkout and in the FAQ. Orders already placed keep the fee they were charged.
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">22</span></div>
+</section>
+
+<!-- ================= STAFF ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">13 · Staff logins</div></div>
+  <h1 class="fun"><span class="num">13</span>Staff logins</h1>
+  <p class="lead">Give everyone who helps run the shop their own login. Only the <b>Main Admin</b> account (admin@800bypd.com) can create, change or remove logins.</p>
+  <div class="fig"><figure class="shot" data-shot="users"></figure></div>
+  <ol class="legend">
+    <li><b>Create New Admin / Staff Account</b>: enter the person's name, email, phone number and a password, choose a role, then tap <b>Create Account Credentials</b>. Share the password with them privately.</li>
+    <li><b>Registered Accounts &amp; Admins</b>: everyone with an account, including customers who signed up on the shop. Tap <b>Delete</b> on a row to remove someone's login.</li>
+  </ol>
+  <div class="two" style="margin-top:2mm">
+    <div class="box good">
+      <h3><span class="ic">&#10003;</span>Good habits</h3>
+      <ul class="dots">
+        <li>One login per person, never shared.</li>
+        <li>Remove a login as soon as someone stops helping.</li>
+        <li>Use long passwords that aren't used anywhere else.</li>
+      </ul>
+    </div>
+    <div class="box tip">
+      <h3><span class="ic">i</span>What staff can do</h3>
+      Staff and admin logins can use every admin section in this guide. Only managing logins on this page is kept for the Main Admin.
+    </div>
+  </div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">19</span></div>
+</section>
+
+<!-- ================= QUICK ANSWERS ================= -->
+<section class="page">
+  <div class="ph"><div class="mini"><i>8</i><span>800BY<b>PD</b></span></div><div class="sec">14 · Quick answers</div></div>
+  <h1 class="fun"><span class="num">14</span>Quick answers</h1>
+  <div class="qa">
+    <div><b>A customer says they paid by card, but the order still says Unpaid.</b><span>Check your Paystack dashboard for the payment. The shop also checks Paystack by itself about an hour after the order, and marks the order Paid if the money went through.</span></div>
+    <div><b>A product has sold out. What should I do?</b><span>Switch its Status off in Products. It disappears from the shop at once and comes back exactly as it was when you switch it on again.</span></div>
+    <div><b>How do I change a price?</b><span>Products, then Edit, then change the price and Save Changes. If the product is in a bundle, update the bundle's price too.</span></div>
+    <div><b>Our stock has arrived. How do I stop selling as pre-order?</b><span>Checkout Settings, untick "Pre-order mode is on", then Save Settings.</span></div>
+    <div><b>A customer wants to cancel.</b><span>Set the order to Cancelled and add a short reason. Refunds aren't made automatically: refund through Paystack or by bank transfer, following the refund policy in the shop's Terms.</span></div>
+    <div><b>Can I contact someone who left items in their cart?</b><span>Only if they were logged in, as their name and email then show under Abandoned carts. Customers who started checkout always leave their details under Unpaid card checkouts.</span></div>
+    <div><b>Which posts bring the most visitors?</b><span>Use tagged links such as 800bypd.com/?utm_source=instagram (page 7) and check "Where visitors come from" on the Dashboard.</span></div>
+  </div>
+  <div class="box sunbox" style="margin-top:5mm">
+    <h3><span class="ic">&#9733;</span>Need a hand?</h3>
+    If something on the site doesn't look right, take a screenshot and send it to your website team with the order number or page address. It makes fixing it much quicker.
+  </div>
+  <div class="built"><span class="crown">&#9813;</span><div>Your website was designed, built and is supported by <b>ImpactDev</b>. We're always happy to help: <b>theimpactdev.com</b> · WhatsApp <b>+234 911 469 3886</b><br><span style="font-size:8.6pt;color:#DCD8FF;letter-spacing:.12em">IMPACTDEV · DIGITAL SOLUTIONS FOR BUSINESS KINGS</span></div></div>
+  <div class="pf"><span>800byPD Admin Guide</span><span class="n">20</span></div>
+</section>
+
+<script>
+  // Place numbered markers on each screenshot from shots.json (injected at build time).
+  window.SHOTS = /*SHOTS*/{};
+  document.querySelectorAll('figure.shot[data-shot]').forEach((fig) => {
+    const name = fig.dataset.shot;
+    const info = SHOTS[name] || { marks: [] };
+    const img = document.createElement('img');
+    img.src = 'shots/' + name + '.png';
+    img.alt = name;
+    fig.appendChild(img);
+    if (fig.style.maxHeight) { img.style.maxHeight = fig.style.maxHeight; img.style.width = 'auto'; }
+    const fix = fig.dataset.fix ? JSON.parse(fig.dataset.fix) : {};
+    const start = parseInt(fig.dataset.start || '1', 10);
+    info.marks.forEach((m, i) => {
+      const [x, y] = fix[i] || [m.x, m.y];
+      const d = document.createElement('span');
+      d.className = 'mk ' + (fix[i] && fix[i][2] ? fix[i][2] : (m.at || ''));
+      d.textContent = start + i;
+      d.style.left = x + '%';
+      d.style.top = Math.max(2, Math.min(98, y)) + '%';
+      fig.appendChild(d);
+    });
+  });
+  // Page numbers
+  document.querySelectorAll('.page').forEach((p, i) => { const n = p.querySelector('.pf .n'); if (n) n.textContent = i + 1; });
+</script>
+</body>
+</html>
