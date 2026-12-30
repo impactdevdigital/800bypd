@@ -280,7 +280,7 @@
         <div class="p-6 sm:p-12 lg:p-14 flex flex-col justify-center">
             <p class="eyebrow mb-2">Behind the Brand</p>
             <h2 class="font-fun font-semibold text-[30px] sm:text-[40px] text-ink leading-tight mb-5">Created by PD</h2>
-            <p class="text-[16px] sm:text-[18px] text-ink font-semibold leading-relaxed mb-4">Pelumi Dada (PD) is a pastor and general psychiatrist who is committed to seeing children raised in kingdom culture. Every puzzle, book and affirmation is made to plant God's Word in young hearts.</p>
+            <p class="text-[16px] sm:text-[18px] text-ink font-semibold leading-relaxed mb-4">Pelumi Dada (PD) is a pastor and child and adolescent psychiatrist who is committed to seeing children raised in kingdom culture. Every puzzle, book and affirmation is made to plant God's Word in young hearts.</p>
             <p class="text-[15px] sm:text-[16px] text-slate-700 leading-relaxed mb-7"><strong>800BYPD</strong> is home to PD's scripture jigsaw puzzles, colouring books, Affirmations! cards, the Kiki &amp; Labi story book and the "Roars, Scribbles, Bows &amp; Laces" affirmation audios on Spotify.</p>
             <a href="https://wa.me/2348164254442?text=Hello%20PD!%20I%20have%20a%20question%20about%20your%20products." target="_blank" class="h-12 px-6 bg-[#25D366] hover:bg-emerald-600 text-white font-bold text-[13px] rounded-full w-fit flex items-center gap-2 transition">
                 <i class="bi bi-whatsapp"></i> Chat with PD on WhatsApp
